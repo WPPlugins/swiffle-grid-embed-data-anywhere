@@ -1,0 +1,36 @@
+
+/* ADMIN */
+.swiffle_adm_autocomplete-list {
+    position: absolute;
+    max-width: 100%;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 5px;
+    z-index: 1000;
+}
+
+.swiffle_adm_autocomplete-list li {
+    list-style: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s ease-in-out;
+}
+
+.swiffle_adm_autocomplete-list li:last-child {
+    border-bottom: none;
+}
+
+.swiffle_adm_autocomplete-list li:hover {
+    background: #f4f4f4;
+}
+
+.swiffle-adm-form td {
+  position: relative;
+}
+

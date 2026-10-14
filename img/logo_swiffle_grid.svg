@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Fond gris clair avec coins arrondis -->
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="#f0f0f0" />
+
+  <!-- Groupe miroir horizontal -->
+  <g transform="translate(64,0) scale(-1,1)">
+    <!-- Ombre ovale sous les cartes -->
+    <ellipse cx="32" cy="58" rx="10" ry="3" fill="#0057b7" opacity="0.2" />
+
+    <!-- Carte avant droite -->
+    <rect x="10" y="14" width="28" height="36" rx="4"
+          fill="#ffffff" stroke="#0057b7" stroke-width="2" />
+
+    <!-- HUB intégré au centre de la carte avant -->
+    <g transform="translate(24,32)">
+      <!-- centre -->
+      <circle cx="0" cy="0" r="3" fill="#0057b7" />
+
+      <!-- bras -->
+      <line x1="0" y1="0" x2="10" y2="0" stroke="#0057b7" stroke-width="1.5" />
+      <line x1="0" y1="0" x2="-7" y2="-5" stroke="#0057b7" stroke-width="1.5" />
+      <line x1="0" y1="0" x2="-5" y2="6" stroke="#0057b7" stroke-width="1.5" />
+
+      <!-- bras du haut, maintenant vers la gauche -->
+      <line x1="0" y1="0" x2="-2" y2="-9" stroke="#0057b7" stroke-width="1.5" />
+
+      <!-- nœuds -->
+      <circle cx="10" cy="0" r="2.4" fill="#0057b7" />
+      <circle cx="-7" cy="-5" r="2" fill="#0057b7" />
+      <circle cx="-5" cy="6" r="2.2" fill="#0057b7" />
+      <circle cx="-2" cy="-9" r="1.8" fill="#0057b7" />
+    </g>
+
+    <!-- Carte arrière inclinée -->
+    <rect x="16" y="10" width="28" height="36" rx="4"
+          fill="#ffffff" stroke="#0057b7" stroke-width="2"
+          transform="rotate(20 32 62)" />
+
+    <!-- Flèche incurvée (inchangée) -->
+    <g transform="scale(1,-1) translate(-2,-68)">
+      <path d="M22 48 C30 52, 44 40, 46 28"
+            fill="none" stroke="#0057b7" stroke-width="2"
+            marker-end="url(#arrowhead)" />
+    </g>
+  </g>
+
+  <!-- Pointe de flèche affinée -->
+  <defs>
+    <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="3" refY="2.5" orient="auto">
+      <polygon points="0 0, 6 2.5, 0 5" fill="#0057b7" />
+    </marker>
+  </defs>
+</svg>

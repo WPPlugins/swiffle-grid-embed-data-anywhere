@@ -1,0 +1,597 @@
+# Translation of Plugins - Swiffle Grid - Stable (latest release) in Spanish (Spain)
+# This file is distributed under the same license as the Plugins - Swiffle Grid - Stable (latest release) package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Plugins - Swiffle V1.1\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-09-05 21:21+0200\n"
+"Last-Translator: CharmettesBros\n"
+"Language-Team: Swiffle Grid\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.5\n"
+
+#. Author URI of the plugin
+#. Author of the plugin
+msgid "Swiffle Grid"
+msgstr "Swiffle Grid"
+
+msgid "Block properties"
+msgstr "Propiedades del bloque"
+
+msgid "Cards properties"
+msgstr "Propiedades de las tarjetas"
+
+msgid "Data source"
+msgstr "Fuente de datos"
+
+msgid "Source"
+msgstr "Fuente"
+
+msgid "Data"
+msgstr "Datos"
+
+msgid "No data"
+msgstr "Sin datos"
+
+msgid "Block width"
+msgstr "Ancho del bloque"
+
+msgid "Default block layout"
+msgstr "Diseño de bloque predeterminado"
+
+msgid "Show layout button?"
+msgstr "¿Mostrar el botón de diseño?"
+
+msgid "Show card flow title?"
+msgstr "¿Mostrar el título del flujo de tarjetas?"
+
+msgid "Title font size"
+msgstr "Tamaño de fuente del título"
+
+msgid "Back of the card"
+msgstr "Reverso de la tarjeta"
+
+msgid "Show no data error?"
+msgstr "¿Mostrar un error de falta de datos?"
+
+msgid "Card flow title (auto if empty)"
+msgstr "Título del flujo de tarjetas (automático si está vacío)"
+
+msgid "Image adjustment"
+msgstr "Ajuste de imagen"
+
+msgid "Cover"
+msgstr "Cubrir"
+
+msgid "Height 100%"
+msgstr "Altura 100%"
+
+msgid "Width 100%"
+msgstr "Ancho 100%"
+
+#. Colors
+msgid "Colors"
+msgstr "Colores"
+
+msgid "Card title background"
+msgstr "Fondo del título de la tarjeta"
+
+msgid "Card title text"
+msgstr "Texto del título de la tarjeta"
+
+msgid "Card background"
+msgstr "Fondo de la tarjeta"
+
+msgid "Card text"
+msgstr "Texto de la tarjeta"
+
+msgid "Button background"
+msgstr "Fondo del botón"
+
+msgid "Button text"
+msgstr "Texto del botón"
+
+msgid "Comments background"
+msgstr "Fondo de los comentarios"
+
+#. Colors END
+msgid "Show card abstract?"
+msgstr "¿Mostrar el resumen de la tarjeta?"
+
+msgid "Card width"
+msgstr "Ancho de la tarjeta"
+
+msgid "Max card width"
+msgstr "Ancho máximo de la tarjeta"
+
+msgid "Card height"
+msgstr "Altura de la tarjeta"
+
+msgid "Card gap"
+msgstr "Espacio entre tarjetas"
+
+msgid "Card content only"
+msgstr "Solo contenido de la tarjeta"
+
+msgid "Card radius"
+msgstr "Radio de la tarjeta"
+
+msgid "Card image percentage"
+msgstr "Porcentaje de imagen de la tarjeta"
+
+msgid "Card image radius"
+msgstr "Radio de la imagen de la tarjeta"
+
+msgid "Direction of the front of the card"
+msgstr "Dirección del frente de la tarjeta"
+
+msgid "Card front click/tap action"
+msgstr "Acción al hacer clic/toque en el frente de la tarjeta"
+
+msgid "If applicable"
+msgstr "Si corresponde"
+
+msgid "Show Comments?"
+msgstr "¿Mostrar comentarios?"
+
+msgid "Show layout icon?"
+msgstr "¿Mostrar el icono de diseño?"
+
+msgid "Target URL (for Navigate URL)"
+msgstr "URL de destino (para Navegar a URL)"
+
+msgid "Default"
+msgstr "Predeterminado"
+
+msgid "Wide"
+msgstr "Ancho"
+
+msgid "Full"
+msgstr "Completo"
+
+msgid "Wrap"
+msgstr "Ajustar"
+
+msgid "Swipe"
+msgstr "Deslizar"
+
+msgid "Fixed swipe"
+msgstr "Deslizamiento fijo"
+
+msgid "Row"
+msgstr "Fila"
+
+msgid "Column"
+msgstr "Columna"
+
+msgid "Swipe on phone only"
+msgstr "Swipe solo en teléfono"
+
+msgid "Row on phone only"
+msgstr "Fila solo en teléfono"
+
+msgid "Swipe on phone else row"
+msgstr "Swipe en teléfono, fila en otros dispositivos"
+
+msgid "Flip"
+msgstr "Voltear"
+
+msgid "Window"
+msgstr "Ventana"
+
+msgid "Navigate"
+msgstr "Navegar"
+
+msgid "Navigate (new window)"
+msgstr "Navegar (nueva ventana)"
+
+msgid "Navigate URL"
+msgstr "Navegar a URL"
+
+msgid "Navigate URL (new window)"
+msgstr "Navegar a URL (nueva ventana)"
+
+msgid "Show swipe icon?"
+msgstr "¿Mostrar icono de swipe?"
+
+msgid "Show block layout button?"
+msgstr "¿Mostrar botón de diseño del bloque?"
+
+msgid "Show navigate button?"
+msgstr "¿Mostrar botón de navegación?"
+
+msgid "Title over the picture?"
+msgstr "¿Título sobre la imagen?"
+
+msgid "invalid format, please correct"
+msgstr "formato inválido, por favor corrige"
+
+msgid "Site home URL"
+msgstr "URL principal del sitio"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Submit"
+msgstr "Enviar"
+
+msgid "More"
+msgstr "Más"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Content"
+msgstr "Contenido"
+
+msgid "Dimensions"
+msgstr "Dimensiones"
+
+msgid "Actions"
+msgstr "Acciones"
+
+msgid "Your comment is awaiting moderation."
+msgstr "Tu comentario está pendiente de moderación."
+
+msgid "Visit Site"
+msgstr "Visitar sitio"
+
+msgid "Reply"
+msgstr "Responder"
+
+msgid "Leave a comment"
+msgstr "Dejar un comentario"
+
+msgid "Comments are closed."
+msgstr "Los comentarios están cerrados."
+
+msgid "Your comment"
+msgstr "Tu comentario"
+
+msgid "Include WP headers?"
+msgstr "¿Incluir cabeceras de WP?"
+
+msgid "Face of the card"
+msgstr "Cara de la tarjeta"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete the file"
+msgstr "Eliminar el archivo"
+
+msgid "Error while deleting"
+msgstr "Error al eliminar"
+
+msgid "Follow the page filter?"
+msgstr "¿Seguir el filtro de la página?"
+
+msgid "No action"
+msgstr "Sin acción"
+
+msgid "Do not display"
+msgstr "No mostrar"
+
+msgid "All options"
+msgstr "Todas las opciones"
+
+msgid "Show filter button?"
+msgstr "¿Mostrar botón de filtro?"
+
+msgid "Swiffle Settings"
+msgstr "Ajustes de Swiffle"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Category"
+msgstr "Categoría"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "Cards per page"
+msgstr "Tarjetas por página"
+
+msgid "See more"
+msgstr "Ver más"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Beginning"
+msgstr "Inicio"
+
+msgid "Embed code"
+msgstr "Código de inserción"
+
+msgid "Copy the code"
+msgstr "Copiar el código"
+
+msgid "URLs allowed to embed"
+msgstr "URLs permitidas para incrustar"
+
+msgid "Service denied"
+msgstr "Servicio denegado"
+
+msgid "An error has occurred. Please reload the page and try again."
+msgstr "Ha ocurrido un error. Recargue la página e inténtelo de nuevo."
+
+msgid ""
+"This operation is not available in development. To test it, please open the "
+"page."
+msgstr ""
+"Esta operación no está disponible en desarrollo. Para probarla, abra la "
+"página."
+
+msgid "Thanks for installing! You can now"
+msgstr "Gracias por instalarlo. Ahora puede"
+
+msgid "configure your grid"
+msgstr "configurar su cuadrícula"
+
+msgid "or consult the"
+msgstr "o consultar la"
+
+msgid "documentation"
+msgstr "documentación"
+
+msgid "View PRO Plans"
+msgstr "Ver planes PRO"
+
+msgid "No"
+msgstr "No"
+
+msgid "Language (recommended: use the same for all blocks on same page)"
+msgstr ""
+"Idioma (recomendado: usar el mismo para todos los bloques de la misma "
+"página)"
+
+msgid "action canceled"
+msgstr "acción cancelada"
+
+msgid "Gallery style"
+msgstr "Estilo de galería"
+
+msgid "Welcome to Swiffle Grid"
+msgstr "Bienvenido a Swiffle Grid"
+
+msgid "Swiffle Grid is activated!"
+msgstr "Swiffle Grid está activado."
+
+msgid "Visit the settings page"
+msgstr "Visitar la página de ajustes"
+
+msgid "Image quality"
+msgstr "Calidad de imagen"
+
+msgid "Min"
+msgstr "Mín"
+
+msgid "Max"
+msgstr "Máx"
+
+msgid "Medium"
+msgstr "Medio"
+
+msgid ""
+"Remote URLs are not supported for this source. Please select a file from the"
+" Media Library."
+msgstr ""
+"Las URL remotas no son compatibles para esta fuente. Seleccione un archivo "
+"desde la biblioteca de medios."
+
+msgid "Allowed sources"
+msgstr "Fuentes permitidas"
+
+msgid "Articles"
+msgstr "Artículos"
+
+msgid "XLSX files"
+msgstr "Archivos XLSX"
+
+msgid "CSV files"
+msgstr "Archivos CSV"
+
+msgid "RSS feeds"
+msgstr "Feeds RSS"
+
+msgid ""
+"Only checked sources are exposed to this URL remotely. Leaving all unchecked"
+" authorizes nothing."
+msgstr ""
+"Solo las fuentes marcadas se exponen a esta URL de forma remota. Si no "
+"marcas ninguna fuente, no se autoriza nada."
+
+msgid "Use Block API v3 (experimental)"
+msgstr "Usar la API de bloques v3 (experimental)"
+
+msgid ""
+"Switches the block editor to the newer Block API v3 (iframe editor), the "
+"direction WordPress is moving toward. Turned on automatically for WordPress "
+"7.0+ at activation, off by default on older versions — change it either way "
+"at any time without affecting already-published pages."
+msgstr ""
+"Cambia el editor de bloques a la nueva API de bloques v3 (editor en iframe),"
+" la dirección hacia la que avanza WordPress. Se activa automáticamente en "
+"WordPress 7.0+ al activar el plugin, y queda desactivada por defecto en "
+"versiones anteriores — puedes cambiarlo en cualquier momento sin afectar a "
+"las páginas ya publicadas."
+
+msgid ""
+"Swiffle Grid requires Elementor 3.5 or higher for its widget to appear in "
+"the editor. Your current Elementor version is %s — please update Elementor."
+msgstr ""
+"Swiffle Grid requiere Elementor 3.5 o superior para que su widget aparezca "
+"en el editor. Su versión actual de Elementor es %s — actualice Elementor."
+
+msgid "Full page"
+msgstr "Página completa"
+
+msgid "HTML block"
+msgstr "Bloque HTML"
+
+msgid ""
+"This domain is not yet on the source site's \"URLs allowed to embed\" list "
+"(Swiffle Grid settings). Add it there before publishing, or this block will "
+"show no data to visitors."
+msgstr ""
+"Este dominio aún no está en la lista «URLs permitidas para incrustar» del "
+"sitio de origen (ajustes de Swiffle Grid). Añádelo allí antes de publicar, o"
+" este bloque no mostrará datos a los visitantes."
+
+msgid "Media Library file"
+msgstr "Archivo de la biblioteca de medios"
+
+msgid "Selected file:"
+msgstr "Archivo seleccionado:"
+
+msgid "Choose from Media Library"
+msgstr "Elegir de la biblioteca de medios"
+
+msgid "Replace file"
+msgstr "Reemplazar archivo"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "File"
+msgstr "Archivo"
+
+msgid "The selected file is empty."
+msgstr "El archivo seleccionado está vacío."
+
+msgid ""
+"This file is not a valid XLSX spreadsheet. Select an .xlsx file, or use a "
+"CSV data source for a .csv file."
+msgstr ""
+"Este archivo no es una hoja de cálculo XLSX válida. Selecciona un archivo "
+".xlsx o usa una fuente de datos CSV para un archivo .csv."
+
+msgid "This file is not a text/CSV file."
+msgstr "Este archivo no es un archivo de texto/CSV."
+
+msgid "This file is not a CSV file (it looks like an HTML or XML document)."
+msgstr "Este archivo no es un archivo CSV (parece un documento HTML o XML)."
+
+msgid "This file is not a CSV file (it looks like JSON)."
+msgstr "Este archivo no es un archivo CSV (parece JSON)."
+
+msgid "The selected file has no readable header row."
+msgstr "El archivo seleccionado no tiene una fila de encabezado legible."
+
+msgid ""
+"This looks like a comma-separated file — use the \"CSV\" data source instead"
+" of \"CSV (semicolon)\"."
+msgstr ""
+"Esto parece un archivo separado por comas — usa la fuente de datos «CSV» en "
+"lugar de «CSV (punto y coma)»."
+
+msgid ""
+"This looks like a semicolon-separated file — use the \"CSV (semicolon)\" "
+"data source instead of \"CSV\"."
+msgstr ""
+"Esto parece un archivo separado por punto y coma — usa la fuente de datos "
+"«CSV (punto y coma)» en lugar de «CSV»."
+
+msgid ""
+"This CSV has no Swiffle columns (TIT_, IMG_, SLIDE_, MAP_, ...). Check that "
+"the right file is selected."
+msgstr ""
+"Este CSV no tiene columnas de Swiffle (TIT_, IMG_, SLIDE_, MAP_, ...). "
+"Comprueba que has seleccionado el archivo correcto."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Need Google Sheets, WooCommerce, or a Custom connector? Available in "
+"Swiffle Grid PRO."
+msgstr ""
+"¿Necesita Google Sheets, WooCommerce o un conector personalizado? "
+"Disponible en Swiffle Grid PRO."
+
+#: handlers/wp/get_wp_add_comment.php
+msgid ""
+"%s cannot be empty."
+msgstr ""
+"%s no puede estar vacío."
+
+#: handlers/wp/get_wp_add_comment.php
+msgid ""
+"You must be <a href=\"%s\">logged in</a> to post a comment."
+msgstr ""
+"Debes <a href=\"%s\">iniciar sesión</a> para publicar un comentario."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Select an XLSX file from the Media Library."
+msgstr ""
+"Selecciona un archivo XLSX de la biblioteca de medios."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Select a CSV file from the Media Library."
+msgstr ""
+"Selecciona un archivo CSV de la biblioteca de medios."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"WordPress categories"
+msgstr ""
+"Categorías de WordPress"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Language (applies after save & reload — use same language on all blocks)"
+msgstr ""
+"Idioma (se aplica tras guardar y recargar — usa el mismo idioma en todos "
+"los bloques)"
+
+#: swiffle_admin.php
+msgid ""
+"The URLs allowed to integrate Swiffle blocks remotely from this server."
+msgstr ""
+"Las URL autorizadas para integrar bloques de Swiffle de forma remota "
+"desde este servidor."
+
+#: swiffle_admin.php
+msgid ""
+"+ Add another URL"
+msgstr ""
+"+ Añadir otra URL"
+
+#: swiffle_admin.php
+msgid ""
+"Swiffle Grid Pro"
+msgstr ""
+"Swiffle Grid Pro"
+
+#: swiffle_admin.php
+msgid ""
+"A separate, paid plugin that adds WooCommerce and Custom data source "
+"connectors, plus live Google Sheets integration."
+msgstr ""
+"Un complemento independiente de pago que añade conectores de datos de "
+"WooCommerce y personalizados, además de integración en vivo con Google "
+"Sheets."
+
+msgid ""
+"No response from the source site — check the URL is correct and reachable."
+msgstr ""
+"Sin respuesta del sitio de origen — comprueba que la URL es correcta y "
+"accesible."
+
+msgid "Edition mode, navigation cancelled!"
+msgstr "¡Modo de edición, navegación cancelada!"
+
+msgid "Woo"
+msgstr "Woo"
+
+msgid "source"
+msgstr "fuente"

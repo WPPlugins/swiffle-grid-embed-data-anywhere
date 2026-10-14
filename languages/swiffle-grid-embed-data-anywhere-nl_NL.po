@@ -1,0 +1,597 @@
+# Translation of Plugins - Swiffle Grid - Stable (latest release) in Dutch (Netherlands)
+# This file is distributed under the same license as the Plugins - Swiffle Grid - Stable (latest release) package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Plugins - Swiffle V1.1\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-09-05 21:21+0200\n"
+"Last-Translator: CharmettesBros\n"
+"Language-Team: Swiffle Grid\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.5\n"
+
+#. Author URI of the plugin
+#. Author of the plugin
+msgid "Swiffle Grid"
+msgstr "Swiffle Grid"
+
+msgid "Block properties"
+msgstr "Blokeigenschappen"
+
+msgid "Cards properties"
+msgstr "Kaart‑eigenschappen"
+
+msgid "Data source"
+msgstr "Gegevensbron"
+
+msgid "Source"
+msgstr "Bron"
+
+msgid "Data"
+msgstr "Gegevens"
+
+msgid "No data"
+msgstr "Geen gegevens"
+
+msgid "Block width"
+msgstr "Blokbreedte"
+
+msgid "Default block layout"
+msgstr "Standaard bloklay‑out"
+
+msgid "Show layout button?"
+msgstr "Lay‑outknop tonen?"
+
+msgid "Show card flow title?"
+msgstr "Titel van kaartflow tonen?"
+
+msgid "Title font size"
+msgstr "Lettergrootte titel"
+
+msgid "Back of the card"
+msgstr "Achterkant van de kaart"
+
+msgid "Show no data error?"
+msgstr "Foutmelding ‘geen gegevens’ tonen?"
+
+msgid "Card flow title (auto if empty)"
+msgstr "Titel van kaartflow (automatisch indien leeg)"
+
+msgid "Image adjustment"
+msgstr "Afbeeldingsaanpassing"
+
+msgid "Cover"
+msgstr "Bedekken"
+
+msgid "Height 100%"
+msgstr "Hoogte 100%"
+
+msgid "Width 100%"
+msgstr "Breedte 100%"
+
+#. Colors
+msgid "Colors"
+msgstr "Kleuren"
+
+msgid "Card title background"
+msgstr "Achtergrond van kaarttitel"
+
+msgid "Card title text"
+msgstr "Tekst van kaarttitel"
+
+msgid "Card background"
+msgstr "Kaartachtergrond"
+
+msgid "Card text"
+msgstr "Kaarttekst"
+
+msgid "Button background"
+msgstr "Knopachtergrond"
+
+msgid "Button text"
+msgstr "Knoptekst"
+
+msgid "Comments background"
+msgstr "Achtergrond van reacties"
+
+#. Colors END
+msgid "Show card abstract?"
+msgstr "Kaartsamenvatting tonen?"
+
+msgid "Card width"
+msgstr "Kaartbreedte"
+
+msgid "Max card width"
+msgstr "Maximale kaartbreedte"
+
+msgid "Card height"
+msgstr "Kaarthoogte"
+
+msgid "Card gap"
+msgstr "Ruimte tussen kaarten"
+
+msgid "Card content only"
+msgstr "Alleen kaartinhoud"
+
+msgid "Card radius"
+msgstr "Kaart‑radius"
+
+msgid "Card image percentage"
+msgstr "Afbeeldingspercentage van kaart"
+
+msgid "Card image radius"
+msgstr "Afbeeldingsradius van kaart"
+
+msgid "Direction of the front of the card"
+msgstr "Richting van de voorkant van de kaart"
+
+msgid "Card front click/tap action"
+msgstr "Actie bij klikken/tikken op voorkant van kaart"
+
+msgid "If applicable"
+msgstr "Indien van toepassing"
+
+msgid "Show Comments?"
+msgstr "Reacties tonen?"
+
+msgid "Show layout icon?"
+msgstr "Lay‑out‑icoon tonen?"
+
+msgid "Target URL (for Navigate URL)"
+msgstr "Doel‑URL (voor Navigeren naar URL)"
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "Wide"
+msgstr "Breed"
+
+msgid "Full"
+msgstr "Volledig"
+
+msgid "Wrap"
+msgstr "Ompakken"
+
+msgid "Swipe"
+msgstr "Swipe"
+
+msgid "Fixed swipe"
+msgstr "Vaste swipe"
+
+msgid "Row"
+msgstr "Rij"
+
+msgid "Column"
+msgstr "Kolom"
+
+msgid "Swipe on phone only"
+msgstr "Swipe alleen op telefoon"
+
+msgid "Row on phone only"
+msgstr "Rij alleen op telefoon"
+
+msgid "Swipe on phone else row"
+msgstr "Swipe op telefoon, rij op andere apparaten"
+
+msgid "Flip"
+msgstr "Omdraaien"
+
+msgid "Window"
+msgstr "Venster"
+
+msgid "Navigate"
+msgstr "Navigeren"
+
+msgid "Navigate (new window)"
+msgstr "Navigeren (nieuw venster)"
+
+msgid "Navigate URL"
+msgstr "Navigeren naar URL"
+
+msgid "Navigate URL (new window)"
+msgstr "Navigeren naar URL (nieuw venster)"
+
+msgid "Show swipe icon?"
+msgstr "Swipe‑icoon tonen?"
+
+msgid "Show block layout button?"
+msgstr "Blok‑lay‑outknop tonen?"
+
+msgid "Show navigate button?"
+msgstr "Navigatieknop tonen?"
+
+msgid "Title over the picture?"
+msgstr "Titel boven de afbeelding?"
+
+msgid "invalid format, please correct"
+msgstr "ongeldig formaat, corrigeer dit"
+
+msgid "Site home URL"
+msgstr "Start‑URL van de site"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Submit"
+msgstr "Opslaan"
+
+msgid "More"
+msgstr "Meer"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Content"
+msgstr "Inhoud"
+
+msgid "Dimensions"
+msgstr "Afmetingen"
+
+msgid "Actions"
+msgstr "Acties"
+
+msgid "Your comment is awaiting moderation."
+msgstr "Je reactie wacht op moderatie."
+
+msgid "Visit Site"
+msgstr "Site bezoeken"
+
+msgid "Reply"
+msgstr "Beantwoorden"
+
+msgid "Leave a comment"
+msgstr "Laat een reactie achter"
+
+msgid "Comments are closed."
+msgstr "Reacties zijn gesloten."
+
+msgid "Your comment"
+msgstr "Jouw reactie"
+
+msgid "Include WP headers?"
+msgstr "WP‑headers opnemen?"
+
+msgid "Face of the card"
+msgstr "Voorkant van de kaart"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Delete the file"
+msgstr "Bestand verwijderen"
+
+msgid "Error while deleting"
+msgstr "Fout bij verwijderen"
+
+msgid "Follow the page filter?"
+msgstr "Paginfilter volgen?"
+
+msgid "No action"
+msgstr "Geen actie"
+
+msgid "Do not display"
+msgstr "Niet weergeven"
+
+msgid "All options"
+msgstr "Alle opties"
+
+msgid "Show filter button?"
+msgstr "Filterknop tonen?"
+
+msgid "Swiffle Settings"
+msgstr "Swiffle‑instellingen"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Category"
+msgstr "Categorie"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Cards per page"
+msgstr "Kaarten per pagina"
+
+msgid "See more"
+msgstr "Meer bekijken"
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "Beginning"
+msgstr "Begin"
+
+msgid "Embed code"
+msgstr "Embed‑code"
+
+msgid "Copy the code"
+msgstr "Code kopiëren"
+
+msgid "URLs allowed to embed"
+msgstr "Toegestane URLs om in te sluiten"
+
+msgid "Service denied"
+msgstr "Dienst geweigerd"
+
+msgid "An error has occurred. Please reload the page and try again."
+msgstr ""
+"Er is een fout opgetreden. Laad de pagina opnieuw en probeer het opnieuw."
+
+msgid ""
+"This operation is not available in development. To test it, please open the "
+"page."
+msgstr ""
+"Deze handeling is niet beschikbaar in ontwikkeling. Open de pagina om te "
+"testen."
+
+msgid "Thanks for installing! You can now"
+msgstr "Bedankt voor het installeren! Je kunt nu"
+
+msgid "configure your grid"
+msgstr "je grid configureren"
+
+msgid "or consult the"
+msgstr "of de"
+
+msgid "documentation"
+msgstr "documentatie"
+
+msgid "View PRO Plans"
+msgstr "Bekijk PRO‑plannen"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "Language (recommended: use the same for all blocks on same page)"
+msgstr ""
+"Taal (aanbevolen: dezelfde gebruiken voor alle blokken op dezelfde pagina)"
+
+msgid "action canceled"
+msgstr "actie geannuleerd"
+
+msgid "Gallery style"
+msgstr "Galerijstijl"
+
+msgid "Welcome to Swiffle Grid"
+msgstr "Welkom bij Swiffle Grid"
+
+msgid "Swiffle Grid is activated!"
+msgstr "Swiffle Grid is geactiveerd!"
+
+msgid "Visit the settings page"
+msgstr "Bezoek de instellingenpagina"
+
+msgid "Image quality"
+msgstr "Beeldkwaliteit"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Medium"
+msgstr "Middel"
+
+msgid ""
+"Remote URLs are not supported for this source. Please select a file from the"
+" Media Library."
+msgstr ""
+"Externe URL’s worden niet ondersteund voor deze bron. Selecteer een bestand "
+"uit de mediabibliotheek."
+
+msgid "Allowed sources"
+msgstr "Toegestane bronnen"
+
+msgid "Articles"
+msgstr "Artikelen"
+
+msgid "XLSX files"
+msgstr "XLSX‑bestanden"
+
+msgid "CSV files"
+msgstr "CSV‑bestanden"
+
+msgid "RSS feeds"
+msgstr "RSS‑feeds"
+
+msgid ""
+"Only checked sources are exposed to this URL remotely. Leaving all unchecked"
+" authorizes nothing."
+msgstr ""
+"Alleen aangevinkte bronnen worden voor deze URL op afstand beschikbaar "
+"gemaakt. Als niets is aangevinkt, wordt niets toegestaan."
+
+msgid "Use Block API v3 (experimental)"
+msgstr "Block API v3 gebruiken (experimenteel)"
+
+msgid ""
+"Switches the block editor to the newer Block API v3 (iframe editor), the "
+"direction WordPress is moving toward. Turned on automatically for WordPress "
+"7.0+ at activation, off by default on older versions — change it either way "
+"at any time without affecting already-published pages."
+msgstr ""
+"Schakelt de blokeditor over naar de nieuwere Block API v3 (iframe-editor), "
+"de richting waarin WordPress zich ontwikkelt. Wordt bij activering "
+"automatisch ingeschakeld voor WordPress 7.0+, standaard uitgeschakeld op "
+"oudere versies — op elk moment in beide richtingen te wijzigen, zonder "
+"gevolgen voor reeds gepubliceerde pagina's."
+
+msgid ""
+"Swiffle Grid requires Elementor 3.5 or higher for its widget to appear in "
+"the editor. Your current Elementor version is %s — please update Elementor."
+msgstr ""
+"Swiffle Grid vereist Elementor 3.5 of hoger zodat de widget in de editor "
+"verschijnt. Je huidige Elementor-versie is %s — werk Elementor bij."
+
+msgid "Full page"
+msgstr "Volledige pagina"
+
+msgid "HTML block"
+msgstr "HTML-blok"
+
+msgid ""
+"This domain is not yet on the source site's \"URLs allowed to embed\" list "
+"(Swiffle Grid settings). Add it there before publishing, or this block will "
+"show no data to visitors."
+msgstr ""
+"Dit domein staat nog niet in de lijst „Toegestane URLs om in te sluiten” van"
+" de bronsite (Swiffle Grid-instellingen). Voeg het daar toe vóór publicatie,"
+" anders toont dit blok geen gegevens aan bezoekers."
+
+msgid "Media Library file"
+msgstr "Bestand uit mediabibliotheek"
+
+msgid "Selected file:"
+msgstr "Geselecteerd bestand:"
+
+msgid "Choose from Media Library"
+msgstr "Kiezen uit mediabibliotheek"
+
+msgid "Replace file"
+msgstr "Bestand vervangen"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "File"
+msgstr "Bestand"
+
+msgid "The selected file is empty."
+msgstr "Het geselecteerde bestand is leeg."
+
+msgid ""
+"This file is not a valid XLSX spreadsheet. Select an .xlsx file, or use a "
+"CSV data source for a .csv file."
+msgstr ""
+"Dit bestand is geen geldig XLSX-spreadsheet. Kies een .xlsx-bestand of "
+"gebruik een CSV-gegevensbron voor een .csv-bestand."
+
+msgid "This file is not a text/CSV file."
+msgstr "Dit bestand is geen tekst-/CSV-bestand."
+
+msgid "This file is not a CSV file (it looks like an HTML or XML document)."
+msgstr ""
+"Dit bestand is geen CSV-bestand (het lijkt op een HTML- of XML-document)."
+
+msgid "This file is not a CSV file (it looks like JSON)."
+msgstr "Dit bestand is geen CSV-bestand (het lijkt op JSON)."
+
+msgid "The selected file has no readable header row."
+msgstr "Het geselecteerde bestand heeft geen leesbare kopregel."
+
+msgid ""
+"This looks like a comma-separated file — use the \"CSV\" data source instead"
+" of \"CSV (semicolon)\"."
+msgstr ""
+"Dit lijkt een door komma’s gescheiden bestand — gebruik de gegevensbron "
+"‘CSV’ in plaats van ‘CSV (puntkomma)’."
+
+msgid ""
+"This looks like a semicolon-separated file — use the \"CSV (semicolon)\" "
+"data source instead of \"CSV\"."
+msgstr ""
+"Dit lijkt een door puntkomma’s gescheiden bestand — gebruik de gegevensbron "
+"‘CSV (puntkomma)’ in plaats van ‘CSV’."
+
+msgid ""
+"This CSV has no Swiffle columns (TIT_, IMG_, SLIDE_, MAP_, ...). Check that "
+"the right file is selected."
+msgstr ""
+"Deze CSV heeft geen Swiffle-kolommen (TIT_, IMG_, SLIDE_, MAP_, ...). "
+"Controleer of het juiste bestand is geselecteerd."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Need Google Sheets, WooCommerce, or a Custom connector? Available in "
+"Swiffle Grid PRO."
+msgstr ""
+"Heeft u Google Sheets, WooCommerce of een aangepaste connector nodig? "
+"Beschikbaar in Swiffle Grid PRO."
+
+#: handlers/wp/get_wp_add_comment.php
+msgid ""
+"%s cannot be empty."
+msgstr ""
+"%s mag niet leeg zijn."
+
+#: handlers/wp/get_wp_add_comment.php
+msgid ""
+"You must be <a href=\"%s\">logged in</a> to post a comment."
+msgstr ""
+"U moet <a href=\"%s\">ingelogd</a> zijn om een reactie te plaatsen."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Select an XLSX file from the Media Library."
+msgstr ""
+"Selecteer een XLSX-bestand uit de mediabibliotheek."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Select a CSV file from the Media Library."
+msgstr ""
+"Selecteer een CSV-bestand uit de mediabibliotheek."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"WordPress categories"
+msgstr ""
+"WordPress-categorieën"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Language (applies after save & reload — use same language on all blocks)"
+msgstr ""
+"Taal (wordt toegepast na opslaan en herladen — gebruik dezelfde taal op "
+"alle blokken)"
+
+#: swiffle_admin.php
+msgid ""
+"The URLs allowed to integrate Swiffle blocks remotely from this server."
+msgstr ""
+"De URL's die zijn toegestaan om Swiffle-blokken op afstand vanaf deze "
+"server te integreren."
+
+#: swiffle_admin.php
+msgid ""
+"+ Add another URL"
+msgstr ""
+"+ Nog een URL toevoegen"
+
+#: swiffle_admin.php
+msgid ""
+"Swiffle Grid Pro"
+msgstr ""
+"Swiffle Grid Pro"
+
+#: swiffle_admin.php
+msgid ""
+"A separate, paid plugin that adds WooCommerce and Custom data source "
+"connectors, plus live Google Sheets integration."
+msgstr ""
+"Een aparte, betaalde plugin die WooCommerce- en aangepaste "
+"gegevensbronconnectors toevoegt, plus live integratie met Google Sheets."
+
+msgid ""
+"No response from the source site — check the URL is correct and reachable."
+msgstr ""
+"Geen reactie van de bronsite — controleer of de URL correct en bereikbaar "
+"is."
+
+msgid "Edition mode, navigation cancelled!"
+msgstr "Bewerkingsmodus, navigatie geannuleerd!"
+
+msgid "Woo"
+msgstr "Woo"
+
+msgid "source"
+msgstr "bron"

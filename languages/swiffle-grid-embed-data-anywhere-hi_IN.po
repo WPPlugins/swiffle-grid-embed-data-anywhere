@@ -1,0 +1,593 @@
+# Translation of Plugins - Swiffle Grid - Stable (latest release) in Hindi (India)
+# This file is distributed under the same license as the Plugins - Swiffle Grid - Stable (latest release) package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Plugins - Swiffle V1.1\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-09-05 21:21+0200\n"
+"Last-Translator: CharmettesBros\n"
+"Language-Team: Swiffle Grid\n"
+"Language: hi_IN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Poedit 3.5\n"
+
+#. Author URI of the plugin
+#. Author of the plugin
+msgid "Swiffle Grid"
+msgstr "Swiffle Grid"
+
+msgid "Block properties"
+msgstr "ब्लॉक गुण"
+
+msgid "Cards properties"
+msgstr "कार्ड गुण"
+
+msgid "Data source"
+msgstr "डेटा स्रोत"
+
+msgid "Source"
+msgstr "स्रोत"
+
+msgid "Data"
+msgstr "डेटा"
+
+msgid "No data"
+msgstr "कोई डेटा नहीं"
+
+msgid "Block width"
+msgstr "ब्लॉक चौड़ाई"
+
+msgid "Default block layout"
+msgstr "डिफ़ॉल्ट ब्लॉक लेआउट"
+
+msgid "Show layout button?"
+msgstr "लेआउट बटन दिखाएँ?"
+
+msgid "Show card flow title?"
+msgstr "कार्ड फ्लो शीर्षक दिखाएँ?"
+
+msgid "Title font size"
+msgstr "शीर्षक फ़ॉन्ट आकार"
+
+msgid "Back of the card"
+msgstr "कार्ड का पिछला भाग"
+
+msgid "Show no data error?"
+msgstr "‘कोई डेटा नहीं’ त्रुटि दिखाएँ?"
+
+msgid "Card flow title (auto if empty)"
+msgstr "कार्ड फ्लो शीर्षक (खाली होने पर स्वतः)"
+
+msgid "Image adjustment"
+msgstr "छवि समायोजन"
+
+msgid "Cover"
+msgstr "कवर"
+
+msgid "Height 100%"
+msgstr "ऊँचाई 100%"
+
+msgid "Width 100%"
+msgstr "चौड़ाई 100%"
+
+#. Colors
+msgid "Colors"
+msgstr "रंग"
+
+msgid "Card title background"
+msgstr "कार्ड शीर्षक की पृष्ठभूमि"
+
+msgid "Card title text"
+msgstr "कार्ड शीर्षक का पाठ"
+
+msgid "Card background"
+msgstr "कार्ड की पृष्ठभूमि"
+
+msgid "Card text"
+msgstr "कार्ड का पाठ"
+
+msgid "Button background"
+msgstr "बटन की पृष्ठभूमि"
+
+msgid "Button text"
+msgstr "बटन का पाठ"
+
+msgid "Comments background"
+msgstr "टिप्पणियों की पृष्ठभूमि"
+
+#. Colors END
+msgid "Show card abstract?"
+msgstr "कार्ड सारांश दिखाएँ?"
+
+msgid "Card width"
+msgstr "कार्ड चौड़ाई"
+
+msgid "Max card width"
+msgstr "कार्ड की अधिकतम चौड़ाई"
+
+msgid "Card height"
+msgstr "कार्ड की ऊँचाई"
+
+msgid "Card gap"
+msgstr "कार्डों के बीच अंतर"
+
+msgid "Card content only"
+msgstr "केवल कार्ड सामग्री"
+
+msgid "Card radius"
+msgstr "कार्ड का कोना‑वक्र"
+
+msgid "Card image percentage"
+msgstr "कार्ड छवि प्रतिशत"
+
+msgid "Card image radius"
+msgstr "कार्ड छवि का कोना‑वक्र"
+
+msgid "Direction of the front of the card"
+msgstr "कार्ड के सामने की दिशा"
+
+msgid "Card front click/tap action"
+msgstr "कार्ड के सामने क्लिक/टैप क्रिया"
+
+msgid "If applicable"
+msgstr "यदि लागू हो"
+
+msgid "Show Comments?"
+msgstr "टिप्पणियाँ दिखाएँ?"
+
+msgid "Show layout icon?"
+msgstr "लेआउट आइकन दिखाएँ?"
+
+msgid "Target URL (for Navigate URL)"
+msgstr "लक्ष्य URL (Navigate URL के लिए)"
+
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+msgid "Wide"
+msgstr "चौड़ा"
+
+msgid "Full"
+msgstr "पूर्ण"
+
+msgid "Wrap"
+msgstr "लपेटें"
+
+msgid "Swipe"
+msgstr "स्वाइप"
+
+msgid "Fixed swipe"
+msgstr "स्थिर स्वाइप"
+
+msgid "Row"
+msgstr "पंक्ति"
+
+msgid "Column"
+msgstr "स्तंभ"
+
+msgid "Swipe on phone only"
+msgstr "केवल फोन पर स्वाइप"
+
+msgid "Row on phone only"
+msgstr "केवल फोन पर पंक्ति"
+
+msgid "Swipe on phone else row"
+msgstr "फोन पर स्वाइप, अन्य पर पंक्ति"
+
+msgid "Flip"
+msgstr "पलटें"
+
+msgid "Window"
+msgstr "विंडो"
+
+msgid "Navigate"
+msgstr "नेविगेट करें"
+
+msgid "Navigate (new window)"
+msgstr "नेविगेट करें (नई विंडो)"
+
+msgid "Navigate URL"
+msgstr "URL पर नेविगेट करें"
+
+msgid "Navigate URL (new window)"
+msgstr "URL पर नेविगेट करें (नई विंडो)"
+
+msgid "Show swipe icon?"
+msgstr "स्वाइप आइकन दिखाएँ?"
+
+msgid "Show block layout button?"
+msgstr "ब्लॉक लेआउट बटन दिखाएँ?"
+
+msgid "Show navigate button?"
+msgstr "नेविगेट बटन दिखाएँ?"
+
+msgid "Title over the picture?"
+msgstr "चित्र के ऊपर शीर्षक?"
+
+msgid "invalid format, please correct"
+msgstr "अमान्य प्रारूप, कृपया सुधारें"
+
+msgid "Site home URL"
+msgstr "साइट होम URL"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Submit"
+msgstr "सबमिट करें"
+
+msgid "More"
+msgstr "अधिक"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Content"
+msgstr "सामग्री"
+
+msgid "Dimensions"
+msgstr "आयाम"
+
+msgid "Actions"
+msgstr "क्रियाएँ"
+
+msgid "Your comment is awaiting moderation."
+msgstr "आपकी टिप्पणी मॉडरेशन की प्रतीक्षा कर रही है।"
+
+msgid "Visit Site"
+msgstr "साइट देखें"
+
+msgid "Reply"
+msgstr "उत्तर दें"
+
+msgid "Leave a comment"
+msgstr "टिप्पणी छोड़ें"
+
+msgid "Comments are closed."
+msgstr "टिप्पणियाँ बंद हैं।"
+
+msgid "Your comment"
+msgstr "आपकी टिप्पणी"
+
+msgid "Include WP headers?"
+msgstr "WP हेडर शामिल करें?"
+
+msgid "Face of the card"
+msgstr "कार्ड का सामने वाला भाग"
+
+msgid "Delete"
+msgstr "हटाएँ"
+
+msgid "Delete the file"
+msgstr "फ़ाइल हटाएँ"
+
+msgid "Error while deleting"
+msgstr "हटाते समय त्रुटि"
+
+msgid "Follow the page filter?"
+msgstr "पेज फ़िल्टर का पालन करें?"
+
+msgid "No action"
+msgstr "कोई कार्रवाई नहीं"
+
+msgid "Do not display"
+msgstr "प्रदर्शित न करें"
+
+msgid "All options"
+msgstr "सभी विकल्प"
+
+msgid "Show filter button?"
+msgstr "फ़िल्टर बटन दिखाएँ?"
+
+msgid "Swiffle Settings"
+msgstr "Swiffle सेटिंग्स"
+
+msgid "Zoom"
+msgstr "ज़ूम"
+
+msgid "Category"
+msgstr "श्रेणी"
+
+msgid "Title"
+msgstr "शीर्षक"
+
+msgid "Filter"
+msgstr "फ़िल्टर"
+
+msgid "Cards per page"
+msgstr "प्रति पृष्ठ कार्ड"
+
+msgid "See more"
+msgstr "और देखें"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Beginning"
+msgstr "शुरुआत"
+
+msgid "Embed code"
+msgstr "एम्बेड कोड"
+
+msgid "Copy the code"
+msgstr "कोड कॉपी करें"
+
+msgid "URLs allowed to embed"
+msgstr "एम्बेड करने के लिए अनुमत URLs"
+
+msgid "Service denied"
+msgstr "सेवा अस्वीकृत"
+
+msgid "An error has occurred. Please reload the page and try again."
+msgstr "एक त्रुटि हुई है। कृपया पेज को रीलोड करें और पुनः प्रयास करें।"
+
+msgid ""
+"This operation is not available in development. To test it, please open the "
+"page."
+msgstr ""
+"यह क्रिया विकास मोड में उपलब्ध नहीं है। परीक्षण करने के लिए पेज खोलें।"
+
+msgid "Thanks for installing! You can now"
+msgstr "इंस्टॉल करने के लिए धन्यवाद! अब आप"
+
+msgid "configure your grid"
+msgstr "अपनी ग्रिड कॉन्फ़िगर कर सकते हैं"
+
+msgid "or consult the"
+msgstr "या देखें"
+
+msgid "documentation"
+msgstr "दस्तावेज़"
+
+msgid "View PRO Plans"
+msgstr "PRO योजनाएँ देखें"
+
+msgid "No"
+msgstr "नहीं"
+
+msgid "Language (recommended: use the same for all blocks on same page)"
+msgstr ""
+"भाषा (अनुशंसित: उसी पृष्ठ के सभी ब्लॉकों में एक ही भाषा का उपयोग करें)"
+
+msgid "action canceled"
+msgstr "क्रिया रद्द की गई"
+
+msgid "Gallery style"
+msgstr "गैलरी शैली"
+
+msgid "Welcome to Swiffle Grid"
+msgstr "Swiffle Grid में आपका स्वागत है"
+
+msgid "Swiffle Grid is activated!"
+msgstr "Swiffle Grid सक्रिय हो गया है!"
+
+msgid "Visit the settings page"
+msgstr "सेटिंग्स पेज पर जाएँ"
+
+msgid "Image quality"
+msgstr "छवि गुणवत्ता"
+
+msgid "Min"
+msgstr "न्यूनतम"
+
+msgid "Max"
+msgstr "अधिकतम"
+
+msgid "Medium"
+msgstr "मध्यम"
+
+msgid ""
+"Remote URLs are not supported for this source. Please select a file from the"
+" Media Library."
+msgstr ""
+"इस स्रोत के लिए रिमोट URL समर्थित नहीं हैं। कृपया मीडिया लाइब्रेरी से एक "
+"फ़ाइल चुनें।"
+
+msgid "Allowed sources"
+msgstr "अनुमत स्रोत"
+
+msgid "Articles"
+msgstr "लेख"
+
+msgid "XLSX files"
+msgstr "XLSX फ़ाइलें"
+
+msgid "CSV files"
+msgstr "CSV फ़ाइलें"
+
+msgid "RSS feeds"
+msgstr "RSS फ़ीड"
+
+msgid ""
+"Only checked sources are exposed to this URL remotely. Leaving all unchecked"
+" authorizes nothing."
+msgstr ""
+"केवल चयनित स्रोत ही इस URL पर रिमोट रूप से उपलब्ध होते हैं। यदि कोई स्रोत "
+"चयनित नहीं है, तो कुछ भी अधिकृत नहीं होता।"
+
+msgid "Use Block API v3 (experimental)"
+msgstr "ब्लॉक API v3 का उपयोग करें (प्रायोगिक)"
+
+msgid ""
+"Switches the block editor to the newer Block API v3 (iframe editor), the "
+"direction WordPress is moving toward. Turned on automatically for WordPress "
+"7.0+ at activation, off by default on older versions — change it either way "
+"at any time without affecting already-published pages."
+msgstr ""
+"ब्लॉक एडिटर को नए ब्लॉक API v3 (आईफ़्रेम एडिटर) पर स्विच करता है, जो वह दिशा"
+" है जिस ओर WordPress बढ़ रहा है। सक्रियण के समय WordPress 7.0+ के लिए स्वतः "
+"चालू हो जाता है, पुराने संस्करणों पर डिफ़ॉल्ट रूप से बंद रहता है — इसे किसी "
+"भी समय दोनों दिशाओं में बदला जा सकता है, पहले से प्रकाशित पृष्ठों पर कोई असर"
+" डाले बिना।"
+
+msgid ""
+"Swiffle Grid requires Elementor 3.5 or higher for its widget to appear in "
+"the editor. Your current Elementor version is %s — please update Elementor."
+msgstr ""
+"एडिटर में विजेट दिखाने के लिए Swiffle Grid को Elementor 3.5 या उससे ऊपर की "
+"आवश्यकता है। आपका वर्तमान Elementor संस्करण %s है — कृपया Elementor अपडेट "
+"करें।"
+
+msgid "Full page"
+msgstr "पूर्ण पेज"
+
+msgid "HTML block"
+msgstr "HTML ब्लॉक"
+
+msgid ""
+"This domain is not yet on the source site's \"URLs allowed to embed\" list "
+"(Swiffle Grid settings). Add it there before publishing, or this block will "
+"show no data to visitors."
+msgstr ""
+"यह डोमेन अभी तक स्रोत साइट की \"एम्बेड करने के लिए अनुमत URLs\" सूची में "
+"नहीं है (Swiffle Grid सेटिंग्स)। प्रकाशित करने से पहले इसे वहाँ जोड़ें, "
+"अन्यथा यह ब्लॉक आगंतुकों को कोई डेटा नहीं दिखाएगा।"
+
+msgid "Media Library file"
+msgstr "मीडिया लाइब्रेरी फ़ाइल"
+
+msgid "Selected file:"
+msgstr "चयनित फ़ाइल:"
+
+msgid "Choose from Media Library"
+msgstr "मीडिया लाइब्रेरी से चुनें"
+
+msgid "Replace file"
+msgstr "फ़ाइल बदलें"
+
+msgid "Remove"
+msgstr "हटाएँ"
+
+msgid "File"
+msgstr "फ़ाइल"
+
+msgid "The selected file is empty."
+msgstr "चयनित फ़ाइल खाली है।"
+
+msgid ""
+"This file is not a valid XLSX spreadsheet. Select an .xlsx file, or use a "
+"CSV data source for a .csv file."
+msgstr ""
+"यह फ़ाइल मान्य XLSX स्प्रेडशीट नहीं है। कोई .xlsx फ़ाइल चुनें, या .csv फ़ाइल"
+" के लिए CSV डेटा स्रोत का उपयोग करें।"
+
+msgid "This file is not a text/CSV file."
+msgstr "यह फ़ाइल टेक्स्ट/CSV फ़ाइल नहीं है।"
+
+msgid "This file is not a CSV file (it looks like an HTML or XML document)."
+msgstr "यह फ़ाइल CSV फ़ाइल नहीं है (यह HTML या XML दस्तावेज़ जैसी दिखती है)।"
+
+msgid "This file is not a CSV file (it looks like JSON)."
+msgstr "यह फ़ाइल CSV फ़ाइल नहीं है (यह JSON जैसी दिखती है)।"
+
+msgid "The selected file has no readable header row."
+msgstr "चयनित फ़ाइल में कोई पठनीय हेडर पंक्ति नहीं है।"
+
+msgid ""
+"This looks like a comma-separated file — use the \"CSV\" data source instead"
+" of \"CSV (semicolon)\"."
+msgstr ""
+"यह अल्पविराम से अलग की गई फ़ाइल जैसी दिखती है — \"CSV (सेमीकोलन)\" के बजाय "
+"\"CSV\" डेटा स्रोत का उपयोग करें।"
+
+msgid ""
+"This looks like a semicolon-separated file — use the \"CSV (semicolon)\" "
+"data source instead of \"CSV\"."
+msgstr ""
+"यह सेमीकोलन से अलग की गई फ़ाइल जैसी दिखती है — \"CSV\" के बजाय \"CSV "
+"(सेमीकोलन)\" डेटा स्रोत का उपयोग करें।"
+
+msgid ""
+"This CSV has no Swiffle columns (TIT_, IMG_, SLIDE_, MAP_, ...). Check that "
+"the right file is selected."
+msgstr ""
+"इस CSV में कोई Swiffle कॉलम नहीं है (TIT_, IMG_, SLIDE_, MAP_, ...)। जांचें "
+"कि सही फ़ाइल चुनी गई है।"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Need Google Sheets, WooCommerce, or a Custom connector? Available in "
+"Swiffle Grid PRO."
+msgstr ""
+"Google Sheets, WooCommerce, या कस्टम कनेक्टर चाहिए? Swiffle Grid PRO में "
+"उपलब्ध है।"
+
+#: handlers/wp/get_wp_add_comment.php
+msgid ""
+"%s cannot be empty."
+msgstr ""
+"%s खाली नहीं हो सकता।"
+
+#: handlers/wp/get_wp_add_comment.php
+msgid ""
+"You must be <a href=\"%s\">logged in</a> to post a comment."
+msgstr ""
+"टिप्पणी पोस्ट करने के लिए आपको <a href=\"%s\">लॉग इन</a> होना चाहिए।"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Select an XLSX file from the Media Library."
+msgstr ""
+"मीडिया लाइब्रेरी से एक XLSX फ़ाइल चुनें।"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Select a CSV file from the Media Library."
+msgstr ""
+"मीडिया लाइब्रेरी से एक CSV फ़ाइल चुनें।"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"WordPress categories"
+msgstr ""
+"WordPress श्रेणियाँ"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Language (applies after save & reload — use same language on all blocks)"
+msgstr ""
+"भाषा (सेव और रीलोड के बाद लागू होती है — सभी ब्लॉक्स पर एक ही भाषा का "
+"उपयोग करें)"
+
+#: swiffle_admin.php
+msgid ""
+"The URLs allowed to integrate Swiffle blocks remotely from this server."
+msgstr ""
+"वे URL जिन्हें इस सर्वर से रिमोट रूप से Swiffle ब्लॉक्स को एकीकृत करने "
+"की अनुमति है।"
+
+#: swiffle_admin.php
+msgid ""
+"+ Add another URL"
+msgstr ""
+"+ एक और URL जोड़ें"
+
+#: swiffle_admin.php
+msgid ""
+"Swiffle Grid Pro"
+msgstr ""
+"Swiffle Grid Pro"
+
+#: swiffle_admin.php
+msgid ""
+"A separate, paid plugin that adds WooCommerce and Custom data source "
+"connectors, plus live Google Sheets integration."
+msgstr ""
+"एक अलग, सशुल्क प्लगइन जो WooCommerce और कस्टम डेटा स्रोत कनेक्टर, साथ ही "
+"लाइव Google Sheets एकीकरण जोड़ता है।"
+
+msgid ""
+"No response from the source site — check the URL is correct and reachable."
+msgstr "स्रोत साइट से कोई प्रतिक्रिया नहीं — जाँच करें कि URL सही और सुलभ है।"
+
+msgid "Edition mode, navigation cancelled!"
+msgstr "संपादन मोड, नेविगेशन रद्द किया गया!"
+
+msgid "Woo"
+msgstr "Woo"
+
+msgid "source"
+msgstr "स्रोत"

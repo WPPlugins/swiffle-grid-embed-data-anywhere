@@ -1,0 +1,8 @@
+  /* Limit font size in admin OVERLOAD WP STANDARD*/
+  .blocks-base-control__label{
+    font-size:12px;
+    font-weight: 700;
+  }
+.hidden{
+	display:none;
+}

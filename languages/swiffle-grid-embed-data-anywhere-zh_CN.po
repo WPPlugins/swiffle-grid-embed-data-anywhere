@@ -1,0 +1,570 @@
+# Translation of Plugins - Swiffle Grid - Stable (latest release) in Chinese (Simplified)
+# This file is distributed under the same license as the Plugins - Swiffle Grid - Stable (latest release) package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Plugins - Swiffle V1.1\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-09-05 21:21+0200\n"
+"Last-Translator: CharmettesBros\n"
+"Language-Team: Swiffle Grid\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.5\n"
+
+#. Author URI of the plugin
+#. Author of the plugin
+msgid "Swiffle Grid"
+msgstr "Swiffle Grid"
+
+msgid "Block properties"
+msgstr "区块属性"
+
+msgid "Cards properties"
+msgstr "卡片属性"
+
+msgid "Data source"
+msgstr "数据源"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Data"
+msgstr "数据"
+
+msgid "No data"
+msgstr "无数据"
+
+msgid "Block width"
+msgstr "区块宽度"
+
+msgid "Default block layout"
+msgstr "默认区块布局"
+
+msgid "Show layout button?"
+msgstr "显示布局按钮？"
+
+msgid "Show card flow title?"
+msgstr "显示卡片流标题？"
+
+msgid "Title font size"
+msgstr "标题字体大小"
+
+msgid "Back of the card"
+msgstr "卡片背面"
+
+msgid "Show no data error?"
+msgstr "显示无数据错误？"
+
+msgid "Card flow title (auto if empty)"
+msgstr "卡片流标题（为空则自动）"
+
+msgid "Image adjustment"
+msgstr "图像调整"
+
+msgid "Cover"
+msgstr "覆盖"
+
+msgid "Height 100%"
+msgstr "高度 100%"
+
+msgid "Width 100%"
+msgstr "宽度 100%"
+
+#. Colors
+msgid "Colors"
+msgstr "颜色"
+
+msgid "Card title background"
+msgstr "卡片标题背景"
+
+msgid "Card title text"
+msgstr "卡片标题文字"
+
+msgid "Card background"
+msgstr "卡片背景"
+
+msgid "Card text"
+msgstr "卡片文字"
+
+msgid "Button background"
+msgstr "按钮背景"
+
+msgid "Button text"
+msgstr "按钮文字"
+
+msgid "Comments background"
+msgstr "评论背景"
+
+#. Colors END
+msgid "Show card abstract?"
+msgstr "显示卡片摘要？"
+
+msgid "Card width"
+msgstr "卡片宽度"
+
+msgid "Max card width"
+msgstr "卡片最大宽度"
+
+msgid "Card height"
+msgstr "卡片高度"
+
+msgid "Card gap"
+msgstr "卡片间距"
+
+msgid "Card content only"
+msgstr "仅卡片内容"
+
+msgid "Card radius"
+msgstr "卡片圆角"
+
+msgid "Card image percentage"
+msgstr "卡片图像比例"
+
+msgid "Card image radius"
+msgstr "卡片图像圆角"
+
+msgid "Direction of the front of the card"
+msgstr "卡片正面的方向"
+
+msgid "Card front click/tap action"
+msgstr "点击/轻触卡片正面的动作"
+
+msgid "If applicable"
+msgstr "如适用"
+
+msgid "Show Comments?"
+msgstr "显示评论？"
+
+msgid "Show layout icon?"
+msgstr "显示布局图标？"
+
+msgid "Target URL (for Navigate URL)"
+msgstr "目标URL（用于跳转）"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Wide"
+msgstr "宽"
+
+msgid "Full"
+msgstr "全宽"
+
+msgid "Wrap"
+msgstr "换行"
+
+msgid "Swipe"
+msgstr "滑动"
+
+msgid "Fixed swipe"
+msgstr "固定滑动"
+
+msgid "Row"
+msgstr "行"
+
+msgid "Column"
+msgstr "列"
+
+msgid "Swipe on phone only"
+msgstr "仅在手机上滑动"
+
+msgid "Row on phone only"
+msgstr "仅在手机上显示为行"
+
+msgid "Swipe on phone else row"
+msgstr "手机上滑动，其他设备上显示为行"
+
+msgid "Flip"
+msgstr "翻转"
+
+msgid "Window"
+msgstr "窗口"
+
+msgid "Navigate"
+msgstr "导航"
+
+msgid "Navigate (new window)"
+msgstr "导航（新窗口）"
+
+msgid "Navigate URL"
+msgstr "导航到URL"
+
+msgid "Navigate URL (new window)"
+msgstr "导航到URL（新窗口）"
+
+msgid "Show swipe icon?"
+msgstr "显示滑动图标？"
+
+msgid "Show block layout button?"
+msgstr "显示区块布局按钮？"
+
+msgid "Show navigate button?"
+msgstr "显示导航按钮？"
+
+msgid "Title over the picture?"
+msgstr "标题显示在图片上？"
+
+msgid "invalid format, please correct"
+msgstr "格式无效，请更正"
+
+msgid "Site home URL"
+msgstr "网站主页URL"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Submit"
+msgstr "提交"
+
+msgid "More"
+msgstr "更多"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Content"
+msgstr "内容"
+
+msgid "Dimensions"
+msgstr "尺寸"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Your comment is awaiting moderation."
+msgstr "您的评论正在等待审核。"
+
+msgid "Visit Site"
+msgstr "访问网站"
+
+msgid "Reply"
+msgstr "回复"
+
+msgid "Leave a comment"
+msgstr "发表评论"
+
+msgid "Comments are closed."
+msgstr "评论已关闭。"
+
+msgid "Your comment"
+msgstr "您的评论"
+
+msgid "Include WP headers?"
+msgstr "包含 WP 头部？"
+
+msgid "Face of the card"
+msgstr "卡片正面"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete the file"
+msgstr "删除文件"
+
+msgid "Error while deleting"
+msgstr "删除时出错"
+
+msgid "Follow the page filter?"
+msgstr "跟随页面过滤器？"
+
+msgid "No action"
+msgstr "无操作"
+
+msgid "Do not display"
+msgstr "不显示"
+
+msgid "All options"
+msgstr "所有选项"
+
+msgid "Show filter button?"
+msgstr "显示过滤按钮？"
+
+msgid "Swiffle Settings"
+msgstr "Swiffle 设置"
+
+msgid "Zoom"
+msgstr "缩放"
+
+msgid "Category"
+msgstr "分类"
+
+msgid "Title"
+msgstr "标题"
+
+msgid "Filter"
+msgstr "筛选"
+
+msgid "Cards per page"
+msgstr "每页卡片数"
+
+msgid "See more"
+msgstr "查看更多"
+
+msgid "Previous"
+msgstr "上一页"
+
+msgid "Beginning"
+msgstr "开头"
+
+msgid "Embed code"
+msgstr "嵌入代码"
+
+msgid "Copy the code"
+msgstr "复制代码"
+
+msgid "URLs allowed to embed"
+msgstr "允许嵌入的 URL"
+
+msgid "Service denied"
+msgstr "服务被拒绝"
+
+msgid "An error has occurred. Please reload the page and try again."
+msgstr "发生错误。请刷新页面并重试。"
+
+msgid ""
+"This operation is not available in development. To test it, please open the "
+"page."
+msgstr "此操作在开发模式下不可用。要测试，请打开页面。"
+
+msgid "Thanks for installing! You can now"
+msgstr "感谢安装！您现在可以"
+
+msgid "configure your grid"
+msgstr "配置您的网格"
+
+msgid "or consult the"
+msgstr "或查看"
+
+msgid "documentation"
+msgstr "文档"
+
+msgid "View PRO Plans"
+msgstr "查看 PRO 计划"
+
+msgid "No"
+msgstr "否"
+
+msgid "Language (recommended: use the same for all blocks on same page)"
+msgstr "语言（建议：同一页面的所有区块使用相同语言）"
+
+msgid "action canceled"
+msgstr "操作已取消"
+
+msgid "Gallery style"
+msgstr "图库样式"
+
+msgid "Welcome to Swiffle Grid"
+msgstr "欢迎使用 Swiffle Grid"
+
+msgid "Swiffle Grid is activated!"
+msgstr "Swiffle Grid 已激活！"
+
+msgid "Visit the settings page"
+msgstr "访问设置页面"
+
+msgid "Image quality"
+msgstr "图像质量"
+
+msgid "Min"
+msgstr "最低"
+
+msgid "Max"
+msgstr "最高"
+
+msgid "Medium"
+msgstr "中等"
+
+msgid "Allowed sources"
+msgstr "允许的来源"
+
+msgid "Articles"
+msgstr "文章"
+
+msgid "XLSX files"
+msgstr "XLSX 文件"
+
+msgid "CSV files"
+msgstr "CSV 文件"
+
+msgid "RSS feeds"
+msgstr "RSS 订阅源"
+
+msgid ""
+"Only checked sources are exposed to this URL remotely. Leaving all unchecked"
+" authorizes nothing."
+msgstr "只有勾选的来源会远程暴露给此 URL。若全部未勾选，则不会授权任何内容。"
+
+msgid "Use Block API v3 (experimental)"
+msgstr "使用区块 API v3（实验性）"
+
+msgid ""
+"Switches the block editor to the newer Block API v3 (iframe editor), the "
+"direction WordPress is moving toward. Turned on automatically for WordPress "
+"7.0+ at activation, off by default on older versions — change it either way "
+"at any time without affecting already-published pages."
+msgstr ""
+"将区块编辑器切换到更新的区块 API v3（iframe 编辑器），这是 WordPress 未来发展的方向。在 WordPress 7.0 "
+"及以上版本激活插件时会自动开启，旧版本默认关闭——可随时双向切换，不会影响已发布的页面。"
+
+msgid ""
+"Swiffle Grid requires Elementor 3.5 or higher for its widget to appear in "
+"the editor. Your current Elementor version is %s — please update Elementor."
+msgstr ""
+"Swiffle Grid 需要 Elementor 3.5 或更高版本，其小部件才能在编辑器中显示。你当前的 Elementor 版本是 %s — "
+"请更新 Elementor。"
+
+msgid "Full page"
+msgstr "完整页面"
+
+msgid "HTML block"
+msgstr "HTML 块"
+
+msgid ""
+"This domain is not yet on the source site's \"URLs allowed to embed\" list "
+"(Swiffle Grid settings). Add it there before publishing, or this block will "
+"show no data to visitors."
+msgstr ""
+"此域名尚未加入源站点的\"允许嵌入的 URL\"列表(Swiffle Grid 设置)。请在发布前将其添加到列表,否则此区块将不会向访客显示任何数据。"
+
+msgid "Media Library file"
+msgstr "媒体库文件"
+
+msgid "Selected file:"
+msgstr "已选择的文件："
+
+msgid "Choose from Media Library"
+msgstr "从媒体库选择"
+
+msgid "Replace file"
+msgstr "替换文件"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "File"
+msgstr "文件"
+
+msgid "The selected file is empty."
+msgstr "所选文件为空。"
+
+msgid ""
+"This file is not a valid XLSX spreadsheet. Select an .xlsx file, or use a "
+"CSV data source for a .csv file."
+msgstr "此文件不是有效的 XLSX 电子表格。请选择 .xlsx 文件，或对 .csv 文件使用 CSV 数据源。"
+
+msgid "This file is not a text/CSV file."
+msgstr "此文件不是文本/CSV 文件。"
+
+msgid "This file is not a CSV file (it looks like an HTML or XML document)."
+msgstr "此文件不是 CSV 文件（看起来像 HTML 或 XML 文档）。"
+
+msgid "This file is not a CSV file (it looks like JSON)."
+msgstr "此文件不是 CSV 文件（看起来像 JSON）。"
+
+msgid "The selected file has no readable header row."
+msgstr "所选文件没有可读的表头行。"
+
+msgid ""
+"This looks like a comma-separated file — use the \"CSV\" data source instead"
+" of \"CSV (semicolon)\"."
+msgstr "这看起来是逗号分隔的文件 —— 请使用「CSV」数据源，而不是「CSV（分号）」。"
+
+msgid ""
+"This looks like a semicolon-separated file — use the \"CSV (semicolon)\" "
+"data source instead of \"CSV\"."
+msgstr "这看起来是分号分隔的文件 —— 请使用「CSV（分号）」数据源，而不是「CSV」。"
+
+msgid ""
+"This CSV has no Swiffle columns (TIT_, IMG_, SLIDE_, MAP_, ...). Check that "
+"the right file is selected."
+msgstr "此 CSV 没有 Swiffle 列（TIT_、IMG_、SLIDE_、MAP_ 等）。请检查是否选择了正确的文件。"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Need Google Sheets, WooCommerce, or a Custom connector? Available in "
+"Swiffle Grid PRO."
+msgstr ""
+"需要 Google Sheets、WooCommerce 或自定义连接器？Swiffle Grid PRO 中可用。"
+
+#: handlers/wp/get_wp_add_comment.php
+msgid ""
+"%s cannot be empty."
+msgstr ""
+"%s 不能为空。"
+
+#: handlers/wp/get_wp_add_comment.php
+msgid ""
+"You must be <a href=\"%s\">logged in</a> to post a comment."
+msgstr ""
+"您必须<a href=\"%s\">登录</a>才能发表评论。"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Select an XLSX file from the Media Library."
+msgstr ""
+"从媒体库中选择一个 XLSX 文件。"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Select a CSV file from the Media Library."
+msgstr ""
+"从媒体库中选择一个 CSV 文件。"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"WordPress categories"
+msgstr ""
+"WordPress 分类"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Language (applies after save & reload — use same language on all blocks)"
+msgstr ""
+"语言（保存并重新加载后生效 — 请在所有区块中使用相同的语言）"
+
+#: swiffle_admin.php
+msgid ""
+"The URLs allowed to integrate Swiffle blocks remotely from this server."
+msgstr ""
+"允许从此服务器远程整合 Swiffle 区块的网址。"
+
+#: swiffle_admin.php
+msgid ""
+"+ Add another URL"
+msgstr ""
+"+ 添加另一个网址"
+
+#: swiffle_admin.php
+msgid ""
+"Swiffle Grid Pro"
+msgstr ""
+"Swiffle Grid Pro"
+
+#: swiffle_admin.php
+msgid ""
+"A separate, paid plugin that adds WooCommerce and Custom data source "
+"connectors, plus live Google Sheets integration."
+msgstr ""
+"一个独立的付费插件，增加了 WooCommerce 和自定义数据源连接器，以及与 Google 表格的实时集成。"
+
+msgid ""
+"Remote URLs are not supported for this source. Please select a file from the"
+" Media Library."
+msgstr ""
+"此数据源不支持远程网址，请从媒体库中选择一个文件。"
+
+msgid ""
+"No response from the source site — check the URL is correct and reachable."
+msgstr "源站点无响应 — 请检查网址是否正确且可访问。"
+
+msgid "Edition mode, navigation cancelled!"
+msgstr "编辑模式，导航已取消！"
+
+msgid "Woo"
+msgstr "Woo"
+
+msgid "source"
+msgstr "来源"

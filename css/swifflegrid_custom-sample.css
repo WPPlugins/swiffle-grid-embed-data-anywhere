@@ -1,0 +1,15 @@
+/**
+ * EXAMPLE — Swiffle Grid custom CSS
+ * ------------------------------------------------------------------
+ * Rename this file to "swifflegrid_custom.css" (same folder) to
+ * activate it. Anything here loads after the plugin's own
+ * stylesheet, so it can override any Swiffle Grid style.
+ *
+ * Uncomment (or replace with your own CSS) after renaming.
+ */
+
+/*
+body {
+    font-family: Georgia, serif;
+}
+*/

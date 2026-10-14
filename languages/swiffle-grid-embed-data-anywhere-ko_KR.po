@@ -1,0 +1,575 @@
+# Translation of Plugins - Swiffle Grid - Stable (latest release) in Korean (South Korea)
+# This file is distributed under the same license as the Plugins - Swiffle Grid - Stable (latest release) package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Plugins - Swiffle V1.1\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-09-05 21:21+0200\n"
+"Last-Translator: CharmettesBros\n"
+"Language-Team: Swiffle Grid\n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.5\n"
+
+#. Author URI of the plugin
+#. Author of the plugin
+msgid "Swiffle Grid"
+msgstr "Swiffle Grid"
+
+msgid "Block properties"
+msgstr "블록 속성"
+
+msgid "Cards properties"
+msgstr "카드 속성"
+
+msgid "Data source"
+msgstr "데이터 소스"
+
+msgid "Source"
+msgstr "소스"
+
+msgid "Data"
+msgstr "데이터"
+
+msgid "No data"
+msgstr "데이터 없음"
+
+msgid "Block width"
+msgstr "블록 너비"
+
+msgid "Default block layout"
+msgstr "기본 블록 레이아웃"
+
+msgid "Show layout button?"
+msgstr "레이아웃 버튼 표시?"
+
+msgid "Show card flow title?"
+msgstr "카드 흐름 제목 표시?"
+
+msgid "Title font size"
+msgstr "제목 글꼴 크기"
+
+msgid "Back of the card"
+msgstr "카드 뒷면"
+
+msgid "Show no data error?"
+msgstr "데이터 없음 오류 표시?"
+
+msgid "Card flow title (auto if empty)"
+msgstr "카드 흐름 제목 (비어 있으면 자동)"
+
+msgid "Image adjustment"
+msgstr "이미지 조정"
+
+msgid "Cover"
+msgstr "커버"
+
+msgid "Height 100%"
+msgstr "높이 100%"
+
+msgid "Width 100%"
+msgstr "너비 100%"
+
+#. Colors
+msgid "Colors"
+msgstr "색상"
+
+msgid "Card title background"
+msgstr "카드 제목 배경"
+
+msgid "Card title text"
+msgstr "카드 제목 텍스트"
+
+msgid "Card background"
+msgstr "카드 배경"
+
+msgid "Card text"
+msgstr "카드 텍스트"
+
+msgid "Button background"
+msgstr "버튼 배경"
+
+msgid "Button text"
+msgstr "버튼 텍스트"
+
+msgid "Comments background"
+msgstr "댓글 배경"
+
+#. Colors END
+msgid "Show card abstract?"
+msgstr "카드 요약을 표시할까요?"
+
+msgid "Card width"
+msgstr "카드 너비"
+
+msgid "Max card width"
+msgstr "카드 최대 너비"
+
+msgid "Card height"
+msgstr "카드 높이"
+
+msgid "Card gap"
+msgstr "카드 간격"
+
+msgid "Card content only"
+msgstr "카드 내용만"
+
+msgid "Card radius"
+msgstr "카드 모서리 반경"
+
+msgid "Card image percentage"
+msgstr "카드 이미지 비율"
+
+msgid "Card image radius"
+msgstr "카드 이미지 모서리 반경"
+
+msgid "Direction of the front of the card"
+msgstr "카드 앞면 방향"
+
+msgid "Card front click/tap action"
+msgstr "카드 앞면 클릭/탭 동작"
+
+msgid "If applicable"
+msgstr "해당되는 경우"
+
+msgid "Show Comments?"
+msgstr "댓글 표시?"
+
+msgid "Show layout icon?"
+msgstr "레이아웃 아이콘 표시?"
+
+msgid "Target URL (for Navigate URL)"
+msgstr "대상 URL (URL 이동)"
+
+msgid "Default"
+msgstr "기본"
+
+msgid "Wide"
+msgstr "넓게"
+
+msgid "Full"
+msgstr "전체"
+
+msgid "Wrap"
+msgstr "줄바꿈"
+
+msgid "Swipe"
+msgstr "스와이프"
+
+msgid "Fixed swipe"
+msgstr "고정 스와이프"
+
+msgid "Row"
+msgstr "행"
+
+msgid "Column"
+msgstr "열"
+
+msgid "Swipe on phone only"
+msgstr "휴대폰에서만 스와이프"
+
+msgid "Row on phone only"
+msgstr "휴대폰에서만 행 표시"
+
+msgid "Swipe on phone else row"
+msgstr "휴대폰에서는 스와이프, 다른 기기에서는 행"
+
+msgid "Flip"
+msgstr "뒤집기"
+
+msgid "Window"
+msgstr "창"
+
+msgid "Navigate"
+msgstr "이동"
+
+msgid "Navigate (new window)"
+msgstr "이동 (새 창)"
+
+msgid "Navigate URL"
+msgstr "URL로 이동"
+
+msgid "Navigate URL (new window)"
+msgstr "URL로 이동 (새 창)"
+
+msgid "Show swipe icon?"
+msgstr "스와이프 아이콘 표시?"
+
+msgid "Show block layout button?"
+msgstr "블록 레이아웃 버튼 표시?"
+
+msgid "Show navigate button?"
+msgstr "이동 버튼 표시?"
+
+msgid "Title over the picture?"
+msgstr "이미지 위에 제목 표시?"
+
+msgid "invalid format, please correct"
+msgstr "잘못된 형식입니다. 수정해주세요."
+
+msgid "Site home URL"
+msgstr "사이트 홈 URL"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Submit"
+msgstr "제출"
+
+msgid "More"
+msgstr "더 보기"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Content"
+msgstr "콘텐츠"
+
+msgid "Dimensions"
+msgstr "크기"
+
+msgid "Actions"
+msgstr "작업"
+
+msgid "Your comment is awaiting moderation."
+msgstr "댓글이 검토 대기 중입니다."
+
+msgid "Visit Site"
+msgstr "사이트 방문"
+
+msgid "Reply"
+msgstr "답글"
+
+msgid "Leave a comment"
+msgstr "댓글 남기기"
+
+msgid "Comments are closed."
+msgstr "댓글이 닫혔습니다."
+
+msgid "Your comment"
+msgstr "당신의 댓글"
+
+msgid "Include WP headers?"
+msgstr "WP 헤더 포함?"
+
+msgid "Face of the card"
+msgstr "카드 앞면"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "Delete the file"
+msgstr "파일 삭제"
+
+msgid "Error while deleting"
+msgstr "삭제 중 오류 발생"
+
+msgid "Follow the page filter?"
+msgstr "페이지 필터를 따르기?"
+
+msgid "No action"
+msgstr "동작 없음"
+
+msgid "Do not display"
+msgstr "표시하지 않음"
+
+msgid "All options"
+msgstr "모든 옵션"
+
+msgid "Show filter button?"
+msgstr "필터 버튼 표시?"
+
+msgid "Swiffle Settings"
+msgstr "Swiffle 설정"
+
+msgid "Zoom"
+msgstr "확대"
+
+msgid "Category"
+msgstr "카테고리"
+
+msgid "Title"
+msgstr "제목"
+
+msgid "Filter"
+msgstr "필터"
+
+msgid "Cards per page"
+msgstr "페이지당 카드 수"
+
+msgid "See more"
+msgstr "더 보기"
+
+msgid "Previous"
+msgstr "이전"
+
+msgid "Beginning"
+msgstr "처음"
+
+msgid "Embed code"
+msgstr "임베드 코드"
+
+msgid "Copy the code"
+msgstr "코드 복사"
+
+msgid "URLs allowed to embed"
+msgstr "임베드가 허용된 URL"
+
+msgid "Service denied"
+msgstr "서비스 거부됨"
+
+msgid "An error has occurred. Please reload the page and try again."
+msgstr "오류가 발생했습니다. 페이지를 새로고침하고 다시 시도하세요."
+
+msgid ""
+"This operation is not available in development. To test it, please open the "
+"page."
+msgstr "이 작업은 개발 모드에서 사용할 수 없습니다. 테스트하려면 페이지를 여세요."
+
+msgid "Thanks for installing! You can now"
+msgstr "설치해주셔서 감사합니다! 이제"
+
+msgid "configure your grid"
+msgstr "그리드를 구성할 수 있습니다"
+
+msgid "or consult the"
+msgstr "또는 다음을 확인하세요"
+
+msgid "documentation"
+msgstr "문서"
+
+msgid "View PRO Plans"
+msgstr "PRO 플랜 보기"
+
+msgid "No"
+msgstr "아니요"
+
+msgid "Language (recommended: use the same for all blocks on same page)"
+msgstr "언어 (권장: 동일한 페이지의 모든 블록에서 동일한 언어 사용)"
+
+msgid "action canceled"
+msgstr "작업이 취소되었습니다"
+
+msgid "Gallery style"
+msgstr "갤러리 스타일"
+
+msgid "Welcome to Swiffle Grid"
+msgstr "Swiffle Grid에 오신 것을 환영합니다"
+
+msgid "Swiffle Grid is activated!"
+msgstr "Swiffle Grid가 활성화되었습니다!"
+
+msgid "Visit the settings page"
+msgstr "설정 페이지로 이동"
+
+msgid "Image quality"
+msgstr "이미지 품질"
+
+msgid "Min"
+msgstr "최소"
+
+msgid "Max"
+msgstr "최대"
+
+msgid "Medium"
+msgstr "중간"
+
+msgid ""
+"Remote URLs are not supported for this source. Please select a file from the"
+" Media Library."
+msgstr "이 소스에서는 원격 URL이 지원되지 않습니다. 미디어 라이브러리에서 파일을 선택하세요."
+
+msgid "Allowed sources"
+msgstr "허용된 소스"
+
+msgid "Articles"
+msgstr "기사"
+
+msgid "XLSX files"
+msgstr "XLSX 파일"
+
+msgid "CSV files"
+msgstr "CSV 파일"
+
+msgid "RSS feeds"
+msgstr "RSS 피드"
+
+msgid ""
+"Only checked sources are exposed to this URL remotely. Leaving all unchecked"
+" authorizes nothing."
+msgstr "선택된 소스만 이 URL에 원격으로 노출됩니다. 아무 것도 선택하지 않으면 어떤 것도 허용되지 않습니다."
+
+msgid "Use Block API v3 (experimental)"
+msgstr "블록 API v3 사용(실험적 기능)"
+
+msgid ""
+"Switches the block editor to the newer Block API v3 (iframe editor), the "
+"direction WordPress is moving toward. Turned on automatically for WordPress "
+"7.0+ at activation, off by default on older versions — change it either way "
+"at any time without affecting already-published pages."
+msgstr ""
+"블록 에디터를 최신 블록 API v3(iframe 에디터)로 전환합니다. 이는 WordPress가 나아가는 방향입니다. WordPress"
+" 7.0 이상에서는 활성화 시 자동으로 켜지며, 이전 버전에서는 기본적으로 꺼져 있습니다 — 언제든지 양방향으로 변경할 수 있으며 이미 "
+"게시된 페이지에는 영향을 주지 않습니다."
+
+msgid ""
+"Swiffle Grid requires Elementor 3.5 or higher for its widget to appear in "
+"the editor. Your current Elementor version is %s — please update Elementor."
+msgstr ""
+"Swiffle Grid 위젯이 편집기에 표시되려면 Elementor 3.5 이상이 필요합니다. 현재 Elementor 버전은 %s입니다 "
+"— Elementor를 업데이트해 주세요."
+
+msgid "Full page"
+msgstr "전체 페이지"
+
+msgid "HTML block"
+msgstr "HTML 블록"
+
+msgid ""
+"This domain is not yet on the source site's \"URLs allowed to embed\" list "
+"(Swiffle Grid settings). Add it there before publishing, or this block will "
+"show no data to visitors."
+msgstr ""
+"이 도메인은 아직 소스 사이트의 \"임베드가 허용된 URL\" 목록에 없습니다(Swiffle Grid 설정). 게시하기 전에 그곳에 "
+"추가하세요. 그렇지 않으면 이 블록은 방문자에게 데이터를 표시하지 않습니다."
+
+msgid "Media Library file"
+msgstr "미디어 라이브러리 파일"
+
+msgid "Selected file:"
+msgstr "선택한 파일:"
+
+msgid "Choose from Media Library"
+msgstr "미디어 라이브러리에서 선택"
+
+msgid "Replace file"
+msgstr "파일 교체"
+
+msgid "Remove"
+msgstr "제거"
+
+msgid "File"
+msgstr "파일"
+
+msgid "The selected file is empty."
+msgstr "선택한 파일이 비어 있습니다."
+
+msgid ""
+"This file is not a valid XLSX spreadsheet. Select an .xlsx file, or use a "
+"CSV data source for a .csv file."
+msgstr ""
+"이 파일은 유효한 XLSX 스프레드시트가 아닙니다. .xlsx 파일을 선택하거나 .csv 파일에는 CSV 데이터 소스를 사용하세요."
+
+msgid "This file is not a text/CSV file."
+msgstr "이 파일은 텍스트/CSV 파일이 아닙니다."
+
+msgid "This file is not a CSV file (it looks like an HTML or XML document)."
+msgstr "이 파일은 CSV 파일이 아닙니다(HTML 또는 XML 문서로 보입니다)."
+
+msgid "This file is not a CSV file (it looks like JSON)."
+msgstr "이 파일은 CSV 파일이 아닙니다(JSON으로 보입니다)."
+
+msgid "The selected file has no readable header row."
+msgstr "선택한 파일에 읽을 수 있는 헤더 행이 없습니다."
+
+msgid ""
+"This looks like a comma-separated file — use the \"CSV\" data source instead"
+" of \"CSV (semicolon)\"."
+msgstr "쉼표로 구분된 파일 같습니다 — \"CSV (세미콜론)\" 대신 \"CSV\" 데이터 소스를 사용하세요."
+
+msgid ""
+"This looks like a semicolon-separated file — use the \"CSV (semicolon)\" "
+"data source instead of \"CSV\"."
+msgstr "세미콜론으로 구분된 파일 같습니다 — \"CSV\" 대신 \"CSV (세미콜론)\" 데이터 소스를 사용하세요."
+
+msgid ""
+"This CSV has no Swiffle columns (TIT_, IMG_, SLIDE_, MAP_, ...). Check that "
+"the right file is selected."
+msgstr ""
+"이 CSV에는 Swiffle 열(TIT_, IMG_, SLIDE_, MAP_ 등)이 없습니다. 올바른 파일을 선택했는지 확인하세요."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Need Google Sheets, WooCommerce, or a Custom connector? Available in "
+"Swiffle Grid PRO."
+msgstr ""
+"Google Sheets, WooCommerce 또는 사용자 정의 커넥터가 필요하신가요? Swiffle Grid PRO에서 사용할 "
+"수 있습니다."
+
+#: handlers/wp/get_wp_add_comment.php
+msgid ""
+"%s cannot be empty."
+msgstr ""
+"%s은(는) 비워둘 수 없습니다."
+
+#: handlers/wp/get_wp_add_comment.php
+msgid ""
+"You must be <a href=\"%s\">logged in</a> to post a comment."
+msgstr ""
+"댓글을 작성하려면 <a href=\"%s\">로그인</a>해야 합니다."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Select an XLSX file from the Media Library."
+msgstr ""
+"미디어 라이브러리에서 XLSX 파일을 선택하세요."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Select a CSV file from the Media Library."
+msgstr ""
+"미디어 라이브러리에서 CSV 파일을 선택하세요."
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"WordPress categories"
+msgstr ""
+"WordPress 카테고리"
+
+#: includes/elementor/widget_swiffle_grid.php
+msgid ""
+"Language (applies after save & reload — use same language on all blocks)"
+msgstr ""
+"언어(저장 후 새로고침하면 적용됩니다 — 모든 블록에 동일한 언어를 사용하세요)"
+
+#: swiffle_admin.php
+msgid ""
+"The URLs allowed to integrate Swiffle blocks remotely from this server."
+msgstr ""
+"이 서버에서 Swiffle 블록을 원격으로 통합할 수 있도록 허용된 URL입니다."
+
+#: swiffle_admin.php
+msgid ""
+"+ Add another URL"
+msgstr ""
+"+ URL 추가"
+
+#: swiffle_admin.php
+msgid ""
+"Swiffle Grid Pro"
+msgstr ""
+"Swiffle Grid Pro"
+
+#: swiffle_admin.php
+msgid ""
+"A separate, paid plugin that adds WooCommerce and Custom data source "
+"connectors, plus live Google Sheets integration."
+msgstr ""
+"WooCommerce 및 사용자 정의 데이터 소스 커넥터와 실시간 Google Sheets 연동을 추가하는 별도의 유료 "
+"플러그인입니다."
+
+msgid ""
+"No response from the source site — check the URL is correct and reachable."
+msgstr "소스 사이트에서 응답이 없습니다 — URL이 올바르고 접근 가능한지 확인하세요."
+
+msgid "Edition mode, navigation cancelled!"
+msgstr "편집 모드, 탐색이 취소되었습니다!"
+
+msgid "Woo"
+msgstr "Woo"
+
+msgid "source"
+msgstr "출처"

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="#1e1e1e" />
+  <g transform="translate(64,0) scale(-1,1)">
+    <ellipse cx="32" cy="58" rx="10" ry="3" fill="#00aaff" opacity="0.2" />
+    <rect x="10" y="14" width="28" height="36" rx="4"
+          fill="#2c2c2c" stroke="#00aaff" stroke-width="2" />
+    <line x1="14" y1="36" x2="30" y2="36" stroke="#e0e0e0" stroke-width="2" />
+    <line x1="14" y1="42" x2="24" y2="42" stroke="#e0e0e0" stroke-width="2" />
+    <rect x="16" y="10" width="28" height="36" rx="4"
+          fill="#2c2c2c" stroke="#00aaff" stroke-width="2"
+          transform="rotate(20 32 62)" />
+    <g transform="scale(1,-1) translate(-2,-68)">
+      <path d="M22 48 C30 52, 44 40, 46 28"
+            fill="none" stroke="#00aaff" stroke-width="2"
+            marker-end="url(#arrowhead)" />
+    </g>
+  </g>
+  <defs>
+    <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="3" refY="2.5" orient="auto">
+      <polygon points="0 0, 6 2.5, 0 5" fill="#00aaff" />
+    </marker>
+  </defs>
+</svg>

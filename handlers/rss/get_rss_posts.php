@@ -1,0 +1,376 @@
+<?php
+if (!defined('ABSPATH')) exit;
+
+/**
+ * Handler: Get RSS / Atom Feed Data
+ *
+ * Loads an RSS/Atom feed, extracts items, normalizes fields,
+ * cleans HTML, handles images, and returns paginated results
+ * in the Swiffle format.
+ *
+ */
+
+class Swiffle_Handler_Rss_Posts {
+
+    public static function run($jreq, $pagesize) {
+
+        // Use the caller's (Swiffle_Handler_GetPosts) $pagesize — the same
+        // value already echoed back in this response's "pagesize" field —
+        // instead of re-deriving a possibly different one from $jreq->ps.
+        $pg = isset($jreq->pg) ? intval($jreq->pg) : 0;
+
+        // Get file content
+        // cardSource = "rss:URL"
+        $cardSource = is_string($jreq->cardSource ?? null) ? $jreq->cardSource : '';
+        if (substr($cardSource, 0, 4) !== 'rss:') {
+            return self::respond(["posts" => [], "alert" => __('No data','swiffle-grid-embed-data-anywhere')]);
+        }
+        $url = substr($cardSource, 4);
+        // The only source allowed to fetch a remote URL's content.
+        $response = Swiffle_Source_Loader::get($url, 'content', 'full', true);
+        if (!$response || !is_string($response)) {
+            return self::respond(["posts" => [], "alert" => __('No data','swiffle-grid-embed-data-anywhere')]);
+        }
+        // ISO‑8859‑1 → UTF‑8
+        if (strpos($response, 'ISO-8859-1') !== false) {
+            $response = mb_convert_encoding($response, 'UTF-8', 'ISO-8859-1');
+        }
+
+        // Namespaces cleaning
+        $response = preg_replace('/<(\/?media|\/?yt):([^>]+>)/', '<$1_$2', $response);
+
+        libxml_use_internal_errors(true);
+        $xml = simplexml_load_string($response,'SimpleXMLElement',LIBXML_NOCDATA | LIBXML_NONET);
+
+        if (!$xml) {
+            return self::respond(["posts" => [], "alert" => __('No data','swiffle-grid-embed-data-anywhere')]);
+        }
+
+        // Pagination
+        $start = $pagesize * $pg;
+        $end   = $start + $pagesize;
+        $i     = 0;
+
+        $ret_posts = [];
+
+        // Extract source logo if present
+        $source_logo = '';
+        if (isset($xml->channel->image->url)) {
+            $source_logo = (string)$xml->channel->image->url;
+        }
+        elseif (isset($xml->image->url)) {
+            $source_logo = (string)$xml->image->url;
+        }
+
+        // -------------------------
+        //      RSS 2.0
+        // -------------------------
+        if (isset($xml->channel) && isset($xml->channel->item)) {
+
+            foreach ($xml->channel->item as $entry) {
+
+                if ($i >= $start && $i <= $end) {
+
+                    $p = new \StdClass;
+                    $p->tag    = (string) ($xml->channel->title ?? '');
+                    $p->author = $p->tag;
+
+                    $dc = $entry->children('http://purl.org/dc/elements/1.1/');
+                    if (!empty($dc->creator)) {
+                        $p->author = trim((string)$dc->creator);
+                    }
+
+                    $p->title  = (string)$entry->title;
+
+                    $p->url    = (string)$entry->link;
+
+                    $p->img = "";
+                    $default = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'><rect width='600' height='400' fill='%23e0e0e0'/><circle cx='460' cy='110' r='40' fill='%23c8c8c8'/><polygon points='80,320 200,220 300,300 420,180 520,320' fill='%23b0b0b0'/></svg>";
+
+                    $media   = $entry->children('http://search.yahoo.com/mrss/');
+                    $content = $entry->children('http://purl.org/rss/1.0/modules/content/');
+
+                    // 1) media:content (namespace)
+                    if ($p->img === "" && isset($media->content->attributes()->url)) {
+                        $p->img = (string)$media->content->attributes()->url;
+                    }
+
+                    // 1b) media:content multiples avec medium="image"
+                    if ($p->img === "") {
+                        foreach ($media->content as $mc) {
+                            $attrs = $mc->attributes();
+                            if (isset($attrs['medium']) && (string)$attrs['medium'] === 'image' && isset($attrs['url'])) {
+                                $p->img = (string)$attrs['url'];
+                                break;
+                            }
+                        }
+                    }
+
+                    // 2) media:thumbnail
+                    if ($p->img === "" && isset($media->thumbnail->attributes()->url)) {
+                        $p->img = (string)$media->thumbnail->attributes()->url;
+                    }
+
+                    // 3) fallback if renamed in media_thumbnail
+                    if ($p->img === "" && isset($entry->media_thumbnail['url'])) {
+                        $p->img = (string)$entry->media_thumbnail['url'];
+                    }
+
+                    // 4) media_content (without namespace, broken flow
+                    if ($p->img === "" && isset($entry->media_content['url'])) {
+                        $p->img = (string)$entry->media_content['url'];
+                    }
+
+                    // 5) enclosure image/*
+                    if ($p->img === "" && isset($entry->enclosure)) {
+                        $type = (string)$entry->enclosure['type'];
+                        if (strpos($type, 'image/') === 0 && isset($entry->enclosure['url'])) {
+                            $p->img = (string)$entry->enclosure['url'];
+                        }
+                    }
+
+                    // 6) <figure><img> in content:encoded
+                    if ($p->img === "" && !empty($content->encoded)) {
+                        if (preg_match('/<figure[^>]*>\s*<img[^>]+src="([^"]+)"/i', (string)$content->encoded, $m)) {
+                            $p->img = $m[1];
+                        }
+                    }
+
+                    // 7) <img> in content:encoded
+                    if ($p->img === "" && !empty($content->encoded)) {
+                        if (preg_match('/<img[^>]+src="([^"]+)"/i', (string)$content->encoded, $m)) {
+                            $p->img = $m[1];
+                        }
+                    }
+
+                    // 8) data-src / srcset in content:encoded
+                    if ($p->img === "" && !empty($content->encoded)) {
+                        $html = (string)$content->encoded;
+                        if (preg_match('/data-src="([^"]+)"/i', $html, $m)) {
+                            $p->img = $m[1];
+                        } elseif (preg_match('/srcset="([^"]+)"/i', $html, $m)) {
+                            $p->img = explode(' ', trim($m[1]))[0];
+                        }
+                    }
+
+                    // 9) <img> in description (double then simple quotes)
+                    if ($p->img === "" && preg_match('/<img[^>]+src="([^"]+)"/i', (string)$entry->description, $m)) {
+                        $p->img = $m[1];
+                    }
+                    if ($p->img === "" && preg_match('/<img[^>]+src=\'([^\']+)\'/i', (string)$entry->description, $m)) {
+                        $p->img = $m[1];
+                    }
+
+                    // 10) fallback
+                    if ($p->img === "") {
+                        $p->img = $default;
+                    } else {
+                        $p->img = esc_url_raw($p->img);
+                    }
+
+                    // description
+                    $p->description = wp_kses_post((string)$entry->description);
+                    if (!empty($content->encoded)) {
+                        $p->description = wp_kses_post((string)$content->encoded);
+                    }
+
+                    // Everything above this point is untrusted remote feed
+                    // data — plain-text fields are stripped of markup, URLs
+                    // are scheme-restricted, right before this handler's
+                    // response reaches the client.
+                    $p->tag    = sanitize_text_field($p->tag);
+                    $p->author = sanitize_text_field($p->author);
+                    $p->title  = sanitize_text_field($p->title);
+                    $p->url    = esc_url_raw($p->url);
+
+                    // Add source logo
+                    $p->source_logo = esc_url_raw($source_logo);
+                    // Enrich author with source name if author exists
+                    if (!empty($p->author)) {
+                        $p->author_display = $p->author . ' — ' . $p->tag;
+                    } else {
+                        // If no author, fallback to source name only
+                        $p->author_display = $p->tag;
+                    }
+
+                    $ret_posts[] = $p;
+                }
+
+                $i++;
+            }
+        }
+
+        // -------------------------
+        //          ATOM
+        // -------------------------
+        else {
+
+            foreach ($xml->entry as $entry) {
+
+                if ($i >= $start && $i <= $end) {
+
+                    $p = new \StdClass;
+
+                    // Tag (feed title)
+                    $p->tag = (string) ($xml->title ?? '');
+
+                    // Author
+                    $p->author = '';
+                    if (!empty($entry->author->name)) {
+                        $p->author = (string)$entry->author->name;
+                    } elseif (!empty($xml->author->name)) {
+                        $p->author = (string)$xml->author->name;
+                    }
+
+                    // Title
+                    $p->title = (string)$entry->title;
+
+                    // URL
+                    $p->url = '';
+                    foreach ($entry->link as $link) {
+                        $rel = (string)$link['rel'];
+                        if ($rel === 'alternate') {
+                            $p->url = (string)$link['href'];
+                            break;
+                        }
+                        if (!$p->url) {
+                            $p->url = (string)$link['href'];
+                        }
+                    }
+                    if (!$p->url && isset($entry->link['href'])) {
+                        $p->url = (string)$entry->link['href'];
+                    }
+
+                    // Default image
+                    $default = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'><rect width='600' height='400' fill='%23e0e0e0'/><circle cx='460' cy='110' r='40' fill='%23c8c8c8'/><polygon points='80,320 200,220 300,300 420,180 520,320' fill='%23b0b0b0'/></svg>";
+                    $p->img = "";
+
+                    // media:group namespace (YouTube, Google News, etc.)
+                    $media = $entry->children('http://search.yahoo.com/mrss/');
+
+                    // 1) media:thumbnail
+                    if ($p->img === "" && isset($media->thumbnail['url'])) {
+                        $p->img = (string)$media->thumbnail['url'];
+                    }
+
+                    // 2) media:content (ATOM may have)
+                    if ($p->img === "" && isset($media->content['url'])) {
+                        $p->img = (string)$media->content['url'];
+                    }
+
+                    // 3) media:group > media_thumbnail (YouTube)
+                    if ($p->img === "" && isset($entry->media_group->media_thumbnail['url'])) {
+                        $p->img = (string)$entry->media_group->media_thumbnail['url'];
+                    }
+
+                    // 4) <img> in media_description
+                    if ($p->img === "" && isset($entry->media_group->media_description)) {
+                        if (preg_match('/<img[^>]+src="([^"]+)"/i', (string)$entry->media_group->media_description, $m)) {
+                            $p->img = $m[1];
+                        }
+                    }
+
+                    // 5) <img> in content
+                    if ($p->img === "" && isset($entry->content)) {
+                        if (preg_match('/<img[^>]+src="([^"]+)"/i', (string)$entry->content, $m)) {
+                            $p->img = $m[1];
+                        }
+                    }
+
+                    // 6) fallback
+                    if ($p->img === "") {
+                        $p->img = $default;
+                    } else {
+                        $p->img = esc_url_raw($p->img);
+                    }
+
+                    // -------------------------
+                    // Description
+                    // -------------------------
+
+                    $p->description = "";
+
+                    // summary
+                    if ($entry->summary) {
+
+                        $type = (string)$entry->summary['type'];
+                        $raw  = (string)$entry->summary;
+
+                        if ($type === 'html') {
+                            $p->description = wp_kses_post($raw);
+                        } else {
+                            $p->description = nl2br(esc_html($raw));
+                        }
+                    }
+
+                    // content
+                    if ($entry->content) {
+                        $txt = wp_kses((string)$entry->content, [
+                            'p'      => [],
+                            'br'     => [],
+                            'em'     => [],
+                            'strong' => [],
+                            'a'      => ['href' => true, 'title' => true, 'target' => true, 'rel' => true],
+                        ]);
+                        $p->description .= ($p->description ? "<br>" : "") . $txt;
+                    }
+
+                    // YouTube video — the feed is a remote, untrusted source;
+                    // a real video ID is always this exact shape, so anything
+                    // else is rejected rather than concatenated into markup.
+                    if (isset($entry->yt_videoId) && preg_match('/^[A-Za-z0-9_-]{6,20}$/', (string)$entry->yt_videoId)) {
+                        $p->video =
+                            '<iframe width="100%" style="min-height:40vh" src="https://www.youtube.com/embed/' .
+                            (string)$entry->yt_videoId .
+                            '" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+                    }
+
+                    // Everything above this point is untrusted remote feed
+                    // data — plain-text fields are stripped of markup, URLs
+                    // are scheme-restricted, right before this handler's
+                    // response reaches the client.
+                    $p->tag    = sanitize_text_field($p->tag);
+                    $p->author = sanitize_text_field($p->author);
+                    $p->title  = sanitize_text_field($p->title);
+                    $p->url    = esc_url_raw($p->url);
+
+                    // Add source logo
+                    $p->source_logo = esc_url_raw($source_logo);
+                    // Enrich author with source name if author exists
+                    if (!empty($p->author)) {
+                        $p->author_display = $p->author . ' — ' . $p->tag;
+                    } else {
+                        // If no author, fallback to source name only
+                        $p->author_display = $p->tag;
+                    }
+
+                    $ret_posts[] = $p;
+                }
+
+                $i++;
+            }
+        }
+
+        // Final pagination
+        $have_more = 'n';
+        if (count($ret_posts) === $pagesize + 1) {
+            $have_more = 'y';
+            array_pop($ret_posts);
+        }
+
+        return self::respond([
+            "posts"     => $ret_posts,
+            "have_more" => $have_more,
+            "pagesize"  => $pagesize
+        ]);
+    }
+
+    protected static function respond($RET) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- presence check only (deciding AJAX vs internal-call response mode), no value is read or acted upon here.
+        if (isset($_POST["jreq"])) {
+            \wp_send_json_success($RET);
+        }
+        return $RET;
+    }
+
+}
