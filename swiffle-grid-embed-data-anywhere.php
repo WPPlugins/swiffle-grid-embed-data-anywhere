@@ -3,7 +3,7 @@
 Plugin Name:       Swiffle Grid – Flip & Swipe Cards from Posts, CSV, Excel & RSS
 Description:       Any source. Any view. Anywhere. Swipe & flip grids from WordPress posts, CSV, XLSX and RSS/YouTube feeds — in Gutenberg or Elementor.
 Plugin URI:        https://swiffle-grid.com
-Version:           1.4
+Version:           1.5
 Requires at least: 6.3
 Requires PHP:      8.0
 Author:            CharmettesBros
@@ -450,8 +450,8 @@ function swiffle_welcome_notice() {
  *
  * A dismissible admin notice inviting the site owner to rate the plugin on
  * WordPress.org. Shown only to administrators, only once the plugin has been
- * installed for SWIFFLE_REVIEW_DELAY_DAYS days AND at least one grid (block
- * or Elementor widget) is published on the site — someone who never used the
+ * installed for SWIFFLE_REVIEW_DELAY_DAYS days AND the plugin is actually in
+ * use (see swiffle_review_site_uses_grid()) — someone who never used the
  * plugin is never asked. "Maybe later" snoozes it, "Leave a review" and
  * "Don't show again" hide it for good. Choices are stored per user.
  */
@@ -470,10 +470,18 @@ function swiffle_review_record_install_date() {
 }
 
 /**
- * Whether at least one published grid exists (Gutenberg block or Elementor
- * widget). Cached for a day: the reminder is not time-critical.
+ * Whether the plugin is actually in use on this site:
+ *  - at least one remote site is authorized for embeds (a grid can live only
+ *    on an external site, its source draft page long deleted — the whitelist
+ *    entry is the lasting trace of that use), or
+ *  - at least one published grid exists (Gutenberg block or Elementor widget).
+ * The database lookup is cached for a day: the reminder is not time-critical.
  */
 function swiffle_review_site_uses_grid() {
+    if ( '' !== trim( (string) get_option( 'swiffle_remote_url', '' ) ) ) {
+        return true;
+    }
+
     $cached = get_transient( 'swiffle_review_in_use' );
     if ( false !== $cached ) {
         return '1' === $cached;

@@ -4,7 +4,7 @@ Tags: flip card, swipe, csv, rss feed, embed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4
+Stable tag: 1.5
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.5 =
+* Fix: the review reminder now also recognizes sites that embed grids on external websites (authorized remote sites), not only sites with a published grid.
+
 = 1.4 =
 * New: an optional, dismissible reminder in the admin inviting site owners to rate the plugin, shown only after 14 days of use and only if a grid is published.
 
@@ -187,6 +190,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.5 =
+Review reminder: better detection of sites that embed grids on external websites.
 
 = 1.4 =
 Adds an optional, dismissible review reminder in the admin.
