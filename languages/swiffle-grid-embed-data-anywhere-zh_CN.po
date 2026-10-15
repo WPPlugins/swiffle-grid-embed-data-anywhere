@@ -568,3 +568,15 @@ msgstr "Woo"
 
 msgid "source"
 msgstr "来源"
+
+msgid "You have been using Swiffle Grid for a while. If it is useful to you, a review on WordPress.org would help us a lot."
+msgstr "您已经使用 Swiffle Grid 一段时间了。如果它对您有帮助，在 WordPress.org 上留下评价将对我们帮助很大。"
+
+msgid "Leave a review"
+msgstr "留下评价"
+
+msgid "Maybe later"
+msgstr "以后再说"
+
+msgid "Don't show again"
+msgstr "不再显示"

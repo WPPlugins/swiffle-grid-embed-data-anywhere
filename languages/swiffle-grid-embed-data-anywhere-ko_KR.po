@@ -573,3 +573,15 @@ msgstr "Woo"
 
 msgid "source"
 msgstr "출처"
+
+msgid "You have been using Swiffle Grid for a while. If it is useful to you, a review on WordPress.org would help us a lot."
+msgstr "Swiffle Grid를 사용하신 지 꽤 되었습니다. 도움이 되셨다면 WordPress.org에 리뷰를 남겨 주시면 큰 힘이 됩니다."
+
+msgid "Leave a review"
+msgstr "리뷰 남기기"
+
+msgid "Maybe later"
+msgstr "나중에"
+
+msgid "Don't show again"
+msgstr "다시 표시하지 않기"

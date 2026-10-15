@@ -598,3 +598,15 @@ msgstr "Woo"
 
 msgid "source"
 msgstr "fonte"
+
+msgid "You have been using Swiffle Grid for a while. If it is useful to you, a review on WordPress.org would help us a lot."
+msgstr "Usi Swiffle Grid da un po' di tempo. Se ti è utile, una recensione su WordPress.org ci aiuterebbe molto."
+
+msgid "Leave a review"
+msgstr "Lascia una recensione"
+
+msgid "Maybe later"
+msgstr "Forse più tardi"
+
+msgid "Don't show again"
+msgstr "Non mostrare più"

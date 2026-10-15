@@ -1,9 +1,9 @@
 <?php
 /*
-Plugin Name:       Swiffle Grid
+Plugin Name:       Swiffle Grid – Flip & Swipe Cards from Posts, CSV, Excel & RSS
 Description:       Any source. Any view. Anywhere. Swipe & flip grids from WordPress posts, CSV, XLSX and RSS/YouTube feeds — in Gutenberg or Elementor.
 Plugin URI:        https://swiffle-grid.com
-Version:           1.3
+Version:           1.4
 Requires at least: 6.3
 Requires PHP:      8.0
 Author:            CharmettesBros
@@ -443,6 +443,128 @@ function swiffle_welcome_notice() {
         </p>
     </div>
     <?php
+}
+
+/**
+ * REVIEW REMINDER
+ *
+ * A dismissible admin notice inviting the site owner to rate the plugin on
+ * WordPress.org. Shown only to administrators, only once the plugin has been
+ * installed for SWIFFLE_REVIEW_DELAY_DAYS days AND at least one grid (block
+ * or Elementor widget) is published on the site — someone who never used the
+ * plugin is never asked. "Maybe later" snoozes it, "Leave a review" and
+ * "Don't show again" hide it for good. Choices are stored per user.
+ */
+define( 'SWIFFLE_REVIEW_DELAY_DAYS', 14 );
+define( 'SWIFFLE_REVIEW_SNOOZE_DAYS', 30 );
+define( 'SWIFFLE_REVIEW_URL', 'https://wordpress.org/support/plugin/swiffle-grid-embed-data-anywhere/reviews/#new-post' );
+
+// Install date: written on the first admin load (also covers sites that
+// already had the plugin before this reminder existed). add_option() never
+// overwrites an existing value.
+add_action( 'admin_init', 'swiffle_review_record_install_date' );
+function swiffle_review_record_install_date() {
+    if ( ! get_option( 'swiffle_installed_at' ) ) {
+        add_option( 'swiffle_installed_at', time(), '', false );
+    }
+}
+
+/**
+ * Whether at least one published grid exists (Gutenberg block or Elementor
+ * widget). Cached for a day: the reminder is not time-critical.
+ */
+function swiffle_review_site_uses_grid() {
+    $cached = get_transient( 'swiffle_review_in_use' );
+    if ( false !== $cached ) {
+        return '1' === $cached;
+    }
+
+    global $wpdb;
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- single LIMIT 1 lookup, result cached in a transient for a day.
+    $found = (bool) $wpdb->get_var(
+        $wpdb->prepare(
+            "SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_content LIKE %s LIMIT 1",
+            '%' . $wpdb->esc_like( '<!-- wp:swiffle/swiffle-grid' ) . '%'
+        )
+    );
+    if ( ! $found ) {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- single LIMIT 1 lookup, result cached in a transient for a day.
+        $found = (bool) $wpdb->get_var(
+            $wpdb->prepare(
+                "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_elementor_data' AND meta_value LIKE %s LIMIT 1",
+                '%' . $wpdb->esc_like( '"widgetType":"swiffle_grid"' ) . '%'
+            )
+        );
+    }
+
+    set_transient( 'swiffle_review_in_use', $found ? '1' : '0', DAY_IN_SECONDS );
+    return $found;
+}
+
+add_action( 'admin_notices', 'swiffle_review_notice' );
+function swiffle_review_notice() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    $user_id = get_current_user_id();
+    if ( get_user_meta( $user_id, 'swiffle_review_dismissed', true ) ) {
+        return;
+    }
+    $snooze_until = (int) get_user_meta( $user_id, 'swiffle_review_snooze_until', true );
+    if ( $snooze_until && time() < $snooze_until ) {
+        return;
+    }
+    $installed_at = (int) get_option( 'swiffle_installed_at' );
+    if ( ! $installed_at || time() - $installed_at < SWIFFLE_REVIEW_DELAY_DAYS * DAY_IN_SECONDS ) {
+        return;
+    }
+    if ( ! swiffle_review_site_uses_grid() ) {
+        return;
+    }
+
+    $action_url = function ( $choice ) {
+        return wp_nonce_url( add_query_arg( 'swiffle_review', $choice ), 'swiffle_review_' . $choice );
+    };
+    ?>
+    <div class="notice notice-info">
+        <p><?php esc_html_e( 'You have been using Swiffle Grid for a while. If it is useful to you, a review on WordPress.org would help us a lot.', 'swiffle-grid-embed-data-anywhere' ); ?></p>
+        <p>
+            <a class="button button-primary" href="<?php echo esc_url( $action_url( 'rate' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Leave a review', 'swiffle-grid-embed-data-anywhere' ); ?></a>
+            <a class="button" href="<?php echo esc_url( $action_url( 'later' ) ); ?>"><?php esc_html_e( 'Maybe later', 'swiffle-grid-embed-data-anywhere' ); ?></a>
+            <a href="<?php echo esc_url( $action_url( 'never' ) ); ?>" style="margin-left:8px;"><?php esc_html_e( "Don't show again", 'swiffle-grid-embed-data-anywhere' ); ?></a>
+        </p>
+    </div>
+    <?php
+}
+
+add_action( 'admin_init', 'swiffle_review_handle_choice' );
+function swiffle_review_handle_choice() {
+    if ( ! isset( $_GET['swiffle_review'] ) ) {
+        return;
+    }
+    $choice = sanitize_key( wp_unslash( $_GET['swiffle_review'] ) );
+    if ( ! in_array( $choice, array( 'rate', 'later', 'never' ), true ) ) {
+        return;
+    }
+    check_admin_referer( 'swiffle_review_' . $choice );
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+
+    $user_id = get_current_user_id();
+    if ( 'later' === $choice ) {
+        update_user_meta( $user_id, 'swiffle_review_snooze_until', time() + SWIFFLE_REVIEW_SNOOZE_DAYS * DAY_IN_SECONDS );
+    } else {
+        update_user_meta( $user_id, 'swiffle_review_dismissed', 1 );
+    }
+
+    if ( 'rate' === $choice ) {
+        // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- fixed external URL: the plugin's review form on WordPress.org.
+        wp_redirect( SWIFFLE_REVIEW_URL );
+        exit;
+    }
+    wp_safe_redirect( remove_query_arg( array( 'swiffle_review', '_wpnonce' ) ) );
+    exit;
 }
 
 /**
