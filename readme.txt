@@ -4,7 +4,7 @@ Tags: flip card, swipe, csv, rss feed, embed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.5
+Stable tag: 1.6
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.6 =
+* Fix: a grid pasted into a page that loads it inside an iframe from another domain (such as an online code editor or a website builder's HTML embed) now displays, and its links open in the full page.
+
 = 1.5 =
 * Fix: the review reminder now also recognizes sites that embed grids on external websites (authorized remote sites), not only sites with a published grid.
 
@@ -190,6 +193,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.6 =
+Grids now display when the page loads them inside an iframe from another domain.
 
 = 1.5 =
 Review reminder: better detection of sites that embed grids on external websites.

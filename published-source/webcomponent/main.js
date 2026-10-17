@@ -926,11 +926,13 @@ class MyComponent extends HTMLElement {
         }
     }
     connectedCallback() {
-        if (!window.parent._swiffleResetLock) {
-            window.parent._swiffleResetLock = false;
-            window.parent._swiffleLastDevice = null;
-            window.parent._swiffleResetTimer = null;
-        }
+        try {
+            if (!window.parent._swiffleResetLock) {
+                window.parent._swiffleResetLock = false;
+                window.parent._swiffleLastDevice = null;
+                window.parent._swiffleResetTimer = null;
+            }
+        } catch (e) {}
         if (!window.swiffle_cur_bridge) window.swiffle_cur_bridge = 0;
         if (this._pendingApiCalls.length > 0) {
             this._pendingApiCalls.forEach(params => this.callswiffleapi(params));
@@ -2462,15 +2464,40 @@ class MyComponent extends HTMLElement {
             }
         }
     }
+    isInCrossOriginFrame() {
+        if (window === window.parent) return false;
+        try {
+            void window.parent.document;
+            return false;
+        } catch (e) {
+            return true;
+        }
+    }
+    swiffleNavigate(url, sameOriginTarget) {
+        if (!this.isInCrossOriginFrame()) {
+            sameOriginTarget.location.href = url;
+            return;
+        }
+        try {
+            window.top.location.href = url;
+        } catch (e) {
+            window.open(url, "_blank");
+        }
+    }
     getSwiffleGlobalWindow() {
         let w = window;
-        while (w !== w.parent) {
-            if (w.SWIFFLE_AJAX_URL && w.location.protocol !== "blob:") {
-                return w;
+        try {
+            while (w !== w.parent) {
+                if (w.SWIFFLE_AJAX_URL && w.location.protocol !== "blob:") {
+                    return w;
+                }
+                w = w.parent;
             }
-            w = w.parent;
+            void window.parent.document;
+            return window.parent;
+        } catch (e) {
+            return window;
         }
-        return window.parent;
     }
     loadSwiffleCss() {
         if (this.cssLoaded) {
@@ -2675,7 +2702,7 @@ class MyComponent extends HTMLElement {
                                     if (this.isInEditor()) {
                                         this.swiffle_toast(this.swiffleTop._swiffle__("Edition mode, navigation cancelled!"));
                                     } else {
-                                        this.swiffleTop.location.href = y.url;
+                                        this.swiffleNavigate(y.url, this.swiffleTop);
                                     }
                                     break;
 
@@ -2759,7 +2786,8 @@ class MyComponent extends HTMLElement {
         }
         if (new_swiffle_isPhoneSize !== this.swiffle_isPhoneSize) {
             this.swiffle_isPhoneSize = new_swiffle_isPhoneSize;
-            this.ownerDocument.defaultView.top.postMessage({
+            const phoneMsgTarget = this.isInCrossOriginFrame() ? window : this.ownerDocument.defaultView.top;
+            phoneMsgTarget.postMessage({
                 type: "updateIsPhone",
                 value: this.swiffle_isPhoneSize,
                 senderId: this.ID
@@ -3324,7 +3352,7 @@ class MyComponent extends HTMLElement {
                         if (this.isInEditor()) {
                             this.swiffle_toast(this.swiffleTop._swiffle__("Edition mode, navigation cancelled!"));
                         } else {
-                            window.location.href = topel.dataset.nav;
+                            this.swiffleNavigate(topel.dataset.nav, window);
                         }
                         return;
                     }
@@ -3620,7 +3648,7 @@ class MyComponent extends HTMLElement {
                         if (this.isInEditor()) {
                             this.swiffle_toast(this.swiffleTop._swiffle__("Edition mode, navigation cancelled!"));
                         } else {
-                            window.location.href = topel.dataset.nav;
+                            this.swiffleNavigate(topel.dataset.nav, window);
                         }
                         return;
                     }
