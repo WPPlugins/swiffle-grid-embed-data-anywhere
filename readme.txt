@@ -4,7 +4,7 @@ Tags: flip card, rss feed, csv, syndication, card grid
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.7
+Stable tag: 1.8
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -178,6 +178,13 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.8 =
+* Fix: images and captions inside a feed's summary (for example an RSS description) now stay within the card or the modal, instead of overflowing onto the text.
+* Fix: images of a WordPress post shown on the back of a card or in the modal keep their proportions instead of being squashed.
+* Tweak: in the modal, videos are no taller than 70% of the screen and are centered.
+* Tweak: on the back of a card, images and videos are spaced as in the modal.
+* Fix: YouTube videos from an RSS feed keep their 16:9 format on the back of a card and in the modal, instead of a height tied to the screen.
+
 = 1.7 =
 * Fix: a grid pasted into a page that runs it inside an inline frame of the same site (such as some online code editor previews) could stay empty; it now displays.
 * Improvement: when a page is not yet allowed to show a grid, the message now gives the exact address to add to "URLs allowed to embed".
@@ -201,6 +208,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.8 =
+Images and captions from a feed's summary stay within the card, and YouTube videos from RSS feeds keep their 16:9 format.
 
 = 1.7 =
 Grids no longer stay empty in some code editor previews, and the "Service denied" message now shows the address to allow.

@@ -139,6 +139,12 @@
 .swiffle-card-back>*:not(img,iframe){
     padding:5px;
 }
+/* Images, videos and spacers keep the side padding only, so media blocks are spaced
+   on the card back exactly as in the modal (a 60px spacer stays 60px). */
+.swiffle-card-back>:is(.wp-block-image,.wp-block-gallery,.wp-block-cover,.wp-block-embed,.wp-block-video,.wp-block-spacer){
+    padding-top:0;
+    padding-bottom:0;
+}
 .swiffle-card-front{
     /*background:yellow;*/
     z-index:2;
@@ -190,6 +196,61 @@
     background:pink;
     transform: rotateY(180deg);
     overflow-y:auto;     
+}
+/* Images and figures embedded in a feed's own summary (e.g. RSS descriptions) keep the
+   card (or modal) width: some publishers ship fixed-size figures (width/height/align
+   attributes) that would otherwise overflow under the text. Zero-specificity and no
+   !important on purpose: every existing rule for Swiffle's own images (gallery thumbnails,
+   comment avatars, product images, the card's own image) still wins over these. */
+:where(.swiffle-card-back, .modal-body) :where(figure:not(.swiffle-single-img-container), picture){
+    width:auto;
+    max-width:100%;
+    float:none;
+    margin:0 0 .8em;   /* instead of the browser's default 40px side margins */
+}
+:where(.swiffle-card-back, .modal-body) :where(img:not([data-full]):not(.swiffle-author-logo)){
+    max-width:100%;
+    height:auto;
+}
+/* An image placed directly in a figure is height-capped by the rule further down (90 % of
+   the card); with the width still coming from its HTML width attribute it was squashed.
+   width:auto lets the browser derive the width from the capped height (ratio kept). */
+:where(.swiffle-card-back, .modal-body) :where(figure > img:not([data-full])){
+    width:auto;
+}
+/* Inside a feed's figure, wrappers and captions keep their natural height: capping them
+   (rule further down, meant for images) made a caption or an image wrapper overflow
+   onto the following text. Images and videos stay capped. The extra :not() keeps this
+   rule more specific than the modal's cap. */
+.swiffle-card-back figure > :not(img):not(video):not(.swiffle-gallery-scroll):not(.swiffle-slider):not(.wp-block-embed__wrapper),
+.modal-body figure > :not(img):not(video):not(.swiffle-gallery-scroll):not(.swiffle-slider):not(.wp-block-embed__wrapper){
+    max-height:none!important;
+}
+/* Publishers often reserve an image's space with an aspect-ratio box (inline
+   padding-top/bottom) and lay the image over it with their own CSS, which is absent
+   here: the reserved space showed as a blank area and the image overflowed onto the
+   caption. Inside a feed's figure the box is collapsed and the image flows normally
+   (boxes holding a video or an iframe keep their reserved space). */
+.swiffle-card-back figure [style*="padding-top"]:has(img):not(:has(iframe,video)),
+.swiffle-card-back figure [style*="padding-bottom"]:has(img):not(:has(iframe,video)),
+.modal-body figure [style*="padding-top"]:has(img):not(:has(iframe,video)),
+.modal-body figure [style*="padding-bottom"]:has(img):not(:has(iframe,video)){
+    padding-top:0!important;
+    padding-bottom:0!important;
+    height:auto!important;
+}
+.swiffle-card-back figure img:not([data-full]),
+.modal-body figure img:not([data-full]){
+    position:static!important;
+    float:none!important;
+}
+/* YouTube players built for RSS video feeds (inline min-height:40vh, tied to the screen
+   height) keep the video's 16:9 format instead of showing tall black bands. */
+.swiffle-card-back iframe[style*="min-height:40vh"],
+.modal-body iframe[style*="min-height:40vh"]{
+    min-height:0!important;
+    height:auto!important;
+    aspect-ratio:16/9;
 }
 .swiffle-card-back p.adjust,
 .modal-body p.adjust {
@@ -555,6 +616,18 @@
     height: auto!important;
     max-width: 100%!important;
     display: block!important;
+}
+/* In the modal, a video is never taller than 70 % of the screen: its width is capped
+   (16:9 format) and it is centered. The card back is narrow enough to need no cap. */
+.modal-body figure.wp-block-embed.is-type-video,
+.modal-body .wp-block-video,
+.modal-body iframe[style*="min-height:40vh"]{
+    max-width: min(100%, calc(70vh * 16 / 9))!important;
+    margin-left: auto!important;
+    margin-right: auto!important;
+}
+.modal-body iframe[style*="min-height:40vh"]{
+    display: block;
 }
 
 
