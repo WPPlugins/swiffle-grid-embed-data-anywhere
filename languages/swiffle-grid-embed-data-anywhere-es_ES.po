@@ -607,3 +607,6 @@ msgstr "Quizás más tarde"
 
 msgid "Don't show again"
 msgstr "No volver a mostrar"
+
+msgid "To allow this page, add this address to \"URLs allowed to embed\" in the Swiffle Grid settings: %s"
+msgstr "Para permitir esta página, añada esta dirección a «URLs permitidas para incrustar» en los ajustes de Swiffle Grid: %s"

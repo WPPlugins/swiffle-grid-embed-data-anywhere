@@ -607,3 +607,6 @@ msgstr "Misschien later"
 
 msgid "Don't show again"
 msgstr "Niet meer tonen"
+
+msgid "To allow this page, add this address to \"URLs allowed to embed\" in the Swiffle Grid settings: %s"
+msgstr "Om deze pagina toe te staan, voegt u dit adres toe aan „Toegestane URLs om in te sluiten” in de Swiffle Grid-instellingen: %s"

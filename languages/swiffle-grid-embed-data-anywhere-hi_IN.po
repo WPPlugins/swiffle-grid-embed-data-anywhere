@@ -603,3 +603,6 @@ msgstr "बाद में"
 
 msgid "Don't show again"
 msgstr "फिर से न दिखाएँ"
+
+msgid "To allow this page, add this address to \"URLs allowed to embed\" in the Swiffle Grid settings: %s"
+msgstr "इस पेज को अनुमति देने के लिए, Swiffle Grid सेटिंग्स में \"एम्बेड करने के लिए अनुमत URLs\" में यह पता जोड़ें: %s"

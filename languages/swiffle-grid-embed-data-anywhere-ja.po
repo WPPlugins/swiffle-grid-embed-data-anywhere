@@ -585,3 +585,6 @@ msgstr "後で"
 
 msgid "Don't show again"
 msgstr "今後表示しない"
+
+msgid "To allow this page, add this address to \"URLs allowed to embed\" in the Swiffle Grid settings: %s"
+msgstr "このページを許可するには、Swiffle Grid の設定の「埋め込みを許可するURL」にこのアドレスを追加してください: %s"

@@ -94,6 +94,10 @@ class MyComponent extends HTMLElement {
             this._message = this._message.bind(this);
             this.swiffleTop.addEventListener("message", this._message);
             this._listeners.push(() => this.swiffleTop.removeEventListener("message", this._message));
+            if (this.swiffleTop !== window && window.location.origin === "null") {
+                window.addEventListener("message", this._message);
+                this._listeners.push(() => window.removeEventListener("message", this._message));
+            }
         }
         this.loadSwiffleCss();
         this.renderScheduled = false;
@@ -1105,6 +1109,33 @@ class MyComponent extends HTMLElement {
         });
     }
     swiffle_toast(html, likeModal = false) {
+        if (typeof html === "string" && html.includes("user-select:all")) {
+            this.swiffle_open_modal(`<div class="swiffle-denied" style="padding:10px 4px;line-height:1.5;">${html}<p><button type="button" class="swiffle-denied-copy" style="margin-top:12px;padding:6px 14px;cursor:pointer;">${this.swiffleTop._swiffle__("Copy")}</button></p></div>`, "", "", "50");
+            const box = this.shadow.querySelector('.modal[data-where=""] .swiffle-denied');
+            const url = box && box.querySelector("span");
+            const btn = box && box.querySelector(".swiffle-denied-copy");
+            if (url && btn) {
+                const selectUrl = () => {
+                    try {
+                        const range = document.createRange();
+                        range.selectNodeContents(url);
+                        const sel = window.getSelection();
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                    } catch (e) {}
+                };
+                btn.addEventListener("click", () => {
+                    try {
+                        navigator.clipboard.writeText(url.textContent).then(() => {
+                            btn.textContent = "✔";
+                        }, selectUrl);
+                    } catch (e) {
+                        selectUrl();
+                    }
+                });
+            }
+            return;
+        }
         this.shadow.getElementById("swiffle-toast-msg").innerHTML = html;
         const toast = this.shadow.getElementById("swiffle-toast");
         toast.style.display = "block";
@@ -2377,7 +2408,16 @@ class MyComponent extends HTMLElement {
         if (this.swiffleTop.SWIFFLE_TOKENS[shopKey]) {
             params.swiffle_token = this.swiffleTop.SWIFFLE_TOKENS[shopKey];
         }
-        const u = new URL(window.location.href);
+        let lw = window;
+        try {
+            while (lw.location.origin === "null" && lw !== lw.parent) {
+                lw = lw.parent;
+                void lw.location.href;
+            }
+        } catch (e) {
+            lw = window;
+        }
+        const u = new URL(lw.location.href);
         params.replyto = (isblob === "y" ? "" : u.origin) + (u.pathname.endsWith("/") ? u.pathname : u.pathname + "/");
         const proxyUrl = this.component_attributes.proxy;
         let verifyPromise = null;

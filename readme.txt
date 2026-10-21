@@ -1,14 +1,14 @@
 === Swiffle Grid – Flip & Swipe Cards from Posts, CSV, Excel & RSS ===
 Contributors: charmettesbros
-Tags: flip card, swipe, csv, rss feed, embed
+Tags: flip card, rss feed, csv, syndication, card grid
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6
+Stable tag: 1.7
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Flip & swipe card grids from WordPress posts, CSV, Excel or RSS/YouTube feeds. Build in Gutenberg or Elementor, embed on any website.
+Syndicate your posts, CSV, Excel and RSS feeds as flip & swipe card grids. Build in Gutenberg or Elementor, embed on any website.
 
 == Description ==
 
@@ -27,6 +27,7 @@ https://www.youtube.com/watch?v=xGqVRmEDlp0
 - Swipeable, flippable card galleries — including video galleries from a YouTube channel
 - Headless or hybrid WordPress front‑ends
 - Custom data explorers
+- RSS grids and news walls that stay up to date on every site
 
 ### 🧩 Key Features
 
@@ -51,6 +52,9 @@ CSV and XLSX sources — and any images referenced inside them — are matched b
 
 #### 🔹 Embed anywhere
 Publish your grid with a lightweight HTML snippet. Works on Shopify, Webflow, Wix, Squarespace, Ghost, static HTML, mobile apps, and any site that supports HTML.
+
+#### 🔹 Content syndication, the easy way
+Share your WordPress posts, news or product data on your other websites, partner sites or landing pages: build the grid once, paste the snippet, and every site shows the same live content. An RSS feed becomes an RSS grid of cards in a few clicks.
 
 #### 🔹 No CORS headaches
 The embed is built to avoid CORS issues out of the box, so a grid behaves the same on any non‑WordPress site it's embedded in — as long as that site doesn't itself block iframes (e.g. via a strict Content-Security-Policy).
@@ -174,6 +178,10 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.7 =
+* Fix: a grid pasted into a page that runs it inside an inline frame of the same site (such as some online code editor previews) could stay empty; it now displays.
+* Improvement: when a page is not yet allowed to show a grid, the message now gives the exact address to add to "URLs allowed to embed".
+
 = 1.6 =
 * Fix: a grid pasted into a page that loads it inside an iframe from another domain (such as an online code editor or a website builder's HTML embed) now displays, and its links open in the full page.
 
@@ -193,6 +201,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.7 =
+Grids no longer stay empty in some code editor previews, and the "Service denied" message now shows the address to allow.
 
 = 1.6 =
 Grids now display when the page loads them inside an iframe from another domain.

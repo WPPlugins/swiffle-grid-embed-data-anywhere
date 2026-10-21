@@ -585,3 +585,6 @@ msgstr "나중에"
 
 msgid "Don't show again"
 msgstr "다시 표시하지 않기"
+
+msgid "To allow this page, add this address to \"URLs allowed to embed\" in the Swiffle Grid settings: %s"
+msgstr "이 페이지를 허용하려면 Swiffle Grid 설정의 \"임베드가 허용된 URL\"에 이 주소를 추가하세요: %s"

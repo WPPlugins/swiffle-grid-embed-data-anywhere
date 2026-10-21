@@ -168,7 +168,17 @@ class Swiffle_Api_Core {
             $host = $parsed['host'] ?? '';
             $current_host = isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) : '';
 
-            $json = ["alert" => __('Service denied','swiffle-grid-embed-data-anywhere')];
+            // Names the exact address to add to the allow list: the page
+            // address the request replies to (an embed host such as CodePen
+            // uses addresses the site owner can't guess).
+            $denied_url = rtrim($jreq->replyto, '/');
+            $json = ["alert" => __('Service denied','swiffle-grid-embed-data-anywhere') . (strpos($denied_url, 'http') === 0
+                ? '<br>' . sprintf(
+                    /* translators: %s: address of the page showing the grid */
+                    __('To allow this page, add this address to "URLs allowed to embed" in the Swiffle Grid settings: %s', 'swiffle-grid-embed-data-anywhere'),
+                    '<span style="user-select:all;word-break:break-all;">' . esc_html($denied_url) . '</span>'
+                )
+                : '')];
             $is_editor_context = isset($jreq->iseditor) && $jreq->iseditor === 'y';
             // Matched whitelist entry's scope letters, if any.
             $matched_scope = null;

@@ -580,3 +580,6 @@ msgstr "以后再说"
 
 msgid "Don't show again"
 msgstr "不再显示"
+
+msgid "To allow this page, add this address to \"URLs allowed to embed\" in the Swiffle Grid settings: %s"
+msgstr "要允许此页面,请在 Swiffle Grid 设置的\"允许嵌入的 URL\"中添加此地址:%s"
