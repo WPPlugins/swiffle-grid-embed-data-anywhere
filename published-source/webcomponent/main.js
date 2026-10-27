@@ -1581,7 +1581,7 @@ class MyComponent extends HTMLElement {
                     author = e.author_display;
                 }
                 var title1 = "", title2 = "";
-                const cleantitle = e.title.replace(/[<>"']/g, "");
+                const cleantitle = String(e.title).replace(/&(?!#?\w+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
                 var frontTitle = cleantitle;
                 if (this.component_attributes.cardContentOnly == true && this.component_attributes.cardClick !== "none") {
                     frontTitle = `${cleantitle}<span class="swiffle-content-only-badge">→</span>`;

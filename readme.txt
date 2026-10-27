@@ -1,14 +1,14 @@
 === Swiffle Grid – Flip & Swipe Cards from Posts, CSV, Excel & RSS ===
 Contributors: charmettesbros
-Tags: flip card, rss feed, csv, syndication, card grid
+Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.8
+Stable tag: 1.9
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Syndicate your posts, CSV, Excel and RSS feeds as flip & swipe card grids. Build in Gutenberg or Elementor, embed on any website.
+Embed WordPress posts, CSV, Excel and RSS feeds into any external website as flip & swipe cards: Webflow, Shopify, Wix and more.
 
 == Description ==
 
@@ -178,6 +178,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.9 =
+* Fix: apostrophes and quotation marks in card titles (for example in RSS feed headlines) are displayed again instead of being removed.
+
 = 1.8 =
 * Fix: images and captions inside a feed's summary (for example an RSS description) now stay within the card or the modal, instead of overflowing onto the text.
 * Fix: images of a WordPress post shown on the back of a card or in the modal keep their proportions instead of being squashed.
@@ -208,6 +211,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.9 =
+Apostrophes and quotation marks in card titles are displayed again.
 
 = 1.8 =
 Images and captions from a feed's summary stay within the card, and YouTube videos from RSS feeds keep their 16:9 format.
