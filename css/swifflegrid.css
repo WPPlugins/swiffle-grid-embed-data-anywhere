@@ -1599,6 +1599,24 @@ iframe[src*="youtube.com/embed"] {
     width: 100%;
 }
 
+/* Off-screen cards are not laid out, painted or composited: keeps memory low
+   when a page holds several grids (mobile browsers used to kill the tab after
+   a swipe -> row/column switch). The reserved size matches a row card
+   (+10px = the 5px padding of .swiffle-card-inner) so the scrollbar and the
+   layout button never jump. */
+.swiffle-card {
+    content-visibility: auto;
+    contain-intrinsic-width: calc(var(--swiffle-cardWidth, 300px) + 10px);
+    contain-intrinsic-height: calc(var(--swiffle-cardHeight, 400px) + 10px);
+}
+/* In swipe mode the cards and the ghost card move by transform without any
+   scroll, so the browser would not notice they came on screen: render them. */
+.swiffle-card-swipable .swiffle-card,
+.swiffle-card-swipable-full .swiffle-card,
+.swiffle-card-ghost {
+    content-visibility: visible;
+}
+
 /* No flip capability on no flip card to save GPU on iphone */
 /* Elementor do not carry data on clones hence incompatible
 .swiffle-card-inner:not([data-action="flip"]),

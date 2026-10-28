@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.9
+Stable tag: 1.10
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -178,6 +178,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.10 =
+* Fix: pages with several grids no longer make mobile browsers (Safari, Firefox) crash when a grid is switched to swipe and back to row or column. Cards that are off screen are no longer drawn, which keeps memory use low.
+
 = 1.9 =
 * Fix: apostrophes and quotation marks in card titles (for example in RSS feed headlines) are displayed again instead of being removed.
 
@@ -211,6 +214,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.10 =
+Pages with several grids no longer crash on phones after switching a grid to swipe and back.
 
 = 1.9 =
 Apostrophes and quotation marks in card titles are displayed again.
