@@ -3495,6 +3495,9 @@ class MyComponent extends HTMLElement {
         if (this.findUpTag(e.target, "swiffle-card-back")) return;
         if (!this.findUpTag(e.target, "swiffle-card")) return;
         var topel = this.findUpTag(e.target, "swiffle-card");
+        if (topel && this.activeLayout && this.activeLayout.startsWith("swipe") && this.isInEditor()) {
+            e.stopPropagation();
+        }
         if (topel) {
             var vx = e.type === "touchstart" ? e.touches[0] ? e.touches[0].clientX : e.changedTouches[0].clientX : e.clientX;
             var vy = e.type === "touchstart" ? e.touches[0] ? e.touches[0].clientY : e.changedTouches[0].clientY : e.clientY;

@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.11
+Stable tag: 1.12
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -187,6 +187,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.12 =
+* Fix: in the Elementor editor (Elementor 4), dragging a card in swipe mode now swipes to the next card instead of moving the whole widget, which could also show a "No response from the source site" message.
+
 = 1.11 =
 * New: "Create my demo page" button. One click creates a draft page with a ready-made grid and opens it in the block editor, or in Elementor when it is active. The grid shows your own posts, or a sample spreadsheet (with photos, videos and maps) on a site that does not have enough posts with a featured image yet. The button is shown after activation and in the settings page.
 * New: optional dialog when you deactivate the plugin, asking why. Answering is never required and nothing is sent unless you click "Submit & deactivate" (see "External services").
@@ -229,6 +232,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.12 =
+Swipe works again inside the Elementor 4 editor.
 
 = 1.11 =
 New one-click demo page, no more empty card at the end of CSV grids, zoomable galleries for Elementor grids fed by RSS, CSV or XLSX.
