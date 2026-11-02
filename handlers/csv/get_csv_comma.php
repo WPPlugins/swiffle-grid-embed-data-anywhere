@@ -110,6 +110,14 @@ class Swiffle_Handler_CSV_Comma {
         }
         $data  = implode('"', $lines);
         $lines = explode('~CR~', $data);
+
+        // Remove empty lines or lines made of ',' only (e.g. the trailing
+        // newline most spreadsheet exports end with), same rule as the ';' reader.
+        $lines = array_values(array_filter($lines, function($line) {
+            $clean = trim(str_replace(['~CQT~', '~QT~'], '', $line));
+            return !preg_match('/^\s*(,\s*)*$/', $clean);
+        }));
+
         foreach ( $lines as $key => $value ) {
             $posts[$key] = str_replace(
                 array('~ICR~','~QT~'),

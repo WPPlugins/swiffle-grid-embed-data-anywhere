@@ -228,10 +228,22 @@ class Swiffle_Admin {
                         </svg>
                         <div>
                             <h2 style="margin:0;font-size:1.4em;">' . esc_html($swiffle_welcome_title) . '</h2>
-                            <p style="margin:4px 0 0;">' . esc_html__("Thanks for installing! You can now", 'swiffle-grid-embed-data-anywhere') . ' <a href="' . esc_url(admin_url('admin.php?page=swiffle_adm_settings')) . '" style="text-decoration:underline;">' . esc_html__('configure your grid', 'swiffle-grid-embed-data-anywhere') . '</a> ' . esc_html__('or consult the', 'swiffle-grid-embed-data-anywhere') . ' <a href="https://swiffle-grid.com/prerequisites/" target="_blank" style="text-decoration:underline;">' . esc_html__('documentation', 'swiffle-grid-embed-data-anywhere') . '</a>.</p>
+                            <p style="margin:4px 0 0;">' . esc_html__('Thanks for installing! The fastest way to see what it does: create a demo page, your posts appear as cards right away.', 'swiffle-grid-embed-data-anywhere') . '</p>
+                            <p style="margin:14px 0 0;">' . wp_kses_post(swiffle_demo_page_button()) . ' &nbsp; ' . esc_html__('or consult the', 'swiffle-grid-embed-data-anywhere') . ' <a href="https://swiffle-grid.com/prerequisites/" target="_blank" style="text-decoration:underline;">' . esc_html__('documentation', 'swiffle-grid-embed-data-anywhere') . '</a>.</p>
                         </div>
                     </div>
                 </div>';
+            } elseif (function_exists('swiffle_review_site_uses_grid') && !swiffle_review_site_uses_grid()) {
+                // No grid published anywhere yet: keep the shortest path in sight.
+                echo '<div class="notice notice-info" style="padding:12px 16px;"><p style="margin:0 0 10px;">'
+                    . esc_html__('New to Swiffle Grid? Create a demo page in one click to see your posts as flip and swipe cards.', 'swiffle-grid-embed-data-anywhere')
+                    . '</p><p style="margin:0;">' . wp_kses_post(swiffle_demo_page_button()) . '</p></div>';
+            } else {
+                // Grids already in use: the demo page stays one discreet click away.
+                echo '<p style="margin:12px 0 4px;">'
+                    . esc_html__('Want a quick example to start from?', 'swiffle-grid-embed-data-anywhere')
+                    . ' <a class="button button-secondary" href="' . esc_url(swiffle_demo_page_url()) . '">'
+                    . esc_html__('Create a demo page', 'swiffle-grid-embed-data-anywhere') . '</a></p>';
             }
 
             ?>

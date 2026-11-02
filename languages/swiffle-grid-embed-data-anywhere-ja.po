@@ -495,64 +495,47 @@ msgstr ""
 
 #: includes/elementor/widget_swiffle_grid.php
 msgid ""
-"Need Google Sheets, WooCommerce, or a Custom connector? Available in "
-"Swiffle Grid PRO."
-msgstr ""
-"Google Sheets、WooCommerce、カスタムコネクターが必要ですか？Swiffle Grid PROでご利用いただけます。"
+"Need Google Sheets, WooCommerce, or a Custom connector? Available in Swiffle"
+" Grid PRO."
+msgstr "Google Sheets、WooCommerce、カスタムコネクターが必要ですか？Swiffle Grid PROでご利用いただけます。"
 
 #: handlers/wp/get_wp_add_comment.php
-msgid ""
-"%s cannot be empty."
-msgstr ""
-"%s を空にすることはできません。"
+msgid "%s cannot be empty."
+msgstr "%s を空にすることはできません。"
 
 #: handlers/wp/get_wp_add_comment.php
-msgid ""
-"You must be <a href=\"%s\">logged in</a> to post a comment."
-msgstr ""
-"コメントを投稿するには<a href=\"%s\">ログイン</a>している必要があります。"
+msgid "You must be <a href=\"%s\">logged in</a> to post a comment."
+msgstr "コメントを投稿するには<a href=\"%s\">ログイン</a>している必要があります。"
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"Select an XLSX file from the Media Library."
-msgstr ""
-"メディアライブラリからXLSXファイルを選択してください。"
+msgid "Select an XLSX file from the Media Library."
+msgstr "メディアライブラリからXLSXファイルを選択してください。"
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"Select a CSV file from the Media Library."
-msgstr ""
-"メディアライブラリからCSVファイルを選択してください。"
+msgid "Select a CSV file from the Media Library."
+msgstr "メディアライブラリからCSVファイルを選択してください。"
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"WordPress categories"
-msgstr ""
-"WordPressカテゴリー"
+msgid "WordPress categories"
+msgstr "WordPressカテゴリー"
 
 #: includes/elementor/widget_swiffle_grid.php
 msgid ""
 "Language (applies after save & reload — use same language on all blocks)"
-msgstr ""
-"言語（保存して再読み込み後に適用されます — すべてのブロックで同じ言語を使用してください）"
+msgstr "言語（保存して再読み込み後に適用されます — すべてのブロックで同じ言語を使用してください）"
 
 #: swiffle_admin.php
 msgid ""
 "The URLs allowed to integrate Swiffle blocks remotely from this server."
-msgstr ""
-"このサーバーからリモートでSwiffleブロックを組み込むことが許可されているURL。"
+msgstr "このサーバーからリモートでSwiffleブロックを組み込むことが許可されているURL。"
 
 #: swiffle_admin.php
-msgid ""
-"+ Add another URL"
-msgstr ""
-"+ URLをもう1つ追加"
+msgid "+ Add another URL"
+msgstr "+ URLをもう1つ追加"
 
 #: swiffle_admin.php
-msgid ""
-"Swiffle Grid Pro"
-msgstr ""
-"Swiffle Grid Pro"
+msgid "Swiffle Grid Pro"
+msgstr "Swiffle Grid Pro"
 
 #: swiffle_admin.php
 msgid ""
@@ -574,8 +557,12 @@ msgstr "Woo"
 msgid "source"
 msgstr "ソース"
 
-msgid "You have been using Swiffle Grid for a while. If it is useful to you, a review on WordPress.org would help us a lot."
-msgstr "Swiffle Grid をしばらくご利用いただいています。お役に立っているようでしたら、WordPress.org でレビューをいただけると大変助かります。"
+msgid ""
+"You have been using Swiffle Grid for a while. If it is useful to you, a "
+"review on WordPress.org would help us a lot."
+msgstr ""
+"Swiffle Grid をしばらくご利用いただいています。お役に立っているようでしたら、WordPress.org "
+"でレビューをいただけると大変助かります。"
 
 msgid "Leave a review"
 msgstr "レビューを書く"
@@ -586,5 +573,110 @@ msgstr "後で"
 msgid "Don't show again"
 msgstr "今後表示しない"
 
-msgid "To allow this page, add this address to \"URLs allowed to embed\" in the Swiffle Grid settings: %s"
+msgid ""
+"To allow this page, add this address to \"URLs allowed to embed\" in the "
+"Swiffle Grid settings: %s"
 msgstr "このページを許可するには、Swiffle Grid の設定の「埋め込みを許可するURL」にこのアドレスを追加してください: %s"
+
+msgid "Create my demo page with Elementor"
+msgstr "Elementor でデモページを作成"
+
+msgid "Create my demo page"
+msgstr "デモページを作成"
+
+msgid ""
+"This is an example built from a sample RSS feed, because this site does not "
+"have enough posts with a featured image yet. Once you have published a few, "
+"select the \"WordPress\" data source in the grid settings and your own posts"
+" will appear as cards."
+msgstr ""
+"このサイトにはアイキャッチ画像付きの投稿がまだ十分にないため、これはサンプルの RSS "
+"フィードから作成した例です。投稿をいくつか公開したら、グリッド設定でデータソース「WordPress」を選ぶと、ご自身の投稿がカードとして表示されます。"
+
+msgid "Sorry, you are not allowed to create pages."
+msgstr "申し訳ありませんが、ページを作成する権限がありません。"
+
+msgid "Swiffle Grid demo"
+msgstr "Swiffle Grid デモ"
+
+msgid "I couldn't figure out how to get started"
+msgstr "使い始め方がわからなかった"
+
+msgid "It doesn't display what I expected"
+msgstr "期待した表示にならなかった"
+
+msgid "I found another plugin"
+msgstr "別のプラグインを見つけた"
+
+msgid "I was just trying it out"
+msgstr "試していただけ"
+
+msgid "It's a temporary deactivation (troubleshooting)"
+msgstr "一時的な停止（トラブルシューティング）"
+
+msgid "Other reason"
+msgstr "その他の理由"
+
+msgid "Why are you deactivating Swiffle Grid?"
+msgstr "Swiffle Grid を停止する理由を教えてください"
+
+msgid "Optional. Your answer helps us make the plugin easier to use."
+msgstr "任意です。いただいた回答は、プラグインをより使いやすくするために役立てます。"
+
+msgid "Anything you want to add? (optional)"
+msgstr "何か付け加えることはありますか？（任意）"
+
+msgid ""
+"If you click \"Submit\", only your answer and the plugin version are sent, "
+"anonymously, to swiffle-grid.com. No site address and no e-mail."
+msgstr ""
+"「送信」をクリックした場合のみ、回答とプラグインのバージョンが匿名で swiffle-grid.com "
+"に送信されます。サイトのアドレスやメールアドレスは送信されません。"
+
+msgid "Submit & deactivate"
+msgstr "送信して停止"
+
+msgid "Skip & deactivate"
+msgstr "スキップして停止"
+
+msgid "Please pick a reason, or click \"Skip & deactivate\"."
+msgstr "理由を選ぶか、「スキップして停止」をクリックしてください。"
+
+msgid ""
+"See it in action in one click: we create a draft page with a grid of your "
+"posts as flip and swipe cards. You can then add the Swiffle Grid block to "
+"any page the same way."
+msgstr ""
+"ワンクリックで動作を確認：投稿をめくったりスワイプしたりできるカードのグリッドを含む下書きページを作成します。その後、同じ方法で任意のページに "
+"Swiffle Grid ブロックを追加できます。"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid ""
+"Thanks for installing! The fastest way to see what it does: create a demo "
+"page, your posts appear as cards right away."
+msgstr "インストールありがとうございます！何ができるかを一番早く確かめる方法：デモページを作成すると、投稿がすぐにカードとして表示されます。"
+
+msgid ""
+"New to Swiffle Grid? Create a demo page in one click to see your posts as "
+"flip and swipe cards."
+msgstr ""
+"Swiffle Grid は初めてですか？ワンクリックでデモページを作成し、投稿をめくったりスワイプしたりできるカードとして見てみましょう。"
+
+msgid "Want a quick example to start from?"
+msgstr "すぐに使える例から始めますか？"
+
+msgid "Create a demo page"
+msgstr "デモページを作成"
+
+msgid ""
+"This example comes from a sample spreadsheet (a CSV file now in your Media "
+"Library), because this site does not have enough posts with a featured image"
+" yet. Replace it with your own CSV file, or once you have published a few "
+"posts, select the \"WordPress\" data source in the grid settings and your "
+"posts will appear as cards."
+msgstr ""
+"このサイトにはアイキャッチ画像付きの投稿がまだ十分にないため、この例はサンプルのスプレッドシート（メディアライブラリに追加された CSV "
+"ファイル）から作成されています。ご自身の CSV "
+"ファイルに差し替えるか、投稿をいくつか公開したらグリッド設定でデータソース「WordPress」を選ぶと、投稿がカードとして表示されます。"

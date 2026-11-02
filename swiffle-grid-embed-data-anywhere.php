@@ -3,7 +3,7 @@
 Plugin Name:       Swiffle Grid – Flip & Swipe Cards from Posts, CSV, Excel & RSS
 Description:       Any source. Any view. Anywhere. Swipe & flip grids from WordPress posts, CSV, XLSX and RSS/YouTube feeds — in Gutenberg or Elementor.
 Plugin URI:        https://swiffle-grid.com
-Version:           1.10
+Version:           1.11
 Requires at least: 6.3
 Requires PHP:      8.0
 Author:            CharmettesBros
@@ -434,12 +434,12 @@ function swiffle_welcome_notice() {
     }
     delete_transient( 'swiffle_show_welcome_notice' ); // ne s'affiche qu'une fois
     ?>
-    <div class="notice notice-success is-dismissible">
-        <p>
-            <?php esc_html_e( 'Swiffle Grid is activated!', 'swiffle-grid-embed-data-anywhere' ); ?>
-            <a href="<?php echo esc_url( admin_url( 'admin.php?page=swiffle_adm_settings&swiffle_welcome=1' ) ); ?>">
-                <?php esc_html_e( 'Visit the settings page', 'swiffle-grid-embed-data-anywhere' ); ?>
-            </a>.
+    <div class="notice notice-success is-dismissible" style="padding:16px 20px;">
+        <p style="font-size:15px;margin:0 0 6px;"><strong><?php esc_html_e( 'Swiffle Grid is activated!', 'swiffle-grid-embed-data-anywhere' ); ?></strong></p>
+        <p style="margin:0 0 14px;"><?php esc_html_e( 'See it in action in one click: we create a draft page with a grid of your posts as flip and swipe cards. You can then add the Swiffle Grid block to any page the same way.', 'swiffle-grid-embed-data-anywhere' ); ?></p>
+        <p style="margin:0;">
+            <?php echo wp_kses_post( swiffle_demo_page_button() ); ?>
+            &nbsp; <a href="<?php echo esc_url( admin_url( 'admin.php?page=swiffle_adm_settings&swiffle_welcome=1' ) ); ?>"><?php esc_html_e( 'Settings', 'swiffle-grid-embed-data-anywhere' ); ?></a>
         </p>
     </div>
     <?php
@@ -579,6 +579,12 @@ function swiffle_review_handle_choice() {
  * Admin
  */
 require_once SWIFFLE_SRV_PL_DIR . 'swiffle_admin.php';
+
+/**
+ * Onboarding (one-click demo page) and deactivation feedback
+ */
+require_once SWIFFLE_SRV_PL_DIR . 'includes/onboarding.php';
+require_once SWIFFLE_SRV_PL_DIR . 'includes/deactivation-feedback.php';
 
 /**
  * Swiffle blocks category

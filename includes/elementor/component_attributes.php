@@ -84,7 +84,10 @@ return [
     
     'cardflowtitle'        => [ 'type' => 'string',  'default' => '' ],
     'cardsinglestyle'      => [ 'type' => 'string',  'default' => 'swiffle' ],
-    'cardgallery'          => [ 'type' => 'string',  'default' => 'wp' ],
+    // Same as the control's own default and the block's: Elementor drops a
+    // setting whose condition isn't met (gallery style is only shown for the
+    // WordPress source), so RSS/CSV/XLSX grids fall back to this value.
+    'cardgallery'          => [ 'type' => 'string',  'default' => 'slide' ],
 
     // 📦 Component
     'componentpath'        => [ 'type' => 'string',  'default' => plugins_url( 'css/', dirname( plugin_dir_path( __FILE__ ) ) ) ]

@@ -493,73 +493,56 @@ msgstr ""
 
 #: includes/elementor/widget_swiffle_grid.php
 msgid ""
-"Need Google Sheets, WooCommerce, or a Custom connector? Available in "
-"Swiffle Grid PRO."
+"Need Google Sheets, WooCommerce, or a Custom connector? Available in Swiffle"
+" Grid PRO."
 msgstr ""
-"Google Sheets, WooCommerce 또는 사용자 정의 커넥터가 필요하신가요? Swiffle Grid PRO에서 사용할 "
-"수 있습니다."
+"Google Sheets, WooCommerce 또는 사용자 정의 커넥터가 필요하신가요? Swiffle Grid PRO에서 사용할 수 "
+"있습니다."
 
 #: handlers/wp/get_wp_add_comment.php
-msgid ""
-"%s cannot be empty."
-msgstr ""
-"%s은(는) 비워둘 수 없습니다."
+msgid "%s cannot be empty."
+msgstr "%s은(는) 비워둘 수 없습니다."
 
 #: handlers/wp/get_wp_add_comment.php
-msgid ""
-"You must be <a href=\"%s\">logged in</a> to post a comment."
-msgstr ""
-"댓글을 작성하려면 <a href=\"%s\">로그인</a>해야 합니다."
+msgid "You must be <a href=\"%s\">logged in</a> to post a comment."
+msgstr "댓글을 작성하려면 <a href=\"%s\">로그인</a>해야 합니다."
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"Select an XLSX file from the Media Library."
-msgstr ""
-"미디어 라이브러리에서 XLSX 파일을 선택하세요."
+msgid "Select an XLSX file from the Media Library."
+msgstr "미디어 라이브러리에서 XLSX 파일을 선택하세요."
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"Select a CSV file from the Media Library."
-msgstr ""
-"미디어 라이브러리에서 CSV 파일을 선택하세요."
+msgid "Select a CSV file from the Media Library."
+msgstr "미디어 라이브러리에서 CSV 파일을 선택하세요."
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"WordPress categories"
-msgstr ""
-"WordPress 카테고리"
+msgid "WordPress categories"
+msgstr "WordPress 카테고리"
 
 #: includes/elementor/widget_swiffle_grid.php
 msgid ""
 "Language (applies after save & reload — use same language on all blocks)"
-msgstr ""
-"언어(저장 후 새로고침하면 적용됩니다 — 모든 블록에 동일한 언어를 사용하세요)"
+msgstr "언어(저장 후 새로고침하면 적용됩니다 — 모든 블록에 동일한 언어를 사용하세요)"
 
 #: swiffle_admin.php
 msgid ""
 "The URLs allowed to integrate Swiffle blocks remotely from this server."
-msgstr ""
-"이 서버에서 Swiffle 블록을 원격으로 통합할 수 있도록 허용된 URL입니다."
+msgstr "이 서버에서 Swiffle 블록을 원격으로 통합할 수 있도록 허용된 URL입니다."
 
 #: swiffle_admin.php
-msgid ""
-"+ Add another URL"
-msgstr ""
-"+ URL 추가"
+msgid "+ Add another URL"
+msgstr "+ URL 추가"
 
 #: swiffle_admin.php
-msgid ""
-"Swiffle Grid Pro"
-msgstr ""
-"Swiffle Grid Pro"
+msgid "Swiffle Grid Pro"
+msgstr "Swiffle Grid Pro"
 
 #: swiffle_admin.php
 msgid ""
 "A separate, paid plugin that adds WooCommerce and Custom data source "
 "connectors, plus live Google Sheets integration."
 msgstr ""
-"WooCommerce 및 사용자 정의 데이터 소스 커넥터와 실시간 Google Sheets 연동을 추가하는 별도의 유료 "
-"플러그인입니다."
+"WooCommerce 및 사용자 정의 데이터 소스 커넥터와 실시간 Google Sheets 연동을 추가하는 별도의 유료 플러그인입니다."
 
 msgid ""
 "No response from the source site — check the URL is correct and reachable."
@@ -574,8 +557,11 @@ msgstr "Woo"
 msgid "source"
 msgstr "출처"
 
-msgid "You have been using Swiffle Grid for a while. If it is useful to you, a review on WordPress.org would help us a lot."
-msgstr "Swiffle Grid를 사용하신 지 꽤 되었습니다. 도움이 되셨다면 WordPress.org에 리뷰를 남겨 주시면 큰 힘이 됩니다."
+msgid ""
+"You have been using Swiffle Grid for a while. If it is useful to you, a "
+"review on WordPress.org would help us a lot."
+msgstr ""
+"Swiffle Grid를 사용하신 지 꽤 되었습니다. 도움이 되셨다면 WordPress.org에 리뷰를 남겨 주시면 큰 힘이 됩니다."
 
 msgid "Leave a review"
 msgstr "리뷰 남기기"
@@ -586,5 +572,110 @@ msgstr "나중에"
 msgid "Don't show again"
 msgstr "다시 표시하지 않기"
 
-msgid "To allow this page, add this address to \"URLs allowed to embed\" in the Swiffle Grid settings: %s"
+msgid ""
+"To allow this page, add this address to \"URLs allowed to embed\" in the "
+"Swiffle Grid settings: %s"
 msgstr "이 페이지를 허용하려면 Swiffle Grid 설정의 \"임베드가 허용된 URL\"에 이 주소를 추가하세요: %s"
+
+msgid "Create my demo page with Elementor"
+msgstr "Elementor로 데모 페이지 만들기"
+
+msgid "Create my demo page"
+msgstr "데모 페이지 만들기"
+
+msgid ""
+"This is an example built from a sample RSS feed, because this site does not "
+"have enough posts with a featured image yet. Once you have published a few, "
+"select the \"WordPress\" data source in the grid settings and your own posts"
+" will appear as cards."
+msgstr ""
+"이 사이트에 아직 대표 이미지가 있는 글이 충분하지 않아 샘플 RSS 피드로 만든 예시입니다. 글을 몇 개 발행한 뒤 그리드 설정에서 "
+"데이터 소스 \"WordPress\"를 선택하면 내 글이 카드로 표시됩니다."
+
+msgid "Sorry, you are not allowed to create pages."
+msgstr "죄송합니다. 페이지를 만들 권한이 없습니다."
+
+msgid "Swiffle Grid demo"
+msgstr "Swiffle Grid 데모"
+
+msgid "I couldn't figure out how to get started"
+msgstr "어떻게 시작해야 할지 몰랐어요"
+
+msgid "It doesn't display what I expected"
+msgstr "기대한 대로 표시되지 않아요"
+
+msgid "I found another plugin"
+msgstr "다른 플러그인을 찾았어요"
+
+msgid "I was just trying it out"
+msgstr "그냥 시험해 보는 중이었어요"
+
+msgid "It's a temporary deactivation (troubleshooting)"
+msgstr "일시적인 비활성화예요(문제 해결)"
+
+msgid "Other reason"
+msgstr "기타 이유"
+
+msgid "Why are you deactivating Swiffle Grid?"
+msgstr "Swiffle Grid를 비활성화하는 이유가 무엇인가요?"
+
+msgid "Optional. Your answer helps us make the plugin easier to use."
+msgstr "선택 사항입니다. 답변은 플러그인을 더 쉽게 만드는 데 도움이 됩니다."
+
+msgid "Anything you want to add? (optional)"
+msgstr "더 하실 말씀이 있나요? (선택 사항)"
+
+msgid ""
+"If you click \"Submit\", only your answer and the plugin version are sent, "
+"anonymously, to swiffle-grid.com. No site address and no e-mail."
+msgstr ""
+"\"보내기\"를 클릭한 경우에만 답변과 플러그인 버전이 익명으로 swiffle-grid.com에 전송됩니다. 사이트 주소와 이메일은 "
+"전송되지 않습니다."
+
+msgid "Submit & deactivate"
+msgstr "보내고 비활성화"
+
+msgid "Skip & deactivate"
+msgstr "건너뛰고 비활성화"
+
+msgid "Please pick a reason, or click \"Skip & deactivate\"."
+msgstr "이유를 선택하거나 \"건너뛰고 비활성화\"를 클릭하세요."
+
+msgid ""
+"See it in action in one click: we create a draft page with a grid of your "
+"posts as flip and swipe cards. You can then add the Swiffle Grid block to "
+"any page the same way."
+msgstr ""
+"한 번의 클릭으로 직접 확인하세요: 내 글을 뒤집고 넘길 수 있는 카드 그리드로 담은 임시 페이지를 만들어 드립니다. 이후 같은 방법으로"
+" 어떤 페이지에든 Swiffle Grid 블록을 추가할 수 있습니다."
+
+msgid "Settings"
+msgstr "설정"
+
+msgid ""
+"Thanks for installing! The fastest way to see what it does: create a demo "
+"page, your posts appear as cards right away."
+msgstr "설치해 주셔서 감사합니다! 기능을 가장 빨리 확인하는 방법: 데모 페이지를 만들면 내 글이 바로 카드로 표시됩니다."
+
+msgid ""
+"New to Swiffle Grid? Create a demo page in one click to see your posts as "
+"flip and swipe cards."
+msgstr ""
+"Swiffle Grid가 처음이신가요? 한 번의 클릭으로 데모 페이지를 만들고 내 글을 뒤집고 넘길 수 있는 카드로 확인해 보세요."
+
+msgid "Want a quick example to start from?"
+msgstr "빠르게 시작할 예시가 필요하신가요?"
+
+msgid "Create a demo page"
+msgstr "데모 페이지 만들기"
+
+msgid ""
+"This example comes from a sample spreadsheet (a CSV file now in your Media "
+"Library), because this site does not have enough posts with a featured image"
+" yet. Replace it with your own CSV file, or once you have published a few "
+"posts, select the \"WordPress\" data source in the grid settings and your "
+"posts will appear as cards."
+msgstr ""
+"이 사이트에 아직 대표 이미지가 있는 글이 충분하지 않아 이 예시는 샘플 스프레드시트(이제 미디어 라이브러리에 있는 CSV 파일)로 "
+"만들어졌습니다. 내 CSV 파일로 바꾸거나, 글을 몇 개 발행한 뒤 그리드 설정에서 데이터 소스 \"WordPress\"를 선택하면 내 "
+"글이 카드로 표시됩니다."

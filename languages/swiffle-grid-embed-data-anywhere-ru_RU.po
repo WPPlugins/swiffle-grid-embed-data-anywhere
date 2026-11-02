@@ -511,49 +511,39 @@ msgstr ""
 
 #: includes/elementor/widget_swiffle_grid.php
 msgid ""
-"Need Google Sheets, WooCommerce, or a Custom connector? Available in "
+"Need Google Sheets, WooCommerce, or a Custom connector? Available in Swiffle"
+" Grid PRO."
+msgstr ""
+"Нужны Google Sheets, WooCommerce или пользовательский коннектор? Доступно в "
 "Swiffle Grid PRO."
-msgstr ""
-"Нужны Google Sheets, WooCommerce или пользовательский коннектор? "
-"Доступно в Swiffle Grid PRO."
 
 #: handlers/wp/get_wp_add_comment.php
-msgid ""
-"%s cannot be empty."
-msgstr ""
-"%s не может быть пустым."
+msgid "%s cannot be empty."
+msgstr "%s не может быть пустым."
 
 #: handlers/wp/get_wp_add_comment.php
-msgid ""
-"You must be <a href=\"%s\">logged in</a> to post a comment."
+msgid "You must be <a href=\"%s\">logged in</a> to post a comment."
 msgstr ""
-"Чтобы оставить комментарий, вы должны быть <a "
-"href=\"%s\">авторизованы</a>."
+"Чтобы оставить комментарий, вы должны быть <a href=\"%s\">авторизованы</a>."
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"Select an XLSX file from the Media Library."
-msgstr ""
-"Выберите файл XLSX из медиатеки."
+msgid "Select an XLSX file from the Media Library."
+msgstr "Выберите файл XLSX из медиатеки."
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"Select a CSV file from the Media Library."
-msgstr ""
-"Выберите файл CSV из медиатеки."
+msgid "Select a CSV file from the Media Library."
+msgstr "Выберите файл CSV из медиатеки."
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"WordPress categories"
-msgstr ""
-"Категории WordPress"
+msgid "WordPress categories"
+msgstr "Категории WordPress"
 
 #: includes/elementor/widget_swiffle_grid.php
 msgid ""
 "Language (applies after save & reload — use same language on all blocks)"
 msgstr ""
-"Язык (применяется после сохранения и перезагрузки — используйте один "
-"язык для всех блоков)"
+"Язык (применяется после сохранения и перезагрузки — используйте один язык "
+"для всех блоков)"
 
 #: swiffle_admin.php
 msgid ""
@@ -563,16 +553,12 @@ msgstr ""
 "сервера."
 
 #: swiffle_admin.php
-msgid ""
-"+ Add another URL"
-msgstr ""
-"+ Добавить ещё один URL"
+msgid "+ Add another URL"
+msgstr "+ Добавить ещё один URL"
 
 #: swiffle_admin.php
-msgid ""
-"Swiffle Grid Pro"
-msgstr ""
-"Swiffle Grid Pro"
+msgid "Swiffle Grid Pro"
+msgstr "Swiffle Grid Pro"
 
 #: swiffle_admin.php
 msgid ""
@@ -598,8 +584,12 @@ msgstr "Woo"
 msgid "source"
 msgstr "источник"
 
-msgid "You have been using Swiffle Grid for a while. If it is useful to you, a review on WordPress.org would help us a lot."
-msgstr "Вы уже некоторое время пользуетесь Swiffle Grid. Если он вам полезен, отзыв на WordPress.org очень бы нам помог."
+msgid ""
+"You have been using Swiffle Grid for a while. If it is useful to you, a "
+"review on WordPress.org would help us a lot."
+msgstr ""
+"Вы уже некоторое время пользуетесь Swiffle Grid. Если он вам полезен, отзыв "
+"на WordPress.org очень бы нам помог."
 
 msgid "Leave a review"
 msgstr "Оставить отзыв"
@@ -610,5 +600,120 @@ msgstr "Может быть, позже"
 msgid "Don't show again"
 msgstr "Больше не показывать"
 
-msgid "To allow this page, add this address to \"URLs allowed to embed\" in the Swiffle Grid settings: %s"
-msgstr "Чтобы разрешить эту страницу, добавьте этот адрес в список «Разрешённые URL для вставки» в настройках Swiffle Grid: %s"
+msgid ""
+"To allow this page, add this address to \"URLs allowed to embed\" in the "
+"Swiffle Grid settings: %s"
+msgstr ""
+"Чтобы разрешить эту страницу, добавьте этот адрес в список «Разрешённые URL "
+"для вставки» в настройках Swiffle Grid: %s"
+
+msgid "Create my demo page with Elementor"
+msgstr "Создать демо-страницу в Elementor"
+
+msgid "Create my demo page"
+msgstr "Создать демо-страницу"
+
+msgid ""
+"This is an example built from a sample RSS feed, because this site does not "
+"have enough posts with a featured image yet. Once you have published a few, "
+"select the \"WordPress\" data source in the grid settings and your own posts"
+" will appear as cards."
+msgstr ""
+"Это пример на основе демонстрационной RSS-ленты, потому что на этом сайте "
+"пока недостаточно записей с миниатюрой. Когда вы опубликуете несколько, "
+"выберите источник данных «WordPress» в настройках сетки, и ваши записи "
+"появятся в виде карточек."
+
+msgid "Sorry, you are not allowed to create pages."
+msgstr "К сожалению, у вас нет прав на создание страниц."
+
+msgid "Swiffle Grid demo"
+msgstr "Демо Swiffle Grid"
+
+msgid "I couldn't figure out how to get started"
+msgstr "Я не понял, с чего начать"
+
+msgid "It doesn't display what I expected"
+msgstr "Отображается не то, что я ожидал"
+
+msgid "I found another plugin"
+msgstr "Я нашёл другой плагин"
+
+msgid "I was just trying it out"
+msgstr "Я просто пробовал"
+
+msgid "It's a temporary deactivation (troubleshooting)"
+msgstr "Это временное отключение (поиск неполадок)"
+
+msgid "Other reason"
+msgstr "Другая причина"
+
+msgid "Why are you deactivating Swiffle Grid?"
+msgstr "Почему вы отключаете Swiffle Grid?"
+
+msgid "Optional. Your answer helps us make the plugin easier to use."
+msgstr "Необязательно. Ваш ответ поможет нам сделать плагин проще."
+
+msgid "Anything you want to add? (optional)"
+msgstr "Хотите что-то добавить? (необязательно)"
+
+msgid ""
+"If you click \"Submit\", only your answer and the plugin version are sent, "
+"anonymously, to swiffle-grid.com. No site address and no e-mail."
+msgstr ""
+"Если вы нажмёте «Отправить», на swiffle-grid.com анонимно передаются только "
+"ваш ответ и версия плагина. Без адреса сайта и без e-mail."
+
+msgid "Submit & deactivate"
+msgstr "Отправить и отключить"
+
+msgid "Skip & deactivate"
+msgstr "Пропустить и отключить"
+
+msgid "Please pick a reason, or click \"Skip & deactivate\"."
+msgstr "Выберите причину или нажмите «Пропустить и отключить»."
+
+msgid ""
+"See it in action in one click: we create a draft page with a grid of your "
+"posts as flip and swipe cards. You can then add the Swiffle Grid block to "
+"any page the same way."
+msgstr ""
+"Посмотрите в действии одним кликом: мы создадим черновик страницы с сеткой "
+"ваших записей в виде переворачиваемых и пролистываемых карточек. Затем вы "
+"сможете так же добавить блок Swiffle Grid на любую страницу."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid ""
+"Thanks for installing! The fastest way to see what it does: create a demo "
+"page, your posts appear as cards right away."
+msgstr ""
+"Спасибо за установку! Быстрее всего увидеть, что он умеет, на демо-странице:"
+" ваши записи сразу появятся в виде карточек."
+
+msgid ""
+"New to Swiffle Grid? Create a demo page in one click to see your posts as "
+"flip and swipe cards."
+msgstr ""
+"Впервые в Swiffle Grid? Создайте демо-страницу одним кликом и посмотрите на "
+"свои записи в виде переворачиваемых и пролистываемых карточек."
+
+msgid "Want a quick example to start from?"
+msgstr "Хотите быстрый пример для начала?"
+
+msgid "Create a demo page"
+msgstr "Создать демо-страницу"
+
+msgid ""
+"This example comes from a sample spreadsheet (a CSV file now in your Media "
+"Library), because this site does not have enough posts with a featured image"
+" yet. Replace it with your own CSV file, or once you have published a few "
+"posts, select the \"WordPress\" data source in the grid settings and your "
+"posts will appear as cards."
+msgstr ""
+"Этот пример взят из демонстрационной таблицы (CSV-файл, который теперь "
+"находится в вашей медиатеке), потому что на этом сайте пока недостаточно "
+"записей с миниатюрой. Замените его своим CSV-файлом или, когда опубликуете "
+"несколько записей, выберите источник данных «WordPress» в настройках сетки, "
+"и ваши записи появятся в виде карточек."

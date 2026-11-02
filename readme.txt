@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.10
+Stable tag: 1.11
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -157,6 +157,15 @@ When a grid card displays WordPress comments, each commenter's avatar is loaded 
 Automattic Privacy Policy: https://automattic.com/privacy/
 WordPress.com Terms of Service: https://wordpress.com/tos/
 
+**7. Optional deactivation feedback (swiffle-grid.com)**
+When you click "Deactivate" for this plugin on the Plugins screen, a dialog asks, optionally, why you are deactivating it. Nothing is sent if you click "Skip & deactivate" or "Cancel". Only if you click "Submit & deactivate", your site's server sends the chosen reason, the comment you may have typed, and the plugin version to `https://swiffle-grid.com/wp-json/swiffle/v1/feedback`. No site address, e-mail address or other personal data is sent. Developers can turn the dialog off with the `swiffle_deactivation_feedback_enabled` filter.
+Swiffle Grid Terms: https://swiffle-grid.com/en/terms/
+Swiffle Grid Privacy Policy: https://swiffle-grid.com/en/privacy/
+
+**8. Sample images for the one-click demo page (demo.swiffle-grid.com)**
+The "Create my demo page" button creates a draft page with a grid. If your site does not yet have at least 3 published posts with a featured image, that grid uses a small sample spreadsheet shipped with this plugin (`demo/wonders-demo.csv`), which the button copies into your Media Library. Its photos are not copied: the visitor's browser loads them from `https://demo.swiffle-grid.com/wp-content/uploads/`, and its video cells load a YouTube player (see service 5). This only happens on the demo page you chose to create; you can delete that page and the CSV file, or switch the grid to your own data, at any time.
+Swiffle Grid Privacy Policy: https://swiffle-grid.com/en/privacy/
+
 == Source Code ==
 
 This plugin ships two built/minified JavaScript files: `js/swifflegrid.js` (the `<swiffle-grid>` web component, used on the front end and in the block/widget editors) and `build/swiffle/index.js` (the Gutenberg block's editor script).
@@ -177,6 +186,12 @@ This plugin also bundles two third-party libraries, each minified, under their o
 5. One card, three superpowers: map, video, and photo gallery
 
 == Changelog ==
+
+= 1.11 =
+* New: "Create my demo page" button. One click creates a draft page with a ready-made grid and opens it in the block editor, or in Elementor when it is active. The grid shows your own posts, or a sample spreadsheet (with photos, videos and maps) on a site that does not have enough posts with a featured image yet. The button is shown after activation and in the settings page.
+* New: optional dialog when you deactivate the plugin, asking why. Answering is never required and nothing is sent unless you click "Submit & deactivate" (see "External services").
+* Fix: the comma-separated CSV reader no longer shows an empty card when the file ends with a blank line, as most spreadsheet exports do.
+* Fix: in the Elementor widget, grids using an RSS feed, CSV or XLSX file now get the same zoomable image gallery as the block.
 
 = 1.10 =
 * Fix: pages with several grids no longer make mobile browsers (Safari, Firefox) crash when a grid is switched to swipe and back to row or column. Cards that are off screen are no longer drawn, which keeps memory use low.
@@ -214,6 +229,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.11 =
+New one-click demo page, no more empty card at the end of CSV grids, zoomable galleries for Elementor grids fed by RSS, CSV or XLSX.
 
 = 1.10 =
 Pages with several grids no longer crash on phones after switching a grid to swipe and back.

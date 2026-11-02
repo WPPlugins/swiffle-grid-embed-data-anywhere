@@ -508,49 +508,39 @@ msgstr ""
 
 #: includes/elementor/widget_swiffle_grid.php
 msgid ""
-"Need Google Sheets, WooCommerce, or a Custom connector? Available in "
-"Swiffle Grid PRO."
+"Need Google Sheets, WooCommerce, or a Custom connector? Available in Swiffle"
+" Grid PRO."
 msgstr ""
 "Precisa de Google Sheets, WooCommerce ou um conector personalizado? "
 "Disponível no Swiffle Grid PRO."
 
 #: handlers/wp/get_wp_add_comment.php
-msgid ""
-"%s cannot be empty."
-msgstr ""
-"%s não pode ficar vazio."
+msgid "%s cannot be empty."
+msgstr "%s não pode ficar vazio."
 
 #: handlers/wp/get_wp_add_comment.php
-msgid ""
-"You must be <a href=\"%s\">logged in</a> to post a comment."
+msgid "You must be <a href=\"%s\">logged in</a> to post a comment."
 msgstr ""
-"Você precisa estar <a href=\"%s\">conectado</a> para publicar um "
-"comentário."
+"Você precisa estar <a href=\"%s\">conectado</a> para publicar um comentário."
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"Select an XLSX file from the Media Library."
-msgstr ""
-"Selecione um arquivo XLSX da biblioteca de mídia."
+msgid "Select an XLSX file from the Media Library."
+msgstr "Selecione um arquivo XLSX da biblioteca de mídia."
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"Select a CSV file from the Media Library."
-msgstr ""
-"Selecione um arquivo CSV da biblioteca de mídia."
+msgid "Select a CSV file from the Media Library."
+msgstr "Selecione um arquivo CSV da biblioteca de mídia."
 
 #: includes/elementor/widget_swiffle_grid.php
-msgid ""
-"WordPress categories"
-msgstr ""
-"Categorias do WordPress"
+msgid "WordPress categories"
+msgstr "Categorias do WordPress"
 
 #: includes/elementor/widget_swiffle_grid.php
 msgid ""
 "Language (applies after save & reload — use same language on all blocks)"
 msgstr ""
-"Idioma (aplicado após salvar e recarregar — use o mesmo idioma em todos "
-"os blocos)"
+"Idioma (aplicado após salvar e recarregar — use o mesmo idioma em todos os "
+"blocos)"
 
 #: swiffle_admin.php
 msgid ""
@@ -560,16 +550,12 @@ msgstr ""
 "servidor."
 
 #: swiffle_admin.php
-msgid ""
-"+ Add another URL"
-msgstr ""
-"+ Adicionar outra URL"
+msgid "+ Add another URL"
+msgstr "+ Adicionar outra URL"
 
 #: swiffle_admin.php
-msgid ""
-"Swiffle Grid Pro"
-msgstr ""
-"Swiffle Grid Pro"
+msgid "Swiffle Grid Pro"
+msgstr "Swiffle Grid Pro"
 
 #: swiffle_admin.php
 msgid ""
@@ -595,8 +581,12 @@ msgstr "Woo"
 msgid "source"
 msgstr "origem"
 
-msgid "You have been using Swiffle Grid for a while. If it is useful to you, a review on WordPress.org would help us a lot."
-msgstr "Você está usando o Swiffle Grid há algum tempo. Se ele for útil para você, uma avaliação no WordPress.org nos ajudaria muito."
+msgid ""
+"You have been using Swiffle Grid for a while. If it is useful to you, a "
+"review on WordPress.org would help us a lot."
+msgstr ""
+"Você está usando o Swiffle Grid há algum tempo. Se ele for útil para você, "
+"uma avaliação no WordPress.org nos ajudaria muito."
 
 msgid "Leave a review"
 msgstr "Deixar uma avaliação"
@@ -607,5 +597,122 @@ msgstr "Talvez mais tarde"
 msgid "Don't show again"
 msgstr "Não mostrar novamente"
 
-msgid "To allow this page, add this address to \"URLs allowed to embed\" in the Swiffle Grid settings: %s"
-msgstr "Para permitir esta página, adicione este endereço a \"URLs permitidas para incorporação\" nas configurações do Swiffle Grid: %s"
+msgid ""
+"To allow this page, add this address to \"URLs allowed to embed\" in the "
+"Swiffle Grid settings: %s"
+msgstr ""
+"Para permitir esta página, adicione este endereço a \"URLs permitidas para "
+"incorporação\" nas configurações do Swiffle Grid: %s"
+
+msgid "Create my demo page with Elementor"
+msgstr "Criar minha página de demonstração com o Elementor"
+
+msgid "Create my demo page"
+msgstr "Criar minha página de demonstração"
+
+msgid ""
+"This is an example built from a sample RSS feed, because this site does not "
+"have enough posts with a featured image yet. Once you have published a few, "
+"select the \"WordPress\" data source in the grid settings and your own posts"
+" will appear as cards."
+msgstr ""
+"Este é um exemplo criado a partir de um feed RSS de amostra, porque este "
+"site ainda não tem posts suficientes com imagem destacada. Assim que você "
+"publicar alguns, escolha a fonte de dados \"WordPress\" nas configurações da"
+" grade e seus próprios posts aparecerão como cartões."
+
+msgid "Sorry, you are not allowed to create pages."
+msgstr "Desculpe, você não tem permissão para criar páginas."
+
+msgid "Swiffle Grid demo"
+msgstr "Demonstração do Swiffle Grid"
+
+msgid "I couldn't figure out how to get started"
+msgstr "Não entendi como começar"
+
+msgid "It doesn't display what I expected"
+msgstr "Não exibe o que eu esperava"
+
+msgid "I found another plugin"
+msgstr "Encontrei outro plugin"
+
+msgid "I was just trying it out"
+msgstr "Eu só estava testando"
+
+msgid "It's a temporary deactivation (troubleshooting)"
+msgstr "É uma desativação temporária (solução de problemas)"
+
+msgid "Other reason"
+msgstr "Outro motivo"
+
+msgid "Why are you deactivating Swiffle Grid?"
+msgstr "Por que você está desativando o Swiffle Grid?"
+
+msgid "Optional. Your answer helps us make the plugin easier to use."
+msgstr ""
+"Opcional. Sua resposta nos ajuda a deixar o plugin mais fácil de usar."
+
+msgid "Anything you want to add? (optional)"
+msgstr "Quer acrescentar algo? (opcional)"
+
+msgid ""
+"If you click \"Submit\", only your answer and the plugin version are sent, "
+"anonymously, to swiffle-grid.com. No site address and no e-mail."
+msgstr ""
+"Se você clicar em \"Enviar\", apenas sua resposta e a versão do plugin são "
+"enviadas, de forma anônima, para swiffle-grid.com. Nenhum endereço do site e"
+" nenhum e-mail."
+
+msgid "Submit & deactivate"
+msgstr "Enviar e desativar"
+
+msgid "Skip & deactivate"
+msgstr "Pular e desativar"
+
+msgid "Please pick a reason, or click \"Skip & deactivate\"."
+msgstr "Escolha um motivo ou clique em \"Pular e desativar\"."
+
+msgid ""
+"See it in action in one click: we create a draft page with a grid of your "
+"posts as flip and swipe cards. You can then add the Swiffle Grid block to "
+"any page the same way."
+msgstr ""
+"Veja em ação com um clique: criamos uma página de rascunho com uma grade dos"
+" seus posts como cartões que viram e deslizam. Depois você pode adicionar o "
+"bloco Swiffle Grid a qualquer página do mesmo jeito."
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid ""
+"Thanks for installing! The fastest way to see what it does: create a demo "
+"page, your posts appear as cards right away."
+msgstr ""
+"Obrigado por instalar! O jeito mais rápido de ver o que ele faz: crie uma "
+"página de demonstração e seus posts aparecem na hora como cartões."
+
+msgid ""
+"New to Swiffle Grid? Create a demo page in one click to see your posts as "
+"flip and swipe cards."
+msgstr ""
+"Novo no Swiffle Grid? Crie uma página de demonstração com um clique para ver"
+" seus posts como cartões que viram e deslizam."
+
+msgid "Want a quick example to start from?"
+msgstr "Quer um exemplo rápido para começar?"
+
+msgid "Create a demo page"
+msgstr "Criar uma página de demonstração"
+
+msgid ""
+"This example comes from a sample spreadsheet (a CSV file now in your Media "
+"Library), because this site does not have enough posts with a featured image"
+" yet. Replace it with your own CSV file, or once you have published a few "
+"posts, select the \"WordPress\" data source in the grid settings and your "
+"posts will appear as cards."
+msgstr ""
+"Este exemplo vem de uma planilha de amostra (um arquivo CSV que agora está "
+"na sua biblioteca de mídia), porque este site ainda não tem posts "
+"suficientes com imagem destacada. Substitua-o pelo seu próprio arquivo CSV "
+"ou, assim que publicar alguns posts, escolha a fonte de dados \"WordPress\" "
+"nas configurações da grade e seus posts aparecerão como cartões."
