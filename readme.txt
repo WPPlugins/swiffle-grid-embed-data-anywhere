@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.12
+Stable tag: 1.13
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -187,6 +187,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.13 =
+* Fix: a "No response from the source site" message could appear even though the grid had loaded correctly, mostly in the Elementor editor.
+
 = 1.12 =
 * Fix: in the Elementor editor (Elementor 4), dragging a card in swipe mode now swipes to the next card instead of moving the whole widget, which could also show a "No response from the source site" message.
 
@@ -232,6 +235,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.13 =
+No more false "No response from the source site" message.
 
 = 1.12 =
 Swipe works again inside the Elementor 4 editor.

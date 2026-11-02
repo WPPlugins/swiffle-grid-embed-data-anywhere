@@ -2691,6 +2691,9 @@ class MyComponent extends HTMLElement {
                         var y = JSON.parse(this.bxd(e.data.data));
                         var cbe = y.callback.split(",");
                         var pool = this.shadow.querySelector("#swifflePool" + y.bridge);
+                        if (pool) {
+                            pool.remove();
+                        }
                         if (cbe.length == 2) {
                             var callback = cbe[0];
                             var requestor = cbe[1];
