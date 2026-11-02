@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.13
+Stable tag: 1.14
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -187,6 +187,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.14 =
+* Fix: the "No response from the source site" message no longer appears at random while the source site is answering (for example in the Elementor editor). It is still shown when the source site does not answer at all, including right after switching to a wrong address.
+
 = 1.13 =
 * Fix: a "No response from the source site" message could appear even though the grid had loaded correctly, mostly in the Elementor editor.
 
@@ -235,6 +238,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.14 =
+No more random "No response from the source site" message.
 
 = 1.13 =
 No more false "No response from the source site" message.

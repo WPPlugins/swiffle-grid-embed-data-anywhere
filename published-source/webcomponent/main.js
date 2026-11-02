@@ -2387,9 +2387,15 @@ class MyComponent extends HTMLElement {
         params.bridge = cur_bridge;
         if (!this._bridgeProxy) this._bridgeProxy = {};
         this._bridgeProxy[cur_bridge] = this.component_attributes.proxy;
+        const _sentProxy = this.component_attributes.proxy;
         setTimeout(() => {
             if (this.shadow && this.shadow.querySelector("#" + bdg.id)) {
                 bdg.remove();
+                const _lastOk = this._lastReplyByProxy && this._lastReplyByProxy[_sentProxy];
+                if (_lastOk && Date.now() - _lastOk < 3e4) {
+                    console.warn("Swiffle: reply for bridge " + bdg.id + " (" + params.action + ") not matched; the source site is answering, no alert shown.");
+                    return;
+                }
                 this.swiffle_toast(this.swiffleTop._swiffle__("No response from the source site — check the URL is correct and reachable."));
             }
         }, 1e4);
@@ -2698,6 +2704,10 @@ class MyComponent extends HTMLElement {
                             var callback = cbe[0];
                             var requestor = cbe[1];
                             if (requestor == this.ID) {
+                                if (this._bridgeProxy && this._bridgeProxy[y.bridge] !== undefined) {
+                                    if (!this._lastReplyByProxy) this._lastReplyByProxy = {};
+                                    this._lastReplyByProxy[this._bridgeProxy[y.bridge]] = Date.now();
+                                }
                                 switch (callback) {
                                   case "get_intl":
                                     if (String(y.bridge) !== String(this._lastIntlBridge)) {
