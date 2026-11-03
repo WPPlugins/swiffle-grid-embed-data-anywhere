@@ -717,3 +717,6 @@ msgstr ""
 "ficheiro CSV ou, assim que publicar alguns artigos, escolha a fonte de dados"
 " \"WordPress\" nas definições da grelha e os seus artigos aparecerão como "
 "cartões."
+
+msgid "Copy the address to allow"
+msgstr "Copiar o endereço a autorizar"

@@ -127,6 +127,7 @@ $swiffleTerms = '{
             "Replace file",
             "Remove",
             "Service denied",
+            "Copy the address to allow",
             "No response from the source site — check the URL is correct and reachable.",
             "Edition mode, navigation cancelled!",
             "WordPress",

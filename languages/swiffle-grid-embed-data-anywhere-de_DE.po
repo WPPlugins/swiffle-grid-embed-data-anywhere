@@ -722,3 +722,6 @@ msgstr ""
 "Beitragsbild hat. Ersetze sie durch deine eigene CSV-Datei oder wähle, "
 "sobald du einige Beiträge veröffentlicht hast, in den Rastereinstellungen "
 "die Datenquelle „WordPress“ – dann erscheinen deine Beiträge als Karten."
+
+msgid "Copy the address to allow"
+msgstr "Freizugebende Adresse kopieren"

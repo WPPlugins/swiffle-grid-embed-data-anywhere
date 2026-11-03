@@ -717,3 +717,6 @@ msgstr ""
 " CSV o, cuando hayas publicado algunas entradas, elige la fuente de datos "
 "«WordPress» en los ajustes de la cuadrícula y tus entradas aparecerán como "
 "tarjetas."
+
+msgid "Copy the address to allow"
+msgstr "Copiar la dirección que hay que autorizar"

@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.14
+Stable tag: 1.15
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -187,6 +187,12 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.15 =
+* Fix: inside the block editor and Elementor, the map in a card now shows (OpenStreetMap embed with a marker) instead of an "Access blocked" image. Published pages keep the usual interactive map.
+* Fix: a page listed in "URLs allowed to embed" without a trailing slash was refused when its address ends with one (and the other way round).
+* Fix: in Elementor, the "No response from the source site" message is now visible.
+* Improvement: in the "Service denied" window, the copy button now says what it copies: "Copy the address to allow".
+
 = 1.14 =
 * Fix: the "No response from the source site" message no longer appears at random while the source site is answering (for example in the Elementor editor). It is still shown when the source site does not answer at all, including right after switching to a wrong address.
 
@@ -238,6 +244,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.15 =
+Maps now show in the editors; allowed addresses work with or without a trailing slash.
 
 = 1.14 =
 No more random "No response from the source site" message.

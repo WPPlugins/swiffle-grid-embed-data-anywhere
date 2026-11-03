@@ -716,3 +716,6 @@ msgstr ""
 "suficientes com imagem destacada. Substitua-o pelo seu próprio arquivo CSV "
 "ou, assim que publicar alguns posts, escolha a fonte de dados \"WordPress\" "
 "nas configurações da grade e seus posts aparecerão como cartões."
+
+msgid "Copy the address to allow"
+msgstr "Copiar o endereço a autorizar"

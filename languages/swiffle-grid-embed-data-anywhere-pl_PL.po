@@ -715,3 +715,6 @@ msgstr ""
 "wystarczającej liczby wpisów z obrazkiem wyróżniającym. Zastąp go własnym "
 "plikiem CSV lub, gdy opublikujesz kilka wpisów, wybierz źródło danych "
 "„WordPress” w ustawieniach siatki, a Twoje wpisy pojawią się jako karty."
+
+msgid "Copy the address to allow"
+msgstr "Skopiuj adres do autoryzacji"

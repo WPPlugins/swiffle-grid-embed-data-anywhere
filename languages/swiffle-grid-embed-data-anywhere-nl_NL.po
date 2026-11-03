@@ -716,3 +716,6 @@ msgstr ""
 "kies, zodra je een paar berichten hebt gepubliceerd, de gegevensbron "
 "'WordPress' in de rasterinstellingen en je berichten verschijnen als "
 "kaarten."
+
+msgid "Copy the address to allow"
+msgstr "Toe te staan adres kopiëren"

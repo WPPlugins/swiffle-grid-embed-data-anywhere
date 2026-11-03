@@ -722,3 +722,6 @@ msgstr ""
 "ou, dès que vous aurez publié quelques articles, choisissez la source de "
 "données « WordPress » dans les réglages de la grille et vos articles "
 "apparaîtront en cartes."
+
+msgid "Copy the address to allow"
+msgstr "Copier l'adresse à autoriser"

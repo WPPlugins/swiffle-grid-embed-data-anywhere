@@ -722,3 +722,6 @@ msgstr ""
 "CSV oppure, quando avrai pubblicato alcuni articoli, scegli la fonte dati "
 "«WordPress» nelle impostazioni della griglia e i tuoi articoli appariranno "
 "come schede."
+
+msgid "Copy the address to allow"
+msgstr "Copia l'indirizzo da autorizzare"
