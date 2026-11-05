@@ -1609,6 +1609,15 @@ iframe[src*="youtube.com/embed"] {
     contain-intrinsic-width: calc(var(--swiffle-cardWidth, 300px) + 10px);
     contain-intrinsic-height: calc(var(--swiffle-cardHeight, 400px) + 10px);
 }
+/* Swipe: cards waiting in the pile are parked 200vh below the stack (inline
+   transform). Nothing clips them, so on a page that goes on under the grid
+   they showed up further down, on top of the content (the "more" card first,
+   then the last swiped card). Hide them while parked. */
+.swiffle-card-swipable .swiffle-card[style*="200vh"],
+.swiffle-card-swipable-full .swiffle-card[style*="200vh"] {
+    visibility: hidden !important;
+}
+
 /* In swipe mode the cards and the ghost card move by transform without any
    scroll, so the browser would not notice they came on screen: render them. */
 .swiffle-card-swipable .swiffle-card,

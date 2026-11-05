@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.15
+Stable tag: 1.16
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -58,6 +58,9 @@ Share your WordPress posts, news or product data on your other websites, partner
 
 #### 🔹 No CORS headaches
 The embed is built to avoid CORS issues out of the box, so a grid behaves the same on any non‑WordPress site it's embedded in — as long as that site doesn't itself block iframes (e.g. via a strict Content-Security-Policy).
+
+#### 🔹 No tracking
+Swiffle Grid adds no analytics, no tracking and no "phone home": nothing about your site or your visitors is sent to us. Only two optional actions ever reach swiffle-grid.com: the deactivation feedback, if you choose to submit it, and the sample photos of the one-click demo page, if you create that page. Every external request is listed in "External services" below.
 
 ### Swiffle Grid PRO
 
@@ -187,6 +190,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.16 =
+* Fix: in swipe mode (not full screen), the cards waiting in the pile no longer show up further down the page, over the content placed under the grid.
+
 = 1.15 =
 * Fix: inside the block editor and Elementor, the map in a card now shows (OpenStreetMap embed with a marker) instead of an "Access blocked" image. Published pages keep the usual interactive map.
 * Fix: a page listed in "URLs allowed to embed" without a trailing slash was refused when its address ends with one (and the other way round).
@@ -244,6 +250,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.16 =
+Swipe mode: no more stray cards under the grid.
 
 = 1.15 =
 Maps now show in the editors; allowed addresses work with or without a trailing slash.
