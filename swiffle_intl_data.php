@@ -142,7 +142,19 @@ $swiffleTerms = '{
             "The selected file has no readable header row.",
             "This looks like a comma-separated file — use the \"CSV\" data source instead of \"CSV (semicolon)\".",
             "This looks like a semicolon-separated file — use the \"CSV (semicolon)\" data source instead of \"CSV\".",
-            "This CSV has no Swiffle columns (TIT_, IMG_, SLIDE_, MAP_, ...). Check that the right file is selected."
+            "This CSV has no Swiffle columns (TIT_, IMG_, SLIDE_, MAP_, ...). Check that the right file is selected.",
+            "With setup bar",
+            "Adds a settings panel to the grid, so that the person you share this code with can adjust it on their own page and copy the new code.",
+            "Grid settings",
+            "Apply to",
+            "Desktop & phone",
+            "Desktop only",
+            "Phone only",
+            "Reset",
+            "Copy this embed code",
+            "Copied",
+            "Other settings",
+            "Paste this code in any HTML page. The script lines are needed only once per page."
         ]
     }
 }';

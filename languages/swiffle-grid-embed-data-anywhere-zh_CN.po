@@ -669,3 +669,43 @@ msgstr ""
 
 msgid "Copy the address to allow"
 msgstr "复制需要允许的地址"
+
+msgid "With setup bar"
+msgstr "带设置栏"
+
+msgid ""
+"Adds a settings panel to the grid, so that the person you share this code "
+"with can adjust it on their own page and copy the new code."
+msgstr "为网格添加设置面板，让您分享此代码的对象可以在自己的页面上调整网格并复制新代码。"
+
+msgid "Grid settings"
+msgstr "网格设置"
+
+msgid "Apply to"
+msgstr "应用于"
+
+msgid "Desktop & phone"
+msgstr "电脑和手机"
+
+msgid "Desktop only"
+msgstr "仅电脑"
+
+msgid "Phone only"
+msgstr "仅手机"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Copy this embed code"
+msgstr "复制此嵌入代码"
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Other settings"
+msgstr "其他设置"
+
+msgid ""
+"Paste this code in any HTML page. The script lines are needed only once per "
+"page."
+msgstr "将此代码粘贴到任意 HTML 页面中。脚本行每个页面只需一次。"

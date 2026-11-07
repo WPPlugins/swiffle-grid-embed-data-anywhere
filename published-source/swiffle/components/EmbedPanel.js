@@ -1,7 +1,8 @@
 const {
   PanelBody,
   ButtonGroup,
-  Button
+  Button,
+  ToggleControl
 } = wp.components;
 const {
   useState
@@ -14,7 +15,8 @@ export default function EmbedPanel({
   cacheVersion
 }) {
   const [mode, setMode] = useState('full');
-  const code = generateEmbedCode(attributes.componentPath, datak, cacheVersion, mode);
+  const [withSetupBar, setWithSetupBar] = useState(false);
+  const code = generateEmbedCode(attributes.componentPath, datak, cacheVersion, mode, withSetupBar);
   return <PanelBody title={_swiffle_site__('Embed code')} initialOpen={false}>
             <ButtonGroup style={{
       marginBottom: '10px'
@@ -26,6 +28,8 @@ export default function EmbedPanel({
                     {_swiffle_site__('HTML block')}
                 </Button>
             </ButtonGroup>
+
+            <ToggleControl __nextHasNoMarginBottom={true} label={_swiffle_site__('With setup bar')} help={_swiffle_site__('Adds a settings panel to the grid, so that the person you share this code with can adjust it on their own page and copy the new code.')} checked={withSetupBar} onChange={v => setWithSetupBar(v)} />
 
             <textarea readOnly style={{
       width: '100%',

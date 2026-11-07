@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.16
+Stable tag: 1.17
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -190,6 +190,10 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.17 =
+* New: "With setup bar" option in the embed code panel. A settings panel comes with the grid, so the person you share the code with can adjust the grid on their own page and copy the new code.
+* The block language setting is now available for every data source.
+
 = 1.16 =
 * Fix: in swipe mode (not full screen), the cards waiting in the pile no longer show up further down the page, over the content placed under the grid.
 
@@ -250,6 +254,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.17 =
+New setup bar option for shared embed codes.
 
 = 1.16 =
 Swipe mode: no more stray cards under the grid.

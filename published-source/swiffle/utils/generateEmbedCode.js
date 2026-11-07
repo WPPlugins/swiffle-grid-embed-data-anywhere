@@ -1,14 +1,26 @@
-export default function generateEmbedCode(path, datak, cacheVersion, mode = 'full') {
+export function setupBarTags(jsDirUrl, cacheVersion) {
+  let urls = [jsDirUrl + 'swiffle_setup_bar.js'];
+  if (typeof window !== 'undefined' && window.SWIFFLE_SETUP_BAR_SCRIPTS && typeof window.bxd === 'function') {
+    try {
+      const list = JSON.parse(window.bxd(window.SWIFFLE_SETUP_BAR_SCRIPTS));
+      if (Array.isArray(list) && list.length) urls = list;
+    } catch (e) {}
+  }
+  return urls.map(u => `<script src="${u}${u.indexOf('?') === -1 ? '?v=' : '&v='}${cacheVersion}" data-swiffle-setup-bar></script>`).join('\n');
+}
+export default function generateEmbedCode(path, datak, cacheVersion, mode = 'full', withSetupBar = false) {
   if (!path || typeof path !== 'string') return '';
   const jsDirUrl = path.replace('/css/', '/js/');
   const scriptBaseUrl = typeof window !== 'undefined' && window.SWIFFLE_EMBED_SCRIPT_URL && typeof window.bxd === 'function' ? window.bxd(window.SWIFFLE_EMBED_SCRIPT_URL) : jsDirUrl + 'swifflegrid.js';
   const scriptUrl = scriptBaseUrl + '?v=' + cacheVersion;
   const loaderUrl = jsDirUrl + 'swiffle_embed_loader.js?v=' + cacheVersion;
   const loaderTag = `<script src="${loaderUrl}" data-src="${scriptUrl}" data-cache-version="${cacheVersion}"></script>`;
+  const gridTag = withSetupBar ? `<swiffle-grid data-setup-bar datak="${datak}"></swiffle-grid>` : `<swiffle-grid datak="${datak}"></swiffle-grid>`;
+  const barTags = withSetupBar ? '\n' + setupBarTags(jsDirUrl, cacheVersion) : '';
   if (mode === 'block') {
     return `${loaderTag}
 <!-- This <swiffle-grid> tag can be repeated as many times as needed on the same page; the script above only runs once no matter how many times this snippet is pasted. -->
-<swiffle-grid datak="${datak}"></swiffle-grid>`;
+${gridTag}${barTags}`;
   }
   return `<!DOCTYPE html>
 <html lang="en">
@@ -25,7 +37,7 @@ ${loaderTag}
 </head>
 <body>
 <!-- There can be more than one <swiffle-grid> bloc here but above script must be present only once -->
-<swiffle-grid datak="${datak}"></swiffle-grid>
+${gridTag}${barTags}
 </body>
 </html>`;
 }

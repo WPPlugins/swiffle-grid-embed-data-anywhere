@@ -683,3 +683,43 @@ msgstr ""
 
 msgid "Copy the address to allow"
 msgstr "許可するアドレスをコピー"
+
+msgid "With setup bar"
+msgstr "設定バー付き"
+
+msgid ""
+"Adds a settings panel to the grid, so that the person you share this code "
+"with can adjust it on their own page and copy the new code."
+msgstr "グリッドに設定パネルを追加し、このコードを共有した相手が自分のページでグリッドを調整して新しいコードをコピーできるようにします。"
+
+msgid "Grid settings"
+msgstr "グリッドの設定"
+
+msgid "Apply to"
+msgstr "適用先"
+
+msgid "Desktop & phone"
+msgstr "パソコンとスマートフォン"
+
+msgid "Desktop only"
+msgstr "パソコンのみ"
+
+msgid "Phone only"
+msgstr "スマートフォンのみ"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Copy this embed code"
+msgstr "この埋め込みコードをコピー"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Other settings"
+msgstr "その他の設定"
+
+msgid ""
+"Paste this code in any HTML page. The script lines are needed only once per "
+"page."
+msgstr "このコードを任意のHTMLページに貼り付けてください。スクリプトの行は1ページに1回だけ必要です。"

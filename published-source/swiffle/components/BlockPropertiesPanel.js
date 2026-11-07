@@ -15,7 +15,7 @@ export default function BlockPropertiesPanel({
   const sourceTraits = getSourceTraits(attributes.postsSource);
   return <PanelBody title={_swiffle_site__('Block properties')} initialOpen={false}>
 
-            <PanelRow className={`${sourceTraits.supportsPageFilter ? '' : 'hidden'}`}>
+            <PanelRow>
                 <span style={{
         fontWeight: '500'
       }}>
@@ -23,7 +23,7 @@ export default function BlockPropertiesPanel({
                 </span>
             </PanelRow>
 
-            <PanelRow className={`${sourceTraits.supportsPageFilter ? '' : 'hidden'} both`}>
+            <PanelRow className="both">
                 <SelectControl __next40pxDefaultSize={true} __nextHasNoMarginBottom={true} options={[{
         label: _swiffle_site__('Default'),
         value: "wp"

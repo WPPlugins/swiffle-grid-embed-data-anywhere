@@ -719,3 +719,48 @@ msgstr ""
 
 msgid "Copy the address to allow"
 msgstr "Copiar o endereço a autorizar"
+
+msgid "With setup bar"
+msgstr "Com barra de configurações"
+
+msgid ""
+"Adds a settings panel to the grid, so that the person you share this code "
+"with can adjust it on their own page and copy the new code."
+msgstr ""
+"Adiciona um painel de configurações à grade, para que a pessoa com quem você"
+" compartilha este código possa ajustá-la na própria página e copiar o novo "
+"código."
+
+msgid "Grid settings"
+msgstr "Configurações da grade"
+
+msgid "Apply to"
+msgstr "Aplicar a"
+
+msgid "Desktop & phone"
+msgstr "Computador e celular"
+
+msgid "Desktop only"
+msgstr "Somente computador"
+
+msgid "Phone only"
+msgstr "Somente celular"
+
+msgid "Reset"
+msgstr "Redefinir"
+
+msgid "Copy this embed code"
+msgstr "Copiar este código de incorporação"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Other settings"
+msgstr "Outras configurações"
+
+msgid ""
+"Paste this code in any HTML page. The script lines are needed only once per "
+"page."
+msgstr ""
+"Cole este código em qualquer página HTML. As linhas de script são "
+"necessárias apenas uma vez por página."

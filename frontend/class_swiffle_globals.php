@@ -33,6 +33,10 @@ class Swiffle_Globals {
         $js[] = "var SWIFFLE_CLI_JS_DIR = '" . base64_encode(SWIFFLE_CLI_JS_DIR) . "';";
         $embed_script_url = apply_filters('swiffle_embed_script_url', SWIFFLE_CLI_JS_DIR . 'swifflegrid.js');
         $js[] = "var SWIFFLE_EMBED_SCRIPT_URL = '" . base64_encode($embed_script_url) . "';";
+        // Scripts of the optional setup bar added to exported embed code (js/swiffle_setup_bar.js). Filterable via
+        // 'swiffle_setup_bar_scripts' so that other code can add files that register more settings in the bar.
+        $setup_bar_scripts = apply_filters('swiffle_setup_bar_scripts', [SWIFFLE_CLI_JS_DIR . 'swiffle_setup_bar.js']);
+        $js[] = "var SWIFFLE_SETUP_BAR_SCRIPTS = '" . base64_encode(wp_json_encode(array_values(array_map('esc_url_raw', (array) $setup_bar_scripts)))) . "';";
         $js[] = "var SWIFFLE_CACHE_VERSION = '" . SWIFFLE_PLUGIN_VERSION . "';";
         $woo_on = class_exists('WooCommerce') && function_exists('is_plugin_active') && is_plugin_active('woocommerce/woocommerce.php') ? 'true' : 'false';
         $js[] = "var SWIFFLE_WOO_ON = " . $woo_on . ";";

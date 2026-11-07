@@ -720,3 +720,48 @@ msgstr ""
 
 msgid "Copy the address to allow"
 msgstr "Copiar la dirección que hay que autorizar"
+
+msgid "With setup bar"
+msgstr "Con barra de ajustes"
+
+msgid ""
+"Adds a settings panel to the grid, so that the person you share this code "
+"with can adjust it on their own page and copy the new code."
+msgstr ""
+"Añade un panel de ajustes a la cuadrícula, para que la persona con la que "
+"compartes este código pueda ajustarla en su propia página y copiar el nuevo "
+"código."
+
+msgid "Grid settings"
+msgstr "Ajustes de la cuadrícula"
+
+msgid "Apply to"
+msgstr "Aplicar a"
+
+msgid "Desktop & phone"
+msgstr "Ordenador y teléfono"
+
+msgid "Desktop only"
+msgstr "Solo ordenador"
+
+msgid "Phone only"
+msgstr "Solo teléfono"
+
+msgid "Reset"
+msgstr "Restablecer"
+
+msgid "Copy this embed code"
+msgstr "Copiar este código de inserción"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Other settings"
+msgstr "Otros ajustes"
+
+msgid ""
+"Paste this code in any HTML page. The script lines are needed only once per "
+"page."
+msgstr ""
+"Pega este código en cualquier página HTML. Las líneas de script solo se "
+"necesitan una vez por página."

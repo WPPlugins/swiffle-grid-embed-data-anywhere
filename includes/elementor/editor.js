@@ -107,13 +107,29 @@
 
     var currentElementId = null;
     var currentMode = 'full';
+    var currentSetupBar = false;
     var bridgeObserver = null;
 
-    function buildEmbedCode(bridge, mode) {
+    // Script tags of the optional setup bar — same output as setupBarTags() in generateEmbedCode.js.
+    function setupBarTags(d) {
+        var urls = [];
+        try { urls = JSON.parse(d.setupBarScripts || '[]'); } catch (e) { urls = []; }
+        return urls.map(function(u) {
+            return '<script src="' + u + (u.indexOf('?') === -1 ? '?v=' : '&v=') + d.version + '" data-swiffle-setup-bar></script>';
+        }).join('\n');
+    }
+
+    function buildEmbedCode(bridge, mode, withSetupBar) {
         var d = bridge.dataset;
         var loaderTag = '<script src="' + d.loaderUrl + '" data-src="' + d.scriptUrl
             + '" data-cache-version="' + d.version + '"></script>';
-        var gridTag = '<swiffle-grid datak="' + d.datak + '"></swiffle-grid>';
+        var gridTag = withSetupBar
+            ? '<swiffle-grid data-setup-bar datak="' + d.datak + '"></swiffle-grid>'
+            : '<swiffle-grid datak="' + d.datak + '"></swiffle-grid>';
+        if (withSetupBar) {
+            var tags = setupBarTags(d);
+            if (tags) gridTag += '\n' + tags;
+        }
 
         if (mode === 'block') {
             return loaderTag
@@ -160,7 +176,7 @@
         if (!panel || !bridge) return;
         var ta = panel.querySelector('.swiffle-embed-textarea');
         if (ta) {
-            ta.value = buildEmbedCode(bridge, currentMode);
+            ta.value = buildEmbedCode(bridge, currentMode, currentSetupBar);
         }
     }
 
@@ -177,6 +193,15 @@
                 refresh();
             });
         });
+
+        var barCb = panel.querySelector('.swiffle-embed-setupbar-cb');
+        if (barCb) {
+            barCb.checked = currentSetupBar;
+            barCb.addEventListener('change', function() {
+                currentSetupBar = barCb.checked;
+                refresh();
+            });
+        }
 
         var copyBtn = panel.querySelector('.swiffle-embed-copy-btn');
         if (copyBtn) {
@@ -208,6 +233,7 @@
     elementor.hooks.addAction('panel/open_editor/widget/swiffle_grid', function(manager, model) {
         currentElementId = model.get('id');
         currentMode = 'full';
+        currentSetupBar = false;
 
         if (bridgeObserver) {
             bridgeObserver.disconnect();

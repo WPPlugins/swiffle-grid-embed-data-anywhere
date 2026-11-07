@@ -715,3 +715,47 @@ msgstr ""
 
 msgid "Copy the address to allow"
 msgstr "अनुमति देने वाला पता कॉपी करें"
+
+msgid "With setup bar"
+msgstr "सेटिंग बार के साथ"
+
+msgid ""
+"Adds a settings panel to the grid, so that the person you share this code "
+"with can adjust it on their own page and copy the new code."
+msgstr ""
+"ग्रिड में एक सेटिंग पैनल जोड़ता है, ताकि जिस व्यक्ति के साथ आप यह कोड साझा "
+"करते हैं वह अपने पेज पर ग्रिड को समायोजित कर सके और नया कोड कॉपी कर सके।"
+
+msgid "Grid settings"
+msgstr "ग्रिड सेटिंग"
+
+msgid "Apply to"
+msgstr "इस पर लागू करें"
+
+msgid "Desktop & phone"
+msgstr "कंप्यूटर और फ़ोन"
+
+msgid "Desktop only"
+msgstr "केवल कंप्यूटर"
+
+msgid "Phone only"
+msgstr "केवल फ़ोन"
+
+msgid "Reset"
+msgstr "रीसेट करें"
+
+msgid "Copy this embed code"
+msgstr "यह एम्बेड कोड कॉपी करें"
+
+msgid "Copied"
+msgstr "कॉपी हो गया"
+
+msgid "Other settings"
+msgstr "अन्य सेटिंग"
+
+msgid ""
+"Paste this code in any HTML page. The script lines are needed only once per "
+"page."
+msgstr ""
+"यह कोड किसी भी HTML पेज में चिपकाएँ। स्क्रिप्ट की पंक्तियाँ प्रति पेज केवल "
+"एक बार चाहिए।"

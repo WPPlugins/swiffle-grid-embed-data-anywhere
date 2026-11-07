@@ -720,3 +720,47 @@ msgstr ""
 
 msgid "Copy the address to allow"
 msgstr "Скопировать адрес для разрешения"
+
+msgid "With setup bar"
+msgstr "С панелью настроек"
+
+msgid ""
+"Adds a settings panel to the grid, so that the person you share this code "
+"with can adjust it on their own page and copy the new code."
+msgstr ""
+"Добавляет к сетке панель настроек, чтобы человек, с которым вы делитесь этим"
+" кодом, мог настроить её на своей странице и скопировать новый код."
+
+msgid "Grid settings"
+msgstr "Настройки сетки"
+
+msgid "Apply to"
+msgstr "Применить к"
+
+msgid "Desktop & phone"
+msgstr "Компьютер и телефон"
+
+msgid "Desktop only"
+msgstr "Только компьютер"
+
+msgid "Phone only"
+msgstr "Только телефон"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Copy this embed code"
+msgstr "Скопировать этот код для вставки"
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Other settings"
+msgstr "Другие настройки"
+
+msgid ""
+"Paste this code in any HTML page. The script lines are needed only once per "
+"page."
+msgstr ""
+"Вставьте этот код на любую HTML-страницу. Строки скрипта нужны только один "
+"раз на странице."

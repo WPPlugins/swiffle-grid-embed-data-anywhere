@@ -937,14 +937,12 @@ function BlockPropertiesPanel({ attributes, setAttributes, isPhone }) {
     return /*#__PURE__*/ React.createElement(PanelBody, {
         title: _swiffle_site__('Block properties'),
         initialOpen: false
-    }, /*#__PURE__*/ React.createElement(PanelRow, {
-        className: `${sourceTraits.supportsPageFilter ? '' : 'hidden'}`
-    }, /*#__PURE__*/ React.createElement("span", {
+    }, /*#__PURE__*/ React.createElement(PanelRow, null, /*#__PURE__*/ React.createElement("span", {
         style: {
             fontWeight: '500'
         }
     }, _swiffle_site__('Language (recommended: use the same for all blocks on same page)'))), /*#__PURE__*/ React.createElement(PanelRow, {
-        className: `${sourceTraits.supportsPageFilter ? '' : 'hidden'} both`
+        className: "both"
     }, /*#__PURE__*/ React.createElement(SelectControl, {
         __next40pxDefaultSize: true,
         __nextHasNoMarginBottom: true,
@@ -1999,11 +1997,12 @@ parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>EmbedPanel);
 var _generateEmbedCode = require("../utils/generateEmbedCode");
 var _generateEmbedCodeDefault = parcelHelpers.interopDefault(_generateEmbedCode);
-const { PanelBody, ButtonGroup, Button } = wp.components;
+const { PanelBody, ButtonGroup, Button, ToggleControl } = wp.components;
 const { useState } = wp.element;
 function EmbedPanel({ attributes, setAttributes, datak, cacheVersion }) {
     const [mode, setMode] = useState('full');
-    const code = (0, _generateEmbedCodeDefault.default)(attributes.componentPath, datak, cacheVersion, mode);
+    const [withSetupBar, setWithSetupBar] = useState(false);
+    const code = (0, _generateEmbedCodeDefault.default)(attributes.componentPath, datak, cacheVersion, mode, withSetupBar);
     return /*#__PURE__*/ React.createElement(PanelBody, {
         title: _swiffle_site__('Embed code'),
         initialOpen: false
@@ -2017,7 +2016,13 @@ function EmbedPanel({ attributes, setAttributes, datak, cacheVersion }) {
     }, _swiffle_site__('Full page')), /*#__PURE__*/ React.createElement(Button, {
         variant: mode === 'block' ? 'primary' : 'secondary',
         onClick: ()=>setMode('block')
-    }, _swiffle_site__('HTML block'))), /*#__PURE__*/ React.createElement("textarea", {
+    }, _swiffle_site__('HTML block'))), /*#__PURE__*/ React.createElement(ToggleControl, {
+        __nextHasNoMarginBottom: true,
+        label: _swiffle_site__('With setup bar'),
+        help: _swiffle_site__('Adds a settings panel to the grid, so that the person you share this code with can adjust it on their own page and copy the new code.'),
+        checked: withSetupBar,
+        onChange: (v)=>setWithSetupBar(v)
+    }), /*#__PURE__*/ React.createElement("textarea", {
         readOnly: true,
         style: {
             width: '100%',
@@ -2040,10 +2045,26 @@ function EmbedPanel({ attributes, setAttributes, datak, cacheVersion }) {
 }
 
 },{"../utils/generateEmbedCode":"hHX7W","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hHX7W":[function(require,module,exports,__globalThis) {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+/**
+ * Script tags of the setup bar (see js/swiffle_setup_bar.js): this plugin's own file, then any file added
+ * through the 'swiffle_setup_bar_scripts' filter (SWIFFLE_SETUP_BAR_SCRIPTS, set in
+ * frontend/class_swiffle_globals.php). Each tag carries data-swiffle-setup-bar so the bar can copy them back
+ * into the code it generates.
+ */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "setupBarTags", ()=>setupBarTags);
 parcelHelpers.export(exports, "default", ()=>generateEmbedCode);
-function generateEmbedCode(path, datak, cacheVersion, mode = 'full') {
+function setupBarTags(jsDirUrl, cacheVersion) {
+    let urls = [
+        jsDirUrl + 'swiffle_setup_bar.js'
+    ];
+    if (typeof window !== 'undefined' && window.SWIFFLE_SETUP_BAR_SCRIPTS && typeof window.bxd === 'function') try {
+        const list = JSON.parse(window.bxd(window.SWIFFLE_SETUP_BAR_SCRIPTS));
+        if (Array.isArray(list) && list.length) urls = list;
+    } catch (e) {}
+    return urls.map((u)=>`<script src="${u}${u.indexOf('?') === -1 ? '?v=' : '&v='}${cacheVersion}" data-swiffle-setup-bar></script>`).join('\n');
+}
+function generateEmbedCode(path, datak, cacheVersion, mode = 'full', withSetupBar = false) {
     if (!path || typeof path !== 'string') return '';
     const jsDirUrl = path.replace('/css/', '/js/');
     // SWIFFLE_EMBED_SCRIPT_URL (set in frontend/class_swiffle_globals.php)
@@ -2060,12 +2081,16 @@ function generateEmbedCode(path, datak, cacheVersion, mode = 'full') {
     // guards itself so it only ever runs once, however many times this
     // snippet, or the <swiffle-grid> tag alone, is pasted on the target page.
     const loaderTag = `<script src="${loaderUrl}" data-src="${scriptUrl}" data-cache-version="${cacheVersion}"></script>`;
+    // Optional setup bar: a settings panel beside or above the grid, loaded only when asked for (separate file, the grid
+    // component itself is unchanged). Its script also runs only once per page.
+    const gridTag = withSetupBar ? `<swiffle-grid data-setup-bar datak="${datak}"></swiffle-grid>` : `<swiffle-grid datak="${datak}"></swiffle-grid>`;
+    const barTags = withSetupBar ? '\n' + setupBarTags(jsDirUrl, cacheVersion) : '';
     // "block" mode: a fragment meant to be pasted into an existing page
     // (e.g. an HTML widget inside another page builder), not a standalone
     // document.
     if (mode === 'block') return `${loaderTag}
 <!-- This <swiffle-grid> tag can be repeated as many times as needed on the same page; the script above only runs once no matter how many times this snippet is pasted. -->
-<swiffle-grid datak="${datak}"></swiffle-grid>`;
+${gridTag}${barTags}`;
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2081,7 +2106,7 @@ ${loaderTag}
 </head>
 <body>
 <!-- There can be more than one <swiffle-grid> bloc here but above script must be present only once -->
-<swiffle-grid datak="${datak}"></swiffle-grid>
+${gridTag}${barTags}
 </body>
 </html>`;
 }

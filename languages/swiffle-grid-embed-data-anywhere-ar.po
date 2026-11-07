@@ -705,3 +705,47 @@ msgstr ""
 
 msgid "Copy the address to allow"
 msgstr "نسخ العنوان المطلوب السماح به"
+
+msgid "With setup bar"
+msgstr "مع شريط الإعدادات"
+
+msgid ""
+"Adds a settings panel to the grid, so that the person you share this code "
+"with can adjust it on their own page and copy the new code."
+msgstr ""
+"يضيف لوحة إعدادات إلى الشبكة، حتى يتمكن الشخص الذي تشارك معه هذا الرمز من "
+"ضبطها على صفحته ونسخ الرمز الجديد."
+
+msgid "Grid settings"
+msgstr "إعدادات الشبكة"
+
+msgid "Apply to"
+msgstr "تطبيق على"
+
+msgid "Desktop & phone"
+msgstr "الحاسوب والهاتف"
+
+msgid "Desktop only"
+msgstr "الحاسوب فقط"
+
+msgid "Phone only"
+msgstr "الهاتف فقط"
+
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+msgid "Copy this embed code"
+msgstr "نسخ رمز التضمين هذا"
+
+msgid "Copied"
+msgstr "تم النسخ"
+
+msgid "Other settings"
+msgstr "إعدادات أخرى"
+
+msgid ""
+"Paste this code in any HTML page. The script lines are needed only once per "
+"page."
+msgstr ""
+"الصق هذا الرمز في أي صفحة HTML. أسطر البرنامج النصي مطلوبة مرة واحدة فقط في "
+"كل صفحة."

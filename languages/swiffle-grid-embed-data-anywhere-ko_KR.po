@@ -682,3 +682,44 @@ msgstr ""
 
 msgid "Copy the address to allow"
 msgstr "허용할 주소 복사"
+
+msgid "With setup bar"
+msgstr "설정 바 포함"
+
+msgid ""
+"Adds a settings panel to the grid, so that the person you share this code "
+"with can adjust it on their own page and copy the new code."
+msgstr ""
+"그리드에 설정 패널을 추가하여, 이 코드를 공유받은 사람이 자신의 페이지에서 그리드를 조정하고 새 코드를 복사할 수 있게 합니다."
+
+msgid "Grid settings"
+msgstr "그리드 설정"
+
+msgid "Apply to"
+msgstr "적용 대상"
+
+msgid "Desktop & phone"
+msgstr "컴퓨터 및 휴대폰"
+
+msgid "Desktop only"
+msgstr "컴퓨터만"
+
+msgid "Phone only"
+msgstr "휴대폰만"
+
+msgid "Reset"
+msgstr "초기화"
+
+msgid "Copy this embed code"
+msgstr "이 임베드 코드 복사"
+
+msgid "Copied"
+msgstr "복사됨"
+
+msgid "Other settings"
+msgstr "기타 설정"
+
+msgid ""
+"Paste this code in any HTML page. The script lines are needed only once per "
+"page."
+msgstr "이 코드를 아무 HTML 페이지에 붙여 넣으세요. 스크립트 줄은 페이지당 한 번만 필요합니다."

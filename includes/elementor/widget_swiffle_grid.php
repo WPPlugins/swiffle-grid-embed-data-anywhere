@@ -213,7 +213,6 @@ class Swiffle_Grid_Elementor_Widget extends Widget_Base {
         $this->add_control( 'blocklang', [
             'label'   => __( 'Language (applies after save & reload — use same language on all blocks)', 'swiffle-grid-embed-data-anywhere' ),
             'type'    => Controls_Manager::SELECT,
-            'condition' => [ 'postssource' => $this->cond_sources( ['category'], 'group_b' ) ],
             'default' => 'wp',
             'options' => [
                 'wp' => __('Default', 'swiffle-grid-embed-data-anywhere'),
@@ -753,6 +752,10 @@ class Swiffle_Grid_Elementor_Widget extends Widget_Base {
                         <button type="button" class="swiffle-embed-mode-btn" data-mode="full" style="padding:6px 12px;font-size:13px;margin-right:6px;font-weight:bold;">' . esc_html__('Full page', 'swiffle-grid-embed-data-anywhere') . '</button>
                         <button type="button" class="swiffle-embed-mode-btn" data-mode="block" style="padding:6px 12px;font-size:13px;font-weight:normal;">' . esc_html__('HTML block', 'swiffle-grid-embed-data-anywhere') . '</button>
                     </div>
+                    <label style="display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;">
+                        <input type="checkbox" class="swiffle-embed-setupbar-cb"> ' . esc_html__('With setup bar', 'swiffle-grid-embed-data-anywhere') . '
+                    </label>
+                    <p style="margin:0 0 8px;font-size:12px;color:#69727d;">' . esc_html__('Adds a settings panel to the grid, so that the person you share this code with can adjust it on their own page and copy the new code.', 'swiffle-grid-embed-data-anywhere') . '</p>
                     <textarea class="swiffle-embed-textarea" readonly style="width:100%;height:200px;padding:10px;background:#f9f9f9;border:1px solid #ccc;font-family:monospace;"></textarea>
                     <button type="button" class="swiffle-embed-copy-btn" style="margin-top:8px;padding:8px 12px;font-size:14px;">📋 ' . esc_html__('Copy the code', 'swiffle-grid-embed-data-anywhere') . '</button>
                 </div>
@@ -872,6 +875,8 @@ class Swiffle_Grid_Elementor_Widget extends Widget_Base {
             $script_url   = apply_filters( 'swiffle_embed_script_url', SWIFFLE_CLI_JS_DIR . 'swifflegrid.js' ) . '?v=' . $version;
             $loader_url   = SWIFFLE_CLI_JS_DIR . 'swiffle_embed_loader.js?v=' . $version;
             $demo_css_url = SWIFFLE_CLI_CS_DIR . 'swiffle_embed_demo.css?v=' . $version;
+            // Optional setup bar scripts, same list as the block editor (see frontend/class_swiffle_globals.php).
+            $setup_bar_scripts = array_values( array_map( 'esc_url_raw', (array) apply_filters( 'swiffle_setup_bar_scripts', [ SWIFFLE_CLI_JS_DIR . 'swiffle_setup_bar.js' ] ) ) );
 
             // The embed-code UI (mode toggle, textarea, copy button) now
             // lives in the Content tab's "Embed code" section (a RAW_HTML
@@ -894,6 +899,7 @@ class Swiffle_Grid_Elementor_Widget extends Widget_Base {
                 data-script-url="' . esc_attr( $script_url ) . '"
                 data-loader-url="' . esc_attr( $loader_url ) . '"
                 data-demo-css-url="' . esc_attr( $demo_css_url ) . '"
+                data-setup-bar-scripts="' . esc_attr( wp_json_encode( $setup_bar_scripts ) ) . '"
                 data-version="' . esc_attr( $version ) . '"></div>';
         }
     }
