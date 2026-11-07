@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.17
+Stable tag: 1.18
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -75,6 +75,8 @@ Learn more: [https://swiffle-grid.com/](https://swiffle-grid.com/)
 == Links ==
 * Docs: [https://swiffle-grid.com/getting-started-with-swiffle-grid-free/](https://swiffle-grid.com/getting-started-with-swiffle-grid-free/)
 * Teaser: [https://swiffle-grid.com/teaser/](https://swiffle-grid.com/teaser/)
+* Live demo on a site without WordPress (try the settings panel): [RSS feed](https://anywhere.swiffle-grid.com/rss/), [YouTube channel](https://anywhere.swiffle-grid.com/youtube/)
+* All demos, including the paid companion plugin ones: [https://demo.swiffle-grid.com/](https://demo.swiffle-grid.com/)
 
 == Installation ==
 
@@ -190,6 +192,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.18 =
+* Fix: with the setup bar, the grid could stay empty on pages where it starts loading before the bar script runs (CodePen, some page builders).
+
 = 1.17 =
 * New: "With setup bar" option in the embed code panel. A settings panel comes with the grid, so the person you share the code with can adjust the grid on their own page and copy the new code.
 * The block language setting is now available for every data source.
@@ -254,6 +259,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.18 =
+Setup bar: the grid no longer stays empty on some pages.
 
 = 1.17 =
 New setup bar option for shared embed codes.

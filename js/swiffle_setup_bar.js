@@ -586,7 +586,14 @@
         wrap.appendChild(layout);
         layout.appendChild(bar);                  // first in the page order: above the grid when stacked
         layout.appendChild(host);
-        host.appendChild(grid);
+        if (grid.shadowRoot) {
+            // Already started: its requests go through iframes in its shadow root, and a moved iframe is reloaded
+            // by the browser, so the replies would be lost. Start a fresh grid in place instead of moving this one.
+            host.innerHTML = grid.outerHTML;
+            grid.remove();
+        } else {
+            host.appendChild(grid);
+        }
         bar.attach(host);
     }
     function scan() {
