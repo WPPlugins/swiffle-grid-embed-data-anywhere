@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.18
+Stable tag: 1.19
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -192,6 +192,10 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.19 =
+* RSS: cards now show the feed's short summary instead of the whole article (Substack and other newsletters), with a short excerpt when the summary is empty.
+* RSS: the publication date is shown next to the author.
+
 = 1.18 =
 * Fix: with the setup bar, the grid could stay empty on pages where it starts loading before the bar script runs (CodePen, some page builders).
 
@@ -259,6 +263,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.19 =
+RSS cards: short summary and publication date.
 
 = 1.18 =
 Setup bar: the grid no longer stays empty on some pages.

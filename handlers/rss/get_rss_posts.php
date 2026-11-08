@@ -168,10 +168,19 @@ class Swiffle_Handler_Rss_Posts {
                         $p->img = esc_url_raw($p->img);
                     }
 
-                    // description
+                    // description: the feed's own short summary is preferred.
+                    // When it holds no real text (empty, "..."), a short
+                    // excerpt of the full article (content:encoded) is used
+                    // instead, so a card never carries a whole post.
                     $p->description = wp_kses_post((string)$entry->description);
-                    if (!empty($content->encoded)) {
-                        $p->description = wp_kses_post((string)$content->encoded);
+                    if (!preg_match('/[\p{L}\p{N}]/u', wp_strip_all_tags($p->description)) && !empty($content->encoded)) {
+                        $p->description = esc_html(wp_trim_words(wp_strip_all_tags((string)$content->encoded), 55));
+                    }
+
+                    // publication date
+                    $p->date = self::format_date((string)$entry->pubDate);
+                    if ($p->date === '' && !empty($dc->date)) {
+                        $p->date = self::format_date((string)$dc->date);
                     }
 
                     // Everything above this point is untrusted remote feed
@@ -191,6 +200,10 @@ class Swiffle_Handler_Rss_Posts {
                     } else {
                         // If no author, fallback to source name only
                         $p->author_display = $p->tag;
+                    }
+                    // The date is shown on the author line of the card.
+                    if ($p->date !== '') {
+                        $p->author_display .= ($p->author_display !== '' ? ', ' : '') . $p->date;
                     }
 
                     $ret_posts[] = $p;
@@ -315,6 +328,12 @@ class Swiffle_Handler_Rss_Posts {
                         $p->description .= ($p->description ? "<br>" : "") . $txt;
                     }
 
+                    // publication date
+                    $p->date = self::format_date((string)($entry->published ?? ''));
+                    if ($p->date === '') {
+                        $p->date = self::format_date((string)($entry->updated ?? ''));
+                    }
+
                     // YouTube video — the feed is a remote, untrusted source;
                     // a real video ID is always this exact shape, so anything
                     // else is rejected rather than concatenated into markup.
@@ -343,6 +362,10 @@ class Swiffle_Handler_Rss_Posts {
                         // If no author, fallback to source name only
                         $p->author_display = $p->tag;
                     }
+                    // The date is shown on the author line of the card.
+                    if ($p->date !== '') {
+                        $p->author_display .= ($p->author_display !== '' ? ', ' : '') . $p->date;
+                    }
 
                     $ret_posts[] = $p;
                 }
@@ -363,6 +386,22 @@ class Swiffle_Handler_Rss_Posts {
             "have_more" => $have_more,
             "pagesize"  => $pagesize
         ]);
+    }
+
+    /**
+     * Turns a feed date (RFC 822 for RSS, ISO 8601 for Atom) into the
+     * site's date format. Returns '' when the date cannot be read.
+     */
+    protected static function format_date($raw) {
+        $raw = trim((string)$raw);
+        if ($raw === '') {
+            return '';
+        }
+        $ts = strtotime($raw);
+        if ($ts === false || $ts <= 0) {
+            return '';
+        }
+        return sanitize_text_field(wp_date(get_option('date_format'), $ts));
     }
 
     protected static function respond($RET) {
