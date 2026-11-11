@@ -114,7 +114,21 @@ class MyComponent extends HTMLElement {
                 const _authorized = this.swiffleTop._swiffle__("sx_internal");
                 const _authorizedList = Array.isArray(_authorized) ? _authorized : _authorized ? [ _authorized ] : [];
                 const _noSlash = u => String(u).replace(/\/+$/, "");
-                let _isAuthorized = _authorizedList.some(entry => _noSlash(entry) === _noSlash(cleanUrl));
+                const _matches = (entry, page) => {
+                    if (_noSlash(entry) === _noSlash(page)) return true;
+                    if (String(entry).indexOf("*") === -1) return false;
+                    try {
+                        const a = new URL(String(entry).replace("*", "swiffle-star"));
+                        const p = new URL(page);
+                        const rest = a.hostname.slice("swiffle-star".length);
+                        if (!a.hostname.startsWith("swiffle-star") || !/^[-.]/.test(rest) || (rest.match(/\./g) || []).length < 2) return false;
+                        const first = p.hostname.slice(0, p.hostname.length - rest.length);
+                        return a.protocol === p.protocol && p.hostname.endsWith(rest) && /^[a-z0-9-]+$/.test(first) && a.port === p.port && _noSlash(a.pathname + a.search) === _noSlash(p.pathname + p.search);
+                    } catch (e) {
+                        return false;
+                    }
+                };
+                let _isAuthorized = _authorizedList.some(entry => _matches(entry, cleanUrl));
                 if (!_isAuthorized && this.isInEditor()) {
                     try {
                         const _curHost = new URL(cleanUrl).host;
@@ -2513,9 +2527,9 @@ class MyComponent extends HTMLElement {
         }
     }
     isInCrossOriginFrame() {
-        if (window === window.parent) return false;
+        if (window === window.top) return false;
         try {
-            void window.parent.document;
+            void window.top.document;
             return false;
         } catch (e) {
             return true;

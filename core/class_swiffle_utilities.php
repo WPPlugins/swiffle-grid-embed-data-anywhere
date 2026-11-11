@@ -33,6 +33,53 @@ class Swiffle_Utilities {
     }
 
     /**
+     * Does a host match an allowed host? The allowed host may start with
+     * "*" followed by "-" or "." (e.g. "*-atari-embeds.googleusercontent.com"):
+     * the star stands for letters, digits and dashes inside that first part
+     * of the name only, never for a dot. Hosts whose first part changes on
+     * each load (Google Sites embeds) can be allowed this way.
+     */
+    public static function host_matches($allowed_host, $host) {
+        $allowed_host = strtolower((string) $allowed_host);
+        $host         = strtolower((string) $host);
+        if ($allowed_host === '' || $host === '') {
+            return false;
+        }
+        if (strpos($allowed_host, '*') !== 0) {
+            return $allowed_host === $host;
+        }
+        $rest = substr($allowed_host, 1);
+        if ($rest === '' || ($rest[0] !== '-' && $rest[0] !== '.') || strpos($rest, '*') !== false || substr_count($rest, '.') < 2) {
+            return false;
+        }
+        return (bool) preg_match('/^[a-z0-9-]+' . preg_quote($rest, '/') . '$/', $host);
+    }
+
+    /**
+     * Does a page address match an allowed address? Same address after
+     * removing a trailing "/", the host part following host_matches().
+     */
+    public static function url_matches($allowed_url, $url) {
+        $allowed_url = rtrim((string) $allowed_url, '/');
+        $url         = rtrim((string) $url, '/');
+        if ($allowed_url === $url) {
+            return true;
+        }
+        if (strpos($allowed_url, '*') === false) {
+            return false;
+        }
+        $a = wp_parse_url($allowed_url);
+        $u = wp_parse_url($url);
+        if (!$a || !$u || ($a['scheme'] ?? '') !== ($u['scheme'] ?? '') || !self::host_matches($a['host'] ?? '', $u['host'] ?? '')) {
+            return false;
+        }
+        $tail = function ($p) {
+            return (isset($p['port']) ? ':' . $p['port'] : '') . ($p['path'] ?? '') . (isset($p['query']) ? '?' . $p['query'] : '');
+        };
+        return rtrim($tail($a), '/') === rtrim($tail($u), '/');
+    }
+
+    /**
      * All remote-embed URL entries stored in the swiffle_remote_url option.
      */
     public static function allowed_remote_entries() {

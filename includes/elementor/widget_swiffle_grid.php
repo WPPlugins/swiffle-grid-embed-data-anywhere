@@ -877,6 +877,14 @@ class Swiffle_Grid_Elementor_Widget extends Widget_Base {
             $demo_css_url = SWIFFLE_CLI_CS_DIR . 'swiffle_embed_demo.css?v=' . $version;
             // Optional setup bar scripts, same list as the block editor (see frontend/class_swiffle_globals.php).
             $setup_bar_scripts = array_values( array_map( 'esc_url_raw', (array) apply_filters( 'swiffle_setup_bar_scripts', [ SWIFFLE_CLI_JS_DIR . 'swiffle_setup_bar.js' ] ) ) );
+            // Extra data-* attributes for the grid tag of the embed code
+            // (extension point, empty by default).
+            $grid_attrs = [];
+            foreach ( (array) apply_filters( 'swiffle_embed_grid_attributes', [], $settings ) as $k => $v ) {
+                if ( is_string( $k ) && preg_match( '/^data-[a-z0-9-]+$/', $k ) && is_scalar( $v ) && trim( (string) $v ) !== '' ) {
+                    $grid_attrs[ $k ] = sanitize_text_field( (string) $v );
+                }
+            }
 
             // The embed-code UI (mode toggle, textarea, copy button) now
             // lives in the Content tab's "Embed code" section (a RAW_HTML
@@ -900,6 +908,7 @@ class Swiffle_Grid_Elementor_Widget extends Widget_Base {
                 data-loader-url="' . esc_attr( $loader_url ) . '"
                 data-demo-css-url="' . esc_attr( $demo_css_url ) . '"
                 data-setup-bar-scripts="' . esc_attr( wp_json_encode( $setup_bar_scripts ) ) . '"
+                data-grid-attrs="' . esc_attr( wp_json_encode( (object) $grid_attrs ) ) . '"
                 data-version="' . esc_attr( $version ) . '"></div>';
         }
     }

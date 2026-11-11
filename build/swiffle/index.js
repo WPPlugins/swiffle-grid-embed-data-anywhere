@@ -1997,12 +1997,13 @@ parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>EmbedPanel);
 var _generateEmbedCode = require("../utils/generateEmbedCode");
 var _generateEmbedCodeDefault = parcelHelpers.interopDefault(_generateEmbedCode);
-const { PanelBody, ButtonGroup, Button, ToggleControl } = wp.components;
+const { PanelBody, ButtonGroup, Button, ToggleControl, Slot } = wp.components;
 const { useState } = wp.element;
 function EmbedPanel({ attributes, setAttributes, datak, cacheVersion }) {
     const [mode, setMode] = useState('full');
     const [withSetupBar, setWithSetupBar] = useState(false);
-    const code = (0, _generateEmbedCodeDefault.default)(attributes.componentPath, datak, cacheVersion, mode, withSetupBar);
+    const [gridAttrs, setGridAttrs] = useState({});
+    const code = (0, _generateEmbedCodeDefault.default)(attributes.componentPath, datak, cacheVersion, mode, withSetupBar, gridAttrs);
     return /*#__PURE__*/ React.createElement(PanelBody, {
         title: _swiffle_site__('Embed code'),
         initialOpen: false
@@ -2022,6 +2023,13 @@ function EmbedPanel({ attributes, setAttributes, datak, cacheVersion }) {
         help: _swiffle_site__('Adds a settings panel to the grid, so that the person you share this code with can adjust it on their own page and copy the new code.'),
         checked: withSetupBar,
         onChange: (v)=>setWithSetupBar(v)
+    }), /*#__PURE__*/ React.createElement(Slot, {
+        name: "swiffle_slot_embed_1",
+        fillProps: {
+            attributes,
+            gridAttrs,
+            setGridAttrs
+        }
     }), /*#__PURE__*/ React.createElement("textarea", {
         readOnly: true,
         style: {
@@ -2064,7 +2072,7 @@ function setupBarTags(jsDirUrl, cacheVersion) {
     } catch (e) {}
     return urls.map((u)=>`<script src="${u}${u.indexOf('?') === -1 ? '?v=' : '&v='}${cacheVersion}" data-swiffle-setup-bar></script>`).join('\n');
 }
-function generateEmbedCode(path, datak, cacheVersion, mode = 'full', withSetupBar = false) {
+function generateEmbedCode(path, datak, cacheVersion, mode = 'full', withSetupBar = false, gridAttrs = {}) {
     if (!path || typeof path !== 'string') return '';
     const jsDirUrl = path.replace('/css/', '/js/');
     // SWIFFLE_EMBED_SCRIPT_URL (set in frontend/class_swiffle_globals.php)
@@ -2083,7 +2091,11 @@ function generateEmbedCode(path, datak, cacheVersion, mode = 'full', withSetupBa
     const loaderTag = `<script src="${loaderUrl}" data-src="${scriptUrl}" data-cache-version="${cacheVersion}"></script>`;
     // Optional setup bar: a settings panel beside or above the grid, loaded only when asked for (separate file, the grid
     // component itself is unchanged). Its script also runs only once per page.
-    const gridTag = withSetupBar ? `<swiffle-grid data-setup-bar datak="${datak}"></swiffle-grid>` : `<swiffle-grid datak="${datak}"></swiffle-grid>`;
+    // Extra data-* attributes of the grid tag, given by the
+    // swiffle_slot_embed_1 fill (empty values are left out).
+    const esc = (v)=>String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const back = Object.keys(gridAttrs || {}).filter((k)=>/^data-[a-z0-9-]+$/.test(k) && String(gridAttrs[k] || '').trim() !== '').map((k)=>` ${k}="${esc(String(gridAttrs[k]).trim())}"`).join('');
+    const gridTag = withSetupBar ? `<swiffle-grid data-setup-bar${back} datak="${datak}"></swiffle-grid>` : `<swiffle-grid${back} datak="${datak}"></swiffle-grid>`;
     const barTags = withSetupBar ? '\n' + setupBarTags(jsDirUrl, cacheVersion) : '';
     // "block" mode: a fragment meant to be pasted into an existing page
     // (e.g. an HTML widget inside another page builder), not a standalone

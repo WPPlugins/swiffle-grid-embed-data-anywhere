@@ -121,11 +121,21 @@
 
     function buildEmbedCode(bridge, mode, withSetupBar) {
         var d = bridge.dataset;
+        // Extra data-* attributes of the grid tag (swiffle_embed_grid_attributes filter)
+        var back = '';
+        try {
+            var extra = JSON.parse(d.gridAttrs || '{}');
+            Object.keys(extra).forEach(function(k) {
+                if (/^data-[a-z0-9-]+$/.test(k) && String(extra[k]).trim() !== '') {
+                    back += ' ' + k + '="' + String(extra[k]).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '"';
+                }
+            });
+        } catch (e) {}
         var loaderTag = '<script src="' + d.loaderUrl + '" data-src="' + d.scriptUrl
             + '" data-cache-version="' + d.version + '"></script>';
         var gridTag = withSetupBar
-            ? '<swiffle-grid data-setup-bar datak="' + d.datak + '"></swiffle-grid>'
-            : '<swiffle-grid datak="' + d.datak + '"></swiffle-grid>';
+            ? '<swiffle-grid data-setup-bar' + back + ' datak="' + d.datak + '"></swiffle-grid>'
+            : '<swiffle-grid' + back + ' datak="' + d.datak + '"></swiffle-grid>';
         if (withSetupBar) {
             var tags = setupBarTags(d);
             if (tags) gridTag += '\n' + tags;

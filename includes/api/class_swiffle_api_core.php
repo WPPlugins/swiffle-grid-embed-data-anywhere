@@ -43,7 +43,7 @@ class Swiffle_Api_Core {
         }
         foreach (Swiffle_Utilities::allowed_remote_entries() as $r) {
             $entry = Swiffle_Utilities::parse_whitelist_entry($r);
-            if ((wp_parse_url($entry['url'])['host'] ?? '') === $header_host) {
+            if (Swiffle_Utilities::host_matches(wp_parse_url($entry['url'])['host'] ?? '', $header_host)) {
                 return true;
             }
         }
@@ -197,11 +197,11 @@ class Swiffle_Api_Core {
                         $entry = Swiffle_Utilities::parse_whitelist_entry($r);
                         if ($is_editor_context) {
                             $r_parsed = wp_parse_url($entry['url']);
-                            if (($r_parsed['host'] ?? '') === $host) {
+                            if (Swiffle_Utilities::host_matches($r_parsed['host'] ?? '', $host)) {
                                 $json = null;
                                 $matched_scope = $entry['scope'];
                             }
-                        } elseif (rtrim($entry['url'],'/') === rtrim($jreq->replyto,'/')) {
+                        } elseif (Swiffle_Utilities::url_matches($entry['url'], $jreq->replyto)) {
                             $json = null;
                             $matched_scope = $entry['scope'];
                         }

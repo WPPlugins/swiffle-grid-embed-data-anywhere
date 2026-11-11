@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, rss feed
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.19
+Stable tag: 1.20
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -192,6 +192,10 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.20 =
+* New: an allowed address may start with "*" in place of the first part of its domain name, for hosts that change it on each load (Google Sites embeds). The rest of the address must match exactly.
+* Fix: inside a frame placed in another frame of the same domain, links now open in the whole page instead of the frame.
+
 = 1.19 =
 * RSS: cards now show the feed's short summary instead of the whole article (Substack and other newsletters), with a short excerpt when the summary is empty.
 * RSS: the publication date is shown next to the author.
@@ -263,6 +267,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.20 =
+Grids embedded in Google Sites: allowed addresses with "*".
 
 = 1.19 =
 RSS cards: short summary and publication date.

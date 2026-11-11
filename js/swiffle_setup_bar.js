@@ -239,6 +239,15 @@
     SetupBar.prototype.attach = function (host) {
         this.host = host;                         // wrapper around the grid, recreated content on every change
         this.original = this.grid().getAttribute('datak');
+        // Other data-* attributes of the grid tag are kept as they are
+        var g = this.grid(), extra = '';
+        for (var i = 0; i < g.attributes.length; i++) {
+            var a = g.attributes[i];
+            if (/^data-[a-z0-9-]+$/.test(a.name) && a.name !== 'data-setup-bar') {
+                extra += ' ' + a.name + '="' + String(a.value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '"';
+            }
+        }
+        this.backAttr = extra;
         this.cfg = decodeDatak(this.original) || {};
         this.scope = 'both';
         this.open = true;
@@ -278,7 +287,7 @@
     // The grid reads its settings when it is created: replace it with a new one carrying the new settings.
     SetupBar.prototype.apply = function (datak) {
         var d = datak || encodeDatak(this.cfg);
-        this.host.innerHTML = '<swiffle-grid data-setup-bar datak="' + d + '"></swiffle-grid>';
+        this.host.innerHTML = '<swiffle-grid data-setup-bar' + (this.backAttr || '') + ' datak="' + d + '"></swiffle-grid>';
         this.watchLabels();
         this.updateCode();
     };
@@ -512,7 +521,7 @@
         var lines = [];
         var loader = document.querySelector('script[src*="swiffle_embed_loader.js"]');
         if (loader) lines.push(cleanTag(loader));
-        lines.push('<swiffle-grid ' + (keep ? 'data-setup-bar ' : '') + 'datak="' + encodeDatak(this.cfg) + '"></swiffle-grid>');
+        lines.push('<swiffle-grid ' + (keep ? 'data-setup-bar ' : '') + (this.backAttr ? this.backAttr.slice(1) + ' ' : '') + 'datak="' + encodeDatak(this.cfg) + '"></swiffle-grid>');
         if (keep) {
             document.querySelectorAll('script[data-swiffle-setup-bar]').forEach(function (s) { lines.push(cleanTag(s)); });
         }
