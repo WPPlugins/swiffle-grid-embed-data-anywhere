@@ -246,15 +246,41 @@ class Swiffle_Api_Core {
             wp_register_script('swiffle-api-core-bridge', false, [], SWIFFLE_PLUGIN_VERSION, true);
             wp_enqueue_script('swiffle-api-core-bridge');
 
+            // Kept value: a grid shown inside a frame whose address changes
+            // on each load (Google Sites) loses its own storage every time.
+            // When it asks for it (keep=y), this response page, which is on
+            // this site's own address, keeps one value in this site's
+            // storage and hands it back on the next load. The value comes
+            // from the 'swiffle_api_bridge_keep' filter (empty by default):
+            // ['value' => string, 'new' => bool]. A new value never replaces
+            // one already kept.
+            $keep_on = isset($jreq->keep) && $jreq->keep === 'y';
+            $keep    = $keep_on ? apply_filters('swiffle_api_bridge_keep', ['value' => '', 'new' => false], $jreq) : [];
+            $keep_v  = (is_array($keep) && isset($keep['value']) && is_string($keep['value']) && preg_match('/^[A-Za-z0-9_-]{16,128}$/', $keep['value'])) ? $keep['value'] : '';
+
             wp_localize_script('swiffle-api-core-bridge', 'swiffleApiCoreBridgeData', [
                 'data'    => base64_encode(wp_json_encode($json, JSON_UNESCAPED_SLASHES)),
                 'isblob'  => $jreq->isblob ?? '',
                 'replyto' => $jreq->replyto,
+                'keepon'  => $keep_on ? 'y' : 'n',
+                'keep'    => $keep_v,
+                'keepnew' => (!empty($keep['new'])) ? 'y' : 'n',
             ]);
 
             wp_add_inline_script('swiffle-api-core-bridge', "
 (function(){
-    var payload = { type: 'swiffle', data: swiffleApiCoreBridgeData.data };
+    var D = swiffleApiCoreBridgeData;
+    var payload = { type: 'swiffle', data: D.data };
+    if (D.keepon === 'y') {
+        try {
+            var old = window.localStorage.getItem('swiffle_kept');
+            if (D.keep && (!old || D.keepnew !== 'y')) {
+                window.localStorage.setItem('swiffle_kept', D.keep);
+                old = D.keep;
+            }
+            if (old) payload.kept = old;
+        } catch (e) {}
+    }
     var target = (swiffleApiCoreBridgeData.isblob === 'y') ? window.top : window.parent;
     target.postMessage(payload, swiffleApiCoreBridgeData.replyto);
     document.head.innerHTML = '';

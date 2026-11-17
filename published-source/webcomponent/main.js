@@ -123,7 +123,7 @@ class MyComponent extends HTMLElement {
                         const rest = a.hostname.slice("swiffle-star".length);
                         if (!a.hostname.startsWith("swiffle-star") || !/^[-.]/.test(rest) || (rest.match(/\./g) || []).length < 2) return false;
                         const first = p.hostname.slice(0, p.hostname.length - rest.length);
-                        return a.protocol === p.protocol && p.hostname.endsWith(rest) && /^[a-z0-9-]+$/.test(first) && a.port === p.port && _noSlash(a.pathname + a.search) === _noSlash(p.pathname + p.search);
+                        return a.protocol === p.protocol && p.hostname.endsWith(rest) && /^[a-z0-9-]+$/.test(first) && a.port === p.port;
                     } catch (e) {
                         return false;
                     }
@@ -2463,6 +2463,27 @@ class MyComponent extends HTMLElement {
                     params.originToken = entry.token;
                     verifyPromise = entry.promise;
                 }
+            } catch (e) {}
+        } else if (params.iseditor !== "y" && this.isInCrossOriginFrame()) {
+            try {
+                if (!window.swiffle_origin_verify) window.swiffle_origin_verify = {};
+                let entry = window.swiffle_origin_verify[proxyUrl];
+                if (!entry || Date.now() - entry.at > 2e4) {
+                    const originToken = Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b => b.toString(16).padStart(2, "0")).join("");
+                    const ping = fetch(proxyUrl + "?boqVpod_verify=" + originToken, {
+                        method: "POST",
+                        mode: "no-cors",
+                        credentials: "omit"
+                    }).catch(() => {});
+                    entry = {
+                        token: originToken,
+                        at: Date.now(),
+                        promise: Promise.race([ ping, new Promise(resolve => setTimeout(resolve, 2e3)) ])
+                    };
+                    window.swiffle_origin_verify[proxyUrl] = entry;
+                }
+                params.originToken = entry.token;
+                verifyPromise = entry.promise;
             } catch (e) {}
         }
         if (verifyPromise) {

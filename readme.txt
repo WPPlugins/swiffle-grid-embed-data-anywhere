@@ -1,22 +1,22 @@
 === Swiffle Grid – Flip & Swipe Cards from Posts, CSV, Excel & RSS ===
 Contributors: charmettesbros
-Tags: flip card, tinder swipe, embed posts, csv, rss feed
+Tags: flip card, tinder swipe, embed posts, csv, google sites
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.20
+Stable tag: 1.21
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Embed WordPress posts, CSV, Excel and RSS feeds into any external website as flip & swipe cards: Webflow, Shopify, Wix and more.
+Embed WordPress posts, CSV, Excel and RSS feeds into any external website as flip & swipe cards: Google Sites, Webflow, Shopify, Wix and more.
 
 == Description ==
 
-**Swiffle Grid lets you build dynamic data grids inside WordPress — using Gutenberg or Elementor — then embed them anywhere, including sites that don't run WordPress at all.**
+**Use WordPress as your content hub and publish everywhere: build a grid once with Gutenberg or Elementor, then show it on any website, even sites that don't run WordPress.**
 
 Available in 14 languages out of the box.
 
-Design cards and grids from your WordPress posts, a CSV or XLSX file, or an RSS feed (including a YouTube channel's video feed) — then publish with a lightweight HTML snippet that works on Shopify, Webflow, Wix, Squarespace, Ghost, static sites, mobile apps, or anywhere else HTML runs.
+Design cards and grids from your WordPress posts, a CSV or XLSX file, or an RSS feed (including a YouTube channel's video feed) — then publish with a lightweight HTML snippet that works on Google Sites, Shopify, Webflow, Wix, Squarespace, Ghost, static sites, mobile apps, or anywhere else HTML runs.
 
 https://www.youtube.com/watch?v=xGqVRmEDlp0
 
@@ -28,6 +28,7 @@ https://www.youtube.com/watch?v=xGqVRmEDlp0
 - Headless or hybrid WordPress front‑ends
 - Custom data explorers
 - RSS grids and news walls that stay up to date on every site
+- Live content on a free Google Site: your WordPress posts, a YouTube channel or a news feed as cards, in a full page embed
 
 ### 🧩 Key Features
 
@@ -51,7 +52,7 @@ Fetch and display data from:
 CSV and XLSX sources — and any images referenced inside them — are matched by file name in your Media Library, not by a fixed attachment link. Upload a new version with the same file name, and every grid using it updates automatically, including on external, non‑WordPress embeds. No re‑linking, no broken sources.
 
 #### 🔹 Embed anywhere
-Publish your grid with a lightweight HTML snippet. Works on Shopify, Webflow, Wix, Squarespace, Ghost, static HTML, mobile apps, and any site that supports HTML.
+Publish your grid with a lightweight HTML snippet. Works on Google Sites, Shopify, Webflow, Wix, Squarespace, Ghost, static HTML, mobile apps, and any site that supports HTML.
 
 #### 🔹 Content syndication, the easy way
 Share your WordPress posts, news or product data on your other websites, partner sites or landing pages: build the grid once, paste the snippet, and every site shows the same live content. An RSS feed becomes an RSS grid of cards in a few clicks.
@@ -101,6 +102,9 @@ The embed snippet is built to avoid CORS issues out of the box, so your grid beh
 
 = Does the embed work on Shopify, Webflow, Wix, or static sites? =
 Yes. As long as the platform supports HTML and JavaScript, the embed works.
+
+= Does it work on Google Sites? =
+Yes. In the Google Sites editor, open Pages, click + and choose "New full page embed", then paste the embed code. Google Sites runs that code inside a frame of its own, whose address starts with a number that changes on each load: in the Swiffle Grid settings, allow `https://*-atari-embeds.googleusercontent.com`. Until it is allowed, the grid shows "Service denied" followed by the exact address, which you can copy and then replace the number at its start with `*`. The `*` lets every Google Sites page show that grid, so only tick data sources you are happy to show publicly. A full page embed fills the window on computers and phones alike, where an embed box keeps the same proportions everywhere.
 
 = Does Swiffle Grid work with Elementor, or only Gutenberg? =
 Both. Grids can be designed and embedded using either Gutenberg or Elementor — neither is required over the other. If you use Elementor, version 3.5 or higher is required for the Swiffle widget to appear.
@@ -192,6 +196,12 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.21 =
+* Fix: grids embedded in Google Sites now show on iPhone and in Safari, which send no page address with their requests.
+* Change: an allowed address starting with "*" now covers its whole domain name, whatever the path: Google Sites changes the path of its embeds with its own updates.
+* New: a warning under each allowed address that contains "*", in the settings.
+* New: extension point that lets a grid shown inside a frame keep one value on this site across reloads.
+
 = 1.20 =
 * New: an allowed address may start with "*" in place of the first part of its domain name, for hosts that change it on each load (Google Sites embeds). The rest of the address must match exactly.
 * Fix: inside a frame placed in another frame of the same domain, links now open in the whole page instead of the frame.
@@ -267,6 +277,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.21 =
+Grids embedded in Google Sites now show on iPhone and in Safari.
 
 = 1.20 =
 Grids embedded in Google Sites: allowed addresses with "*".

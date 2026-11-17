@@ -57,7 +57,10 @@ class Swiffle_Utilities {
 
     /**
      * Does a page address match an allowed address? Same address after
-     * removing a trailing "/", the host part following host_matches().
+     * removing a trailing "/". An allowed address whose host starts with
+     * "*" (see host_matches()) covers every page of the matching hosts:
+     * the path is not compared, as hosts like Google Sites embeds change
+     * it with each of their own updates.
      */
     public static function url_matches($allowed_url, $url) {
         $allowed_url = rtrim((string) $allowed_url, '/');
@@ -73,10 +76,7 @@ class Swiffle_Utilities {
         if (!$a || !$u || ($a['scheme'] ?? '') !== ($u['scheme'] ?? '') || !self::host_matches($a['host'] ?? '', $u['host'] ?? '')) {
             return false;
         }
-        $tail = function ($p) {
-            return (isset($p['port']) ? ':' . $p['port'] : '') . ($p['path'] ?? '') . (isset($p['query']) ? '?' . $p['query'] : '');
-        };
-        return rtrim($tail($a), '/') === rtrim($tail($u), '/');
+        return ($a['port'] ?? '') === ($u['port'] ?? '');
     }
 
     /**

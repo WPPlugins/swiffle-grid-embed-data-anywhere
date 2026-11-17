@@ -275,6 +275,9 @@ class Swiffle_Admin {
                                             style="width:90%;max-width:480px;" placeholder="https://..." />
                                         <button type="button" class="button swiffle-remove-url-row"><?php echo esc_html__('Remove', 'swiffle-grid-embed-data-anywhere'); ?></button>
                                     </div>
+                                    <?php if (strpos($row_url, '*') !== false): ?>
+                                        <p class="description" style="color:#b32d2e;margin-top:6px;"><?php echo esc_html__('This address contains "*": every page of every site whose address matches it can show your grids, not only yours. Use "*" only for a host that changes its own address on each load (Google Sites), never for a domain shared by several owners.', 'swiffle-grid-embed-data-anywhere'); ?></p>
+                                    <?php endif; ?>
                                     <fieldset style="margin-top:8px;">
                                         <legend style="font-weight:600;margin-bottom:4px;"><?php echo esc_html__('Allowed sources', 'swiffle-grid-embed-data-anywhere'); ?></legend>
                                         <?php foreach ($swiffle_scope_options as $letter => $label): ?>
