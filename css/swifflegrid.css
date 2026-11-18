@@ -996,6 +996,7 @@
     height: calc(4 * min(80vh, 80vw));
     top: 0;
     left: 0;
+    max-width: none; /* the zoomed image must stay larger than its frame (modal img rule: max-width 100%) */
     will-change: transform;
     transition: transform 0.1s ease-out;
     transform: translate(-30%, -30%);
