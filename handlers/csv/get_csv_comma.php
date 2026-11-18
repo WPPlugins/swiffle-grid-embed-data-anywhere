@@ -72,62 +72,73 @@ class Swiffle_Handler_CSV_Comma {
             return self::respond(["posts" => [], "alert" => $format_err]);
         }
 
-        $posts = [];
+        // Rows already read from this same content are reused (see Swiffle_Source_Loader::cache_get()).
+        $cache_key = 'rows:' . Swiffle_Source_Loader::source_key( $jreq );
+        $stamp     = md5( $data );
+        $posts     = Swiffle_Source_Loader::cache_get( $cache_key, $stamp );
+        if ( ! is_array( $posts ) ) {
+            $posts = [];
 
-        // --- Normalisation encododing & BOM ---
-        $bom = pack('CCC', 0xEF, 0xBB, 0xBF);
-        if ( substr($data, 0, 3) === $bom ) {
-            $data = substr($data, 3);
-        }
-
-        // Convert encoding if needed (mbstring isn't guaranteed to be
-        // enabled, and mb_detect_encoding() can return false if it can't
-        // tell — in both cases, leave $data as-is rather than pass a
-        // non-string encoding to mb_convert_encoding()).
-        if (function_exists('mb_detect_encoding') && function_exists('mb_convert_encoding')) {
-            $encoding = mb_detect_encoding($data, ['UTF-8', 'ISO-8859-1', 'Windows-1252'], true);
-            if ($encoding && $encoding !== 'UTF-8') {
-                $data = mb_convert_encoding($data, 'UTF-8', $encoding);
+            // --- Normalisation encododing & BOM ---
+            $bom = pack('CCC', 0xEF, 0xBB, 0xBF);
+            if ( substr($data, 0, 3) === $bom ) {
+                $data = substr($data, 3);
             }
-        }
 
-        // --- CR LF Normalization ---
-        $data = str_replace("\r\n", "\n", $data);
-        $data = str_replace("\r", "\n", $data);
-
-        // --- Embed quotes handling ---
-        // Replace "" by temporary token
-        $data = str_replace('""', '~QT~', $data);
-        $data = str_replace('"', '~CQT~', $data);
-        $data = str_replace("\n", '~CR~', $data);
-        $lines = explode('~CQT~', $data);
-        $odd   = false;
-        for ( $i = 0; $i < count($lines); $i++ ) {
-            if ( $odd ) {
-                $lines[$i] = str_replace('~CR~', '~ICR~', $lines[$i]);
+            // Convert encoding if needed (mbstring isn't guaranteed to be
+            // enabled, and mb_detect_encoding() can return false if it can't
+            // tell — in both cases, leave $data as-is rather than pass a
+            // non-string encoding to mb_convert_encoding()).
+            if (function_exists('mb_detect_encoding') && function_exists('mb_convert_encoding')) {
+                $encoding = mb_detect_encoding($data, ['UTF-8', 'ISO-8859-1', 'Windows-1252'], true);
+                if ($encoding && $encoding !== 'UTF-8') {
+                    $data = mb_convert_encoding($data, 'UTF-8', $encoding);
+                }
             }
-            $odd = ! $odd;
-        }
-        $data  = implode('"', $lines);
-        $lines = explode('~CR~', $data);
 
-        // Remove empty lines or lines made of ',' only (e.g. the trailing
-        // newline most spreadsheet exports end with), same rule as the ';' reader.
-        $lines = array_values(array_filter($lines, function($line) {
-            $clean = trim(str_replace(['~CQT~', '~QT~'], '', $line));
-            return !preg_match('/^\s*(,\s*)*$/', $clean);
-        }));
+            // --- CR LF Normalization ---
+            $data = str_replace("\r\n", "\n", $data);
+            $data = str_replace("\r", "\n", $data);
 
-        foreach ( $lines as $key => $value ) {
-            $posts[$key] = str_replace(
-                array('~ICR~','~QT~'),
-                array("\n", '"'),
-                str_getcsv($value)
-            );
+            // --- Embed quotes handling ---
+            // Replace "" by temporary token
+            $data = str_replace('""', '~QT~', $data);
+            $data = str_replace('"', '~CQT~', $data);
+            $data = str_replace("\n", '~CR~', $data);
+            $lines = explode('~CQT~', $data);
+            $odd   = false;
+            for ( $i = 0; $i < count($lines); $i++ ) {
+                if ( $odd ) {
+                    $lines[$i] = str_replace('~CR~', '~ICR~', $lines[$i]);
+                }
+                $odd = ! $odd;
+            }
+            $data  = implode('"', $lines);
+            $lines = explode('~CR~', $data);
+
+            // Remove empty lines or lines made of ',' only (e.g. the trailing
+            // newline most spreadsheet exports end with), same rule as the ';' reader.
+            $lines = array_values(array_filter($lines, function($line) {
+                $clean = trim(str_replace(['~CQT~', '~QT~'], '', $line));
+                return !preg_match('/^\s*(,\s*)*$/', $clean);
+            }));
+
+            foreach ( $lines as $key => $value ) {
+                $posts[$key] = str_replace(
+                    array('~ICR~','~QT~'),
+                    array("\n", '"'),
+                    str_getcsv($value)
+                );
+            }
+            Swiffle_Source_Loader::cache_set( $cache_key, $posts, $stamp );
         }
 
         // --- Paginate ---
         $hdr = [ array_shift($posts) ];
+
+        // Filter panel: search words and FLT_ / FLTD_ columns, before paging.
+        $tab   = Swiffle_Source_Loader::filter_table( $hdr[0], $posts, $jreq );
+        $posts = $tab['rows'];
         $strl      = $pagesize * $pg;
         $have_more = 'n';
         $slice = array_slice($posts, $strl, $pagesize + 1);
@@ -210,7 +221,8 @@ class Swiffle_Handler_CSV_Comma {
         $RET = array(
             "posts"     => $posts,
             "have_more" => $have_more,
-            "pagesize"  => $pagesize
+            "pagesize"  => $pagesize,
+            "filters"   => $pg === 0 ? $tab['filters'] : []
         );
 
         // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- presence check only (deciding AJAX vs internal-call response mode), no value is read or acted upon here.

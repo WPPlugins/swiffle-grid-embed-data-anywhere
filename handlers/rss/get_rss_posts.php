@@ -26,8 +26,16 @@ class Swiffle_Handler_Rss_Posts {
             return self::respond(["posts" => [], "alert" => __('No data','swiffle-grid-embed-data-anywhere')]);
         }
         $url = substr($cardSource, 4);
-        // The only source allowed to fetch a remote URL's content.
-        $response = Swiffle_Source_Loader::get($url, 'content', 'full', true);
+        // The only source allowed to fetch a remote URL's content. The feed is
+        // kept 2 minutes, so the next pages do not download it again.
+        $cache_key = 'feed:' . $url;
+        $response  = Swiffle_Source_Loader::cache_get($cache_key, '', (int) apply_filters('swiffle_feed_cache_seconds', 2 * MINUTE_IN_SECONDS));
+        if (!is_string($response) || $response === '') {
+            $response = Swiffle_Source_Loader::get($url, 'content', 'full', true);
+            if (is_string($response) && $response !== '') {
+                Swiffle_Source_Loader::cache_set($cache_key, $response);
+            }
+        }
         if (!$response || !is_string($response)) {
             return self::respond(["posts" => [], "alert" => __('No data','swiffle-grid-embed-data-anywhere')]);
         }

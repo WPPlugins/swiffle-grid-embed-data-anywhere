@@ -451,6 +451,9 @@ class MyComponent extends HTMLElement {
             data.posts = [];
             data.have_more = "n";
         }
+        if (/^(csv|csvs|xlsx|gsheet):/.test(this.component_attributes.cardSource || "") && Array.isArray(data.posts) && data.posts.length === 1 && Array.isArray(data.posts[0])) {
+            data.posts = [];
+        }
         let nHTML = "";
         if (data.posts.length === 0) {
             this.swiffle_endSwipe();
@@ -464,7 +467,7 @@ class MyComponent extends HTMLElement {
             } else {
                 nHTML += "<span></span>";
             }
-            if (this.component_attributes.filterbtnshow == true && this.component_attributes.postsSource.startsWith("category")) {
+            if (this.component_attributes.filterbtnshow == true && (this.component_attributes.postsSource.startsWith("category") || /^(csv|csvs|xlsx|gsheet)$/.test(this.component_attributes.postsSource))) {
                 let cust_type = "";
                 nHTML += `\n                    <div class="swiffle-filter-button open-filter" ${cust_type} style="top: calc( ${this.component_attributes.cardHeight} *.7 );">\n                        <svg pointer-events="all" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="swiffle-filter-icon">\n                            <path d="M3 4h18l-7 9v7l-4-4v-3L3 4z" fill="currentColor" stroke="currentColor" stroke-width="1"></path>\n                        </svg>\n                        <span>${this.swiffleTop._swiffle__("Filter")}</span>\n                    </div>\n                `;
             }
@@ -539,7 +542,7 @@ class MyComponent extends HTMLElement {
                 HTML += `\n                    <div class="swiffle-card more">\n                        <div class="swiffle-card-inner more">\n                            <div data-target="${this.ID}" class="swiffle-card-front no-flip" style="text-align:center;display:flex;justify-content:center;align-items:center;overflow:hidden;">\n                                <div data-target="${this.ID}" class="no-flip" style="width:20%; height:auto; min-width: 80px; min-height: 80px;">\n                                    ${ico_prev}\n                                </div>\n                            </div>\n                            <div class="swiffle-card-back"></div>\n                        </div>\n                    </div>\n                `;
             }
         }
-        if (this.component_attributes.filterbtnshow == true && this.component_attributes.postsSource.startsWith("category")) {
+        if (this.component_attributes.filterbtnshow == true && (this.component_attributes.postsSource.startsWith("category") || /^(csv|csvs|xlsx|gsheet)$/.test(this.component_attributes.postsSource))) {
             let cust_type = "";
             HTML += `\n                <div class="swiffle-filter-button open-filter" ${cust_type} style="top: calc( ${this.component_attributes.cardHeight} *.7 );">\n                    <svg pointer-events="all" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="swiffle-filter-icon">\n                        <path d="M3 4h18l-7 9v7l-4-4v-3L3 4z" fill="currentColor" stroke="currentColor" stroke-width="1"></path>\n                    </svg>\n                    <span>${this.swiffleTop._swiffle__("Filter")}</span>\n                </div>\n            `;
         }
@@ -1422,13 +1425,16 @@ class MyComponent extends HTMLElement {
         var HTML = "";
         this.have_more = d.have_more;
         if (this.component_attributes.cardSource.startsWith("csv:") || this.component_attributes.cardSource.startsWith("csvs:") || this.component_attributes.cardSource.startsWith("xlsx:") || this.component_attributes.cardSource.startsWith("gsheet:")) {
+            if (Array.isArray(d.filters) && d.filters.length) {
+                this._tabFilters = d.filters;
+            }
             if (d.posts.length > 0 && d.posts[0]) {
                 {
                     let hdr = d.posts.shift();
                     let imgcol = hdr.find(i => i.toLowerCase().startsWith("img_"));
                     let titlecol = hdr.find(i => i.toLowerCase().startsWith("tit_"));
                     let navurlcol = hdr.find(i => i.toLowerCase().startsWith("nav_"));
-                    let abstractcol = hdr.find(i => !i.toLowerCase().startsWith("hidden_") && !i.toLowerCase().startsWith("nav_") && !i.toLowerCase().startsWith("img_") && !i.toLowerCase().startsWith("map_") && !i.toLowerCase().startsWith("imgz_") && !i.toLowerCase().startsWith("slide") && i !== titlecol);
+                    let abstractcol = hdr.find(i => !i.toLowerCase().startsWith("hidden_") && !i.toLowerCase().startsWith("flt") && !i.toLowerCase().startsWith("nav_") && !i.toLowerCase().startsWith("img_") && !i.toLowerCase().startsWith("map_") && !i.toLowerCase().startsWith("imgz_") && !i.toLowerCase().startsWith("slide") && i !== titlecol);
                     const kv = Object.fromEntries(hdr.map((key, index) => [ key, index ]));
                     const imgidx = kv[imgcol] ?? -1;
                     const titleidx = kv[titlecol];
@@ -1459,7 +1465,7 @@ class MyComponent extends HTMLElement {
                             const lower = col.toLowerCase();
                             const val = e[idx];
                             if (!val) return;
-                            if (col === imgcol || col === titlecol || col === abstractcol || col === navurlcol || lower.startsWith("hidden_")) return;
+                            if (col === imgcol || col === titlecol || col === abstractcol || col === navurlcol || lower.startsWith("hidden_") || lower.startsWith("flt_")) return;
                             let html = "";
                             if (lower.startsWith("slide_")) {
                                 lslides.push(encodeURI(val));
@@ -1533,7 +1539,7 @@ class MyComponent extends HTMLElement {
                         let moreHTML = "";
                         hdr.forEach((col, idx) => {
                             const lower = col.toLowerCase();
-                            if (col === imgcol || col === titlecol || col === abstractcol || col === navurlcol || lower.startsWith("hidden_")) return;
+                            if (col === imgcol || col === titlecol || col === abstractcol || col === navurlcol || lower.startsWith("hidden_") || lower.startsWith("flt_")) return;
                             if (idx === firstSlideIdx && HTMLgal4) moreHTML += HTMLgal4;
                             if (idx === firstSlideZoomIdx && HTMLgal5) moreHTML += HTMLgal5;
                             if (idx === firstSlideFullIdx && HTMLgal6) moreHTML += HTMLgal6;
@@ -2909,6 +2915,7 @@ class MyComponent extends HTMLElement {
                 return;
             } else {
                 var HTML = `\n                        <link rel="stylesheet" href="${this._swiffleCssBase}vendor/pico.min.css" />\n                        <div>\n                            <form class="fltfrm">\n                                <div class="form_control">\n                                    <div class="form_control_container"  style="width:100%;">\n                                        <input name="FILTR_search" class="FILTR_search" type="search" id="search" name="search">\n                                    </div>\n                                </div>\n                `;
+                HTML += this.swiffle_table_filters_html();
             }
             HTML += `\n                        <div class="form_control">\n                            <div class="form_control_container" style="width:100%;">\n                                <div class="form_control_container">\n                                    <div type="button" style="background: ${this.component_attributes.cardBgColorButton}; border-color: ${this.component_attributes.cardBgColorButton}; color: ${this.component_attributes.cardFtColorButton};" class="process_filter btn">${this.swiffleTop._swiffle__("Filter")}</div>\n                                </div>\n                            </div>\n                        </div>\n                    </form>\n                </div>\n            `;
             this.swiffle_open_modal(HTML, "", `<h2>${this.swiffleTop._swiffle__("Filter")}</h2>`);
@@ -3147,6 +3154,35 @@ class MyComponent extends HTMLElement {
             }
         }
         this.swiffle_sw_initEvt = {};
+    }
+    swiffle_table_filters_html() {
+        const src = this.component_attributes.cardSource || "";
+        if (!Array.isArray(this._tabFilters) || !this._tabFilters.length || !/^(csv|csvs|xlsx|gsheet):/.test(src)) {
+            return "";
+        }
+        let cur = {};
+        try {
+            cur = this.filter ? JSON.parse(this.bxd(this.filter)) : {};
+        } catch (err) {
+            cur = {};
+        }
+        const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        let out = "";
+        this._tabFilters.forEach(f => {
+            const key = String(f.key).replace(/[^a-z0-9]/gi, "");
+            const chosen = String(cur[key] || "").split(",").map(v => v.trim().toLowerCase()).filter(v => v);
+            out += `<div class="form_control"><div class="form_control_container" style="width:100%;display:block"><fieldset class="swiffle-tab-filter" style="display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 18px;margin:0 0 14px;padding:0;border:0"><legend style="width:100%;margin-bottom:4px"><b>${esc(f.label)}</b></legend>`;
+            if (f.type === "text") {
+                out += `<input type="text" name="FILTR_${key}" value="${esc(cur[key] || "")}">`;
+            } else {
+                (f.values || []).forEach(v => {
+                    const on = chosen.includes(String(v).toLowerCase()) ? " checked" : "";
+                    out += `<label style="display:inline-flex;align-items:center;gap:6px;margin:0;width:auto"><input type="checkbox" name="FILTR_${key}" value="${esc(v)}"${on} style="margin:0"> ${esc(v)}</label>`;
+                });
+            }
+            out += "</fieldset></div></div>";
+        });
+        return out;
     }
     _keydown(e) {
         if (e.key === "Enter") {

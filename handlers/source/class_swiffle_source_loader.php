@@ -377,7 +377,7 @@ class Swiffle_Source_Loader {
         $has_swiffle_col = false;
         foreach ( str_getcsv( $first_line, $want ) as $col ) {
             $c = strtoupper( trim( $col ) );
-            foreach ( [ 'TIT_', 'IMG_', 'IMGZ_', 'IMGZFS_', 'SLIDE_', 'SLIDEFULL_', 'SLIDEZOOM_', 'MAP_', 'NAV_', 'HIDDEN_' ] as $t ) {
+            foreach ( [ 'TIT_', 'IMG_', 'IMGZ_', 'IMGZFS_', 'SLIDE_', 'SLIDEFULL_', 'SLIDEZOOM_', 'MAP_', 'NAV_', 'HIDDEN_', 'FLT_', 'FLTD_' ] as $t ) {
                 if ( strncmp( $c, $t, strlen( $t ) ) === 0 ) { $has_swiffle_col = true; break 2; }
             }
         }
@@ -386,5 +386,172 @@ class Swiffle_Source_Loader {
         }
 
         return true;
+    }
+
+    /**
+     * Filter panel for table sources (CSV, Excel and any source read as rows).
+     *
+     * Columns whose name starts with FLT_ (filter only) or FLTD_ (filter and
+     * shown on the card) become filters: the panel lists their values as
+     * checkboxes, or a text field when there are more than 30 values. A cell
+     * may hold several values separated by commas ("Organic, Local").
+     * The search words of the panel are looked for in every column.
+     *
+     * @param array  $header Column names (first row).
+     * @param array  $rows   Data rows, in file order.
+     * @param object $jreq   Request: filtertitle (search words) and block_filter
+     *                       (base64 JSON, keys c<column index>).
+     * @return array [ 'rows' => kept rows, 'filters' => list of filters for the panel ]
+     */
+    public static function filter_table( $header, $rows, $jreq ) {
+        $max_choices = 30;
+        $filters     = [];
+        foreach ( (array) $header as $idx => $name ) {
+            $name = trim( (string) $name );
+            if ( ! preg_match( '/^(FLTD?)_(.+)$/i', $name, $m ) ) {
+                continue;
+            }
+            $values = [];
+            foreach ( $rows as $row ) {
+                foreach ( self::cell_values( $row[ $idx ] ?? '' ) as $v ) {
+                    $values[ self::fold( $v ) ] = $v;
+                }
+            }
+            natcasesort( $values );
+            $values    = array_values( $values );
+            $filters[] = [
+                'key'    => 'c' . $idx,
+                'label'  => str_replace( '_', ' ', $m[2] ),
+                'type'   => count( $values ) > $max_choices ? 'text' : 'choice',
+                'values' => count( $values ) > $max_choices ? [] : $values,
+            ];
+        }
+
+        $crit = [];
+        if ( isset( $jreq->block_filter ) && is_string( $jreq->block_filter ) ) {
+            $decoded = json_decode( base64_decode( $jreq->block_filter ), true );
+            $crit    = is_array( $decoded ) ? $decoded : [];
+        }
+        $search = isset( $jreq->filtertitle ) && is_string( $jreq->filtertitle ) ? trim( $jreq->filtertitle ) : '';
+
+        $active = [];
+        foreach ( $filters as $f ) {
+            $want = isset( $crit[ $f['key'] ] ) && is_string( $crit[ $f['key'] ] ) ? trim( $crit[ $f['key'] ] ) : '';
+            if ( $want === '' ) {
+                continue;
+            }
+            $active[] = [
+                'idx'  => (int) substr( $f['key'], 1 ),
+                'type' => $f['type'],
+                'want' => $f['type'] === 'text' ? self::fold( $want ) : array_map( [ __CLASS__, 'fold' ], self::cell_values( $want ) ),
+            ];
+        }
+
+        if ( $search !== '' || $active ) {
+            $needle = self::fold( $search );
+            $rows   = array_values( array_filter( $rows, function ( $row ) use ( $needle, $active ) {
+                if ( $needle !== '' && mb_strpos( self::fold( wp_strip_all_tags( implode( ' ', (array) $row ) ) ), $needle ) === false ) {
+                    return false;
+                }
+                foreach ( $active as $a ) {
+                    $cell = $row[ $a['idx'] ] ?? '';
+                    if ( $a['type'] === 'text' ) {
+                        if ( mb_strpos( self::fold( $cell ), $a['want'] ) === false ) {
+                            return false;
+                        }
+                    } elseif ( ! array_intersect( array_map( [ __CLASS__, 'fold' ], self::cell_values( $cell ) ), $a['want'] ) ) {
+                        return false;
+                    }
+                }
+                return true;
+            } ) );
+        }
+
+        return [ 'rows' => $rows, 'filters' => $filters ];
+    }
+
+    /** Text compared without case or accents: "Céramique" matches "ceramique". */
+    public static function fold( $text ) {
+        return mb_strtolower( remove_accents( (string) $text ) );
+    }
+
+    /** Values of a filter cell: comma-separated, trimmed, without empty ones. */
+    private static function cell_values( $cell ) {
+        return array_values( array_filter( array_map( 'trim', explode( ',', wp_strip_all_tags( (string) $cell ) ) ), 'strlen' ) );
+    }
+
+    /* ------------------------------------------------------------------
+     * File cache for table and feed sources (uploads/swiffle-cache/).
+     * A large spreadsheet is read and split into rows once; the next pages
+     * and filter changes reuse that copy. One small JSON file per source,
+     * replaced when the source changes.
+     * ------------------------------------------------------------------ */
+
+    /** Largest copy kept, in bytes. */
+    const CACHE_MAX_BYTES = 20971520;
+
+    /** Cache name of a request's source ("csv:file.csv", "rss:https://..."). */
+    public static function source_key( $jreq ) {
+        $src = $jreq->cardSource ?? ( $jreq->params->cardSource ?? '' );
+        return is_string( $src ) ? $src : '';
+    }
+
+    /**
+     * Data kept for $key, or null.
+     * @param string $stamp   When given, the copy is used only if it was made from the same content.
+     * @param int    $max_age When given, the copy is used only if it is younger (seconds).
+     */
+    public static function cache_get( $key, $stamp = '', $max_age = 0 ) {
+        $fs   = self::cache_fs();
+        $file = self::cache_file( $key );
+        if ( ! $fs || $key === '' || ! $fs->exists( $file ) ) {
+            return null;
+        }
+        $entry = json_decode( (string) $fs->get_contents( $file ), true );
+        if ( ! is_array( $entry ) || ! array_key_exists( 'data', $entry ) ) {
+            return null;
+        }
+        if ( $stamp !== '' && ( $entry['stamp'] ?? '' ) !== $stamp ) {
+            return null;
+        }
+        if ( $max_age > 0 && time() - (int) ( $entry['time'] ?? 0 ) > $max_age ) {
+            return null;
+        }
+        return $entry['data'];
+    }
+
+    /** Keeps $data for $key (replaces the previous copy). Silently does nothing when it cannot. */
+    public static function cache_set( $key, $data, $stamp = '' ) {
+        $fs = self::cache_fs();
+        if ( ! $fs || $key === '' ) {
+            return;
+        }
+        $json = wp_json_encode( [ 'stamp' => $stamp, 'time' => time(), 'data' => $data ], JSON_UNESCAPED_UNICODE );
+        if ( ! is_string( $json ) || strlen( $json ) > self::CACHE_MAX_BYTES ) {
+            return;
+        }
+        $dir = dirname( self::cache_file( $key ) );
+        if ( ! $fs->is_dir( $dir ) ) {
+            wp_mkdir_p( $dir );
+            $fs->put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n", FS_CHMOD_FILE );
+        }
+        $fs->put_contents( self::cache_file( $key ), $json, FS_CHMOD_FILE );
+    }
+
+    private static function cache_file( $key ) {
+        $up = wp_upload_dir( null, false );
+        return trailingslashit( $up['basedir'] ) . 'swiffle-cache/' . md5( $key ) . '.json';
+    }
+
+    /** Direct file access only: no cache when WordPress would need FTP credentials. */
+    private static function cache_fs() {
+        global $wp_filesystem;
+        if ( ! $wp_filesystem ) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+            if ( get_filesystem_method() !== 'direct' || ! WP_Filesystem() ) {
+                return null;
+            }
+        }
+        return ( $wp_filesystem && $wp_filesystem->method === 'direct' ) ? $wp_filesystem : null;
     }
 }

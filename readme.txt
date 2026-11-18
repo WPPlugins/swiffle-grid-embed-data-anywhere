@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, google sites
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.21
+Stable tag: 1.22
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,9 @@ Fetch and display data from:
 
 #### 🔹 Update by filename, not by link
 CSV and XLSX sources — and any images referenced inside them — are matched by file name in your Media Library, not by a fixed attachment link. Upload a new version with the same file name, and every grid using it updates automatically, including on external, non‑WordPress embeds. No re‑linking, no broken sources.
+
+#### 🔹 Filters built from your spreadsheet
+Start a column name with `FLT_` (filter only, hidden on the card) or `FLTD_` (filter and shown on the card): visitors get checkboxes in the filter panel, built automatically from the values of the column. Several values in one cell are separated by commas. The search field of the panel looks into every column. Works the same for CSV and Excel files.
 
 #### 🔹 Embed anywhere
 Publish your grid with a lightweight HTML snippet. Works on Google Sites, Shopify, Webflow, Wix, Squarespace, Ghost, static HTML, mobile apps, and any site that supports HTML.
@@ -117,6 +120,9 @@ Yes. Connect your YouTube channel's RSS feed as a source, then set the card acti
 
 = If I upload a new version of my CSV or XLSX file, do my grids update automatically? =
 Yes, as long as the new file has the same file name. Swiffle Grid matches CSV/XLSX sources by file name in your Media Library and always uses the most recent match — no need to re‑select the source or update any embed.
+
+= Can visitors filter a grid built from a CSV or Excel file? =
+Yes. Name a column `FLT_Category` to filter on it without showing it, or `FLTD_City` to filter on it and show it on the card. The filter panel lists every value found in the column as a checkbox (or a text field when there are more than 30 different values), and its search field looks into every column.
 
 = Is the embed secure? =
 Remote embeds only work for the URLs you explicitly authorize on the Swiffle Grid settings page, with per-source permissions you control.
@@ -195,6 +201,12 @@ This plugin also bundles two third-party libraries, each minified, under their o
 5. One card, three superpowers: map, video, and photo gallery
 
 == Changelog ==
+
+= 1.22 =
+* New: filters for CSV and Excel grids. A column whose name starts with FLT_ (filter only) or FLTD_ (filter and shown on the card) gives visitors checkboxes in the filter panel, built from the values of the column, or a text field when there are more than 30 values.
+* New: the search field of the filter panel now works on CSV and Excel grids, in every column, without regard to accents or capital letters.
+* New: the filter button is shown on CSV and Excel grids, and stays visible when a filter finds nothing.
+* Improvement: large CSV and Excel files are read once and reused for the next pages and filters until the file changes; RSS feeds are kept 2 minutes. The copies live in uploads/swiffle-cache and are removed when the plugin is uninstalled.
 
 = 1.21 =
 * Fix: grids embedded in Google Sites now show on iPhone and in Safari, which send no page address with their requests.
@@ -277,6 +289,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.22 =
+Filters for CSV and Excel grids (FLT_ and FLTD_ columns), search in every column, faster large files.
 
 = 1.21 =
 Grids embedded in Google Sites now show on iPhone and in Safari.

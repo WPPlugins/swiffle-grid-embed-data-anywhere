@@ -49,18 +49,35 @@ class Swiffle_Handler_XLSX_Posts {
 
         $data=$response;
 
-        /* Create a temporary file */
-        $filename = 'swiffle_' . time() . '.xlsx';
-        if ( ! function_exists( 'wp_tempnam' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-        }
-        $tmp = \wp_tempnam($filename);
-        file_put_contents($tmp, $data);
+        // Rows already read from this same file content are reused (see Swiffle_Source_Loader::cache_get()).
+        $cache_key = 'rows:' . Swiffle_Source_Loader::source_key( $jreq );
+        $stamp     = md5( $data );
+        $rows      = Swiffle_Source_Loader::cache_get( $cache_key, $stamp );
+        $tmp       = '';
+        if ( ! is_array( $rows ) ) {
+            /* Create a temporary file */
+            $filename = 'swiffle_' . time() . '.xlsx';
+            if ( ! function_exists( 'wp_tempnam' ) ) {
+                require_once ABSPATH . 'wp-admin/includes/file.php';
+            }
+            $tmp = \wp_tempnam($filename);
+            file_put_contents($tmp, $data);
 
-        /* Parse XLSX */
-        if ( $xlsx = Swiffle_Xlsx_Reader::parse( $tmp ) ) {
-            $posts = $xlsx->rows();
+            /* Parse XLSX */
+            $xlsx = Swiffle_Xlsx_Reader::parse( $tmp );
+            if ( $xlsx ) {
+                $rows = $xlsx->rows();
+                Swiffle_Source_Loader::cache_set( $cache_key, $rows, $stamp );
+            }
+        }
+
+        if ( is_array( $rows ) ) {
+            $posts = $rows;
             $hdr   = [ array_shift( $posts ) ];
+
+            // Filter panel: search words and FLT_ / FLTD_ columns, before paging.
+            $tab   = Swiffle_Source_Loader::filter_table( $hdr[0], $posts, $jreq );
+            $posts = $tab['rows'];
             $strl      = $pagesize * $pg;
             $have_more = 'n';
             $posts = array_slice( $posts, $strl, $pagesize + 1 );
@@ -146,7 +163,8 @@ class Swiffle_Handler_XLSX_Posts {
             $RET = array(
                 "posts"     => $posts,
                 "have_more" => $have_more,
-                "pagesize"  => $pagesize
+                "pagesize"  => $pagesize,
+                "filters"   => $pg === 0 ? $tab['filters'] : []
             );
         } else {
             $RET = array(
@@ -154,7 +172,9 @@ class Swiffle_Handler_XLSX_Posts {
                 "error" => Swiffle_Xlsx_Reader::parseError()
             );
         }
-        wp_delete_file( $tmp );
+        if ( $tmp !== '' ) {
+            wp_delete_file( $tmp );
+        }
         // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- presence check only (deciding AJAX vs internal-call response mode), no value is read or acted upon here.
         if ( isset( $_POST["jreq"] ) ) {
             \wp_send_json_success( $RET );
