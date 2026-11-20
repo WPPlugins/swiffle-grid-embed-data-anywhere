@@ -93,7 +93,6 @@ class Swiffle_Handler_Rss_Posts {
                     $p->url    = (string)$entry->link;
 
                     $p->img = "";
-                    $default = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'><rect width='600' height='400' fill='%23e0e0e0'/><circle cx='460' cy='110' r='40' fill='%23c8c8c8'/><polygon points='80,320 200,220 300,300 420,180 520,320' fill='%23b0b0b0'/></svg>";
 
                     $media   = $entry->children('http://search.yahoo.com/mrss/');
                     $content = $entry->children('http://purl.org/rss/1.0/modules/content/');
@@ -169,12 +168,9 @@ class Swiffle_Handler_Rss_Posts {
                         $p->img = $m[1];
                     }
 
-                    // 10) fallback
-                    if ($p->img === "") {
-                        $p->img = $default;
-                    } else {
-                        $p->img = esc_url_raw($p->img);
-                    }
+                    // 10) no picture in the feed: the article page's own share
+                    // picture, or the default one (see the end of run()).
+                    $p->img = self::usable_image($p->img, $p->url);
 
                     // description: the feed's own short summary is preferred.
                     // When it holds no real text (empty, "..."), a short
@@ -262,8 +258,6 @@ class Swiffle_Handler_Rss_Posts {
                         $p->url = (string)$entry->link['href'];
                     }
 
-                    // Default image
-                    $default = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'><rect width='600' height='400' fill='%23e0e0e0'/><circle cx='460' cy='110' r='40' fill='%23c8c8c8'/><polygon points='80,320 200,220 300,300 420,180 520,320' fill='%23b0b0b0'/></svg>";
                     $p->img = "";
 
                     // media:group namespace (YouTube, Google News, etc.)
@@ -298,12 +292,9 @@ class Swiffle_Handler_Rss_Posts {
                         }
                     }
 
-                    // 6) fallback
-                    if ($p->img === "") {
-                        $p->img = $default;
-                    } else {
-                        $p->img = esc_url_raw($p->img);
-                    }
+                    // 6) no picture in the feed: the article page's own share
+                    // picture, or the default one (see the end of run()).
+                    $p->img = self::usable_image($p->img, $p->url);
 
                     // -------------------------
                     // Description
@@ -389,11 +380,61 @@ class Swiffle_Handler_Rss_Posts {
             array_pop($ret_posts);
         }
 
+        // Items of this page with no picture in the feed: the share picture of
+        // their article page (og:image), read once and kept (see
+        // Swiffle_Source_Loader::page_images()). Developers can turn this off
+        // with the swiffle_rss_page_images filter.
+        $default = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'><rect width='600' height='400' fill='%23e0e0e0'/><circle cx='460' cy='110' r='40' fill='%23c8c8c8'/><polygon points='80,320 200,220 300,300 420,180 520,320' fill='%23b0b0b0'/></svg>";
+        $missing = [];
+        foreach ($ret_posts as $p) {
+            if ($p->img === "" && $p->url !== "") {
+                $missing[] = $p->url;
+            }
+        }
+        $page_images = ($missing && apply_filters('swiffle_rss_page_images', true, $url))
+            ? Swiffle_Source_Loader::page_images($missing)
+            : [];
+        foreach ($ret_posts as $p) {
+            if ($p->img === "") {
+                $p->img = !empty($page_images[$p->url]) ? $page_images[$p->url] : $default;
+            }
+        }
+
         return self::respond([
             "posts"     => $ret_posts,
             "have_more" => $have_more,
             "pagesize"  => $pagesize
         ]);
+    }
+
+    /**
+     * A picture URL found in the feed, kept only when it is a real http(s)
+     * address (a host with a dot); a relative one only when it names an image
+     * file, then made absolute against the item's link. Anything else (an
+     * embed placeholder such as "visualisation/123", a broken value) gives ''
+     * so the item falls back to its article page's share picture.
+     */
+    protected static function usable_image($img, $base) {
+        $img = trim(html_entity_decode((string)$img, ENT_QUOTES));
+        if ($img === '') {
+            return '';
+        }
+        if (!preg_match('#^([a-z][a-z0-9+.-]*:|//)#i', $img)) {
+            // A relative address is a real picture only when it names an
+            // image file; otherwise it is an embed placeholder.
+            if ($base === '' || !preg_match('/\.(jpe?g|png|gif|webp|avif|svg)(\?|#|$)/i', $img)) {
+                return '';
+            }
+            $img = \WP_Http::make_absolute_url($img, $base);
+        } elseif (strpos($img, '//') === 0) {
+            $img = 'https:' . $img;
+        }
+        $scheme = wp_parse_url($img, PHP_URL_SCHEME);
+        $host   = (string) wp_parse_url($img, PHP_URL_HOST);
+        if (!in_array($scheme, ['http', 'https'], true) || strpos($host, '.') === false) {
+            return '';
+        }
+        return esc_url_raw($img);
     }
 
     /**

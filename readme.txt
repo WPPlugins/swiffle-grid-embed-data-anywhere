@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, google sites
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.23
+Stable tag: 1.24
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -144,7 +144,7 @@ Yes. Swiffle Grid is ideal for headless or hybrid architectures.
 This plugin connects to a small number of external services to provide some of its features. Each one is described below, including what is sent and when.
 
 **1. Remote RSS feeds you configure**
-Swiffle Grid's core purpose is to display data from a source you choose — including, optionally, an RSS feed URL you enter yourself. When a block is set to fetch from an RSS URL, this plugin makes a server‑side HTTP request to that exact URL to retrieve its content. No data about your site or its visitors is sent beyond what is normally included in an HTTP request (like the User‑Agent). This only happens for the RSS URLs you explicitly configure — nothing is fetched by default. CSV and XLSX sources, by contrast, are always local files selected from your Media Library, never a remote URL.
+Swiffle Grid's core purpose is to display data from a source you choose — including, optionally, an RSS feed URL you enter yourself. When a block is set to fetch from an RSS URL, this plugin makes a server‑side HTTP request to that exact URL to retrieve its content. No data about your site or its visitors is sent beyond what is normally included in an HTTP request (like the User‑Agent). This only happens for the RSS URLs you explicitly configure — nothing is fetched by default. When an item of such a feed carries no picture, the plugin also reads that item's own article page (the link given by the feed, with the same safety checks) to take its share picture (og:image or twitter:image). Each article page is read at most once a day and the picture is kept 30 days. Developers can turn this off with the `swiffle_rss_page_images` filter. CSV and XLSX sources, by contrast, are always local files selected from your Media Library, never a remote URL.
 This service is provided by whoever operates the feed URL you enter; consult that provider's own terms and privacy policy.
 
 **2. OpenStreetMap Nominatim (address geocoding, CSV/XLSX only)**
@@ -201,6 +201,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 5. One card, three superpowers: map, video, and photo gallery
 
 == Changelog ==
+
+= 1.24 =
+* New: RSS cards show a picture even when the feed gives none. For such an item, the plugin takes the share picture of its article page (the one shown on social networks), reads each page once and keeps the picture for 30 days.
 
 = 1.23 =
 * Fix: the zoom button of pictures in card galleries (SLIDEZOOM_ and IMGZ_ columns) enlarges the picture again, and the enlarged picture follows the mouse or the finger.
@@ -292,6 +295,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.24 =
+RSS cards show a picture even when the feed itself has none.
 
 = 1.23 =
 Picture zoom in card galleries works again.

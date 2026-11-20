@@ -497,6 +497,116 @@ class Swiffle_Source_Loader {
     }
 
     /**
+     * Picture of each article page, for feed items that carry none: the page's
+     * own share picture (og:image, else twitter:image), as shown when the
+     * article is shared on a social network.
+     *
+     * Same rules as get() for remote content (readme.txt, "External services",
+     * #1): only http(s) URLs that wp_http_validate_url() accepts (no loopback,
+     * private or link-local host), every redirection target checked the same
+     * way (2 at most), at most 256 KB read per page. The pages are read in
+     * parallel and each result is kept: 30 days when a picture is found,
+     * 1 day when none, so an article is read at most once a day.
+     *
+     * @param string[] $urls Article URLs, as given by the feed.
+     * @return array<string,string> URL => absolute picture URL ('' when none).
+     */
+    public static function page_images( $urls ) {
+        $found = [];
+        $todo  = [];
+        foreach ( array_unique( array_filter( array_map( 'strval', (array) $urls ) ) ) as $url ) {
+            $hit = self::cache_get( 'pageimg:' . $url, '', 30 * DAY_IN_SECONDS );
+            if ( is_string( $hit ) && $hit !== '' ) {
+                $found[ $url ] = $hit;
+                continue;
+            }
+            if ( self::cache_get( 'pageimg-none:' . $url, '', DAY_IN_SECONDS ) !== null ) {
+                $found[ $url ] = '';
+                continue;
+            }
+            $found[ $url ] = '';
+            if ( self::safe_remote_url( $url ) ) {
+                $todo[ $url ] = $url;
+            }
+        }
+        if ( ! $todo || ! class_exists( '\WpOrg\Requests\Requests' ) ) {
+            return $found;
+        }
+
+        // $todo: article URL => URL to read now (it changes when a page redirects).
+        for ( $hop = 0; $hop <= 2 && $todo; $hop++ ) {
+            $requests = [];
+            foreach ( $todo as $article => $target ) {
+                $requests[ $article ] = [
+                    'url'     => $target,
+                    'type'    => 'GET',
+                    'headers' => [ 'Accept' => 'text/html' ],
+                    'options' => [
+                        'timeout'          => 5,
+                        'follow_redirects' => false,
+                        'max_bytes'        => 262144,
+                        'useragent'        => 'Mozilla/5.0 (compatible; SwiffleGrid/' . SWIFFLE_PLUGIN_VERSION . '; +' . home_url( '/' ) . ')',
+                    ],
+                ];
+            }
+            $next = [];
+            try {
+                $responses = \WpOrg\Requests\Requests::request_multiple( $requests );
+            } catch ( \Exception $e ) {
+                $responses = [];
+            }
+            foreach ( $todo as $article => $target ) {
+                $r = $responses[ $article ] ?? null;
+                if ( ! $r instanceof \WpOrg\Requests\Response ) {
+                    continue;
+                }
+                $location = $r->headers['location'] ?? '';
+                if ( $r->status_code >= 300 && $r->status_code < 400 && is_string( $location ) && $location !== '' ) {
+                    $to = \WP_Http::make_absolute_url( $location, $target );
+                    if ( self::safe_remote_url( $to ) ) {
+                        $next[ $article ] = $to;
+                    }
+                    continue;
+                }
+                if ( $r->status_code === 200 ) {
+                    $found[ $article ] = self::share_picture( (string) $r->body, $target );
+                }
+            }
+            $todo = $next;
+        }
+
+        foreach ( $found as $url => $img ) {
+            if ( $img !== '' ) {
+                self::cache_set( 'pageimg:' . $url, $img );
+            } elseif ( self::cache_get( 'pageimg-none:' . $url, '', DAY_IN_SECONDS ) === null ) {
+                self::cache_set( 'pageimg-none:' . $url, 1 );
+            }
+        }
+        return $found;
+    }
+
+    /** True for an http(s) URL whose host WordPress considers safe to request. */
+    private static function safe_remote_url( $url ) {
+        $scheme = wp_parse_url( $url, PHP_URL_SCHEME );
+        return in_array( $scheme, [ 'http', 'https' ], true ) && (bool) wp_http_validate_url( $url );
+    }
+
+    /** og:image (else twitter:image) of an HTML page, as an absolute http(s) URL, or ''. */
+    private static function share_picture( $html, $base ) {
+        foreach ( [ 'og:image:secure_url', 'og:image', 'twitter:image', 'twitter:image:src' ] as $name ) {
+            $q = preg_quote( $name, '/' );
+            if ( preg_match( '/<meta[^>]+(?:property|name)=["\']' . $q . '["\'][^>]*content=["\']([^"\']+)["\']/i', $html, $m )
+                || preg_match( '/<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']' . $q . '["\']/i', $html, $m ) ) {
+                $img = \WP_Http::make_absolute_url( html_entity_decode( trim( $m[1] ), ENT_QUOTES ), $base );
+                if ( in_array( wp_parse_url( $img, PHP_URL_SCHEME ), [ 'http', 'https' ], true ) ) {
+                    return esc_url_raw( $img );
+                }
+            }
+        }
+        return '';
+    }
+
+    /**
      * Data kept for $key, or null.
      * @param string $stamp   When given, the copy is used only if it was made from the same content.
      * @param int    $max_age When given, the copy is used only if it is younger (seconds).
