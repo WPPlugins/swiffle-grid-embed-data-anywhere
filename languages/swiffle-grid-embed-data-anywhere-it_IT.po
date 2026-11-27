@@ -770,3 +770,56 @@ msgid ""
 msgstr ""
 "Incolla questo codice in qualsiasi pagina HTML. Le righe di script servono "
 "una sola volta per pagina."
+
+msgid "Card back background"
+msgstr "Sfondo del retro della scheda"
+
+msgid "Card back text"
+msgstr "Testo del retro della scheda"
+
+msgid "Card back style"
+msgstr "Stile del retro della scheda"
+
+msgid "Clean"
+msgstr "Pulito"
+
+msgid "Bare"
+msgstr "Grezzo"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr ""
+"Pronto all'uso. Colori e spaziature si possono comunque modificare con il "
+"proprio CSS."
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr ""
+"Nessuno stile, solo la struttura: si parte da zero con il proprio CSS."
+
+msgid "Long description ending"
+msgstr "Fine di una descrizione lunga"
+
+msgid "Fade out"
+msgstr "Dissolvenza"
+
+msgid "Ellipsis"
+msgstr "Puntini di sospensione"
+
+msgid "None"
+msgstr "Nessuno"
+
+msgid "Full description"
+msgstr "Descrizione completa"
+
+msgid "Show links from the feed"
+msgstr "Mostrare i link del feed"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr ""
+"Vale per tutti i feed RSS. Utile soprattutto per i canali YouTube, le cui "
+"descrizioni sono lunghe e piene di link."
+
+msgid "Watch on YouTube"
+msgstr "Guarda su YouTube"

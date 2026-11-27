@@ -709,3 +709,51 @@ msgid ""
 "Paste this code in any HTML page. The script lines are needed only once per "
 "page."
 msgstr "将此代码粘贴到任意 HTML 页面中。脚本行每个页面只需一次。"
+
+msgid "Card back background"
+msgstr "卡片背面背景"
+
+msgid "Card back text"
+msgstr "卡片背面文字"
+
+msgid "Card back style"
+msgstr "卡片背面样式"
+
+msgid "Clean"
+msgstr "简洁"
+
+msgid "Bare"
+msgstr "无样式"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr "开箱即用。颜色和间距仍可通过您自己的 CSS 修改。"
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr "没有样式，只有结构：用您自己的 CSS 从零开始。"
+
+msgid "Long description ending"
+msgstr "长描述的结尾"
+
+msgid "Fade out"
+msgstr "渐隐"
+
+msgid "Ellipsis"
+msgstr "省略号"
+
+msgid "None"
+msgstr "无"
+
+msgid "Full description"
+msgstr "完整描述"
+
+msgid "Show links from the feed"
+msgstr "显示订阅源中的链接"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr "适用于所有 RSS 订阅源。主要适用于描述很长且链接很多的 YouTube 频道。"
+
+msgid "Watch on YouTube"
+msgstr "在 YouTube 上观看"

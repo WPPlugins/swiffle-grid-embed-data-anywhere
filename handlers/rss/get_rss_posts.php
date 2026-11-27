@@ -26,6 +26,11 @@ class Swiffle_Handler_Rss_Posts {
             return self::respond(["posts" => [], "alert" => __('No data','swiffle-grid-embed-data-anywhere')]);
         }
         $url = substr($cardSource, 4);
+        // Block options for the description: "d" = full description (no
+        // cut), "l" = keep the feed's links. Both off by default.
+        $rssopts    = is_string($jreq->rssopts ?? null) ? $jreq->rssopts : '';
+        $full_desc  = strpos($rssopts, 'd') !== false;
+        $show_links = strpos($rssopts, 'l') !== false;
         // The only source allowed to fetch a remote URL's content. The feed is
         // kept 2 minutes, so the next pages do not download it again.
         $cache_key = 'feed:' . $url;
@@ -198,17 +203,8 @@ class Swiffle_Handler_Rss_Posts {
 
                     // Add source logo
                     $p->source_logo = esc_url_raw($source_logo);
-                    // Enrich author with source name if author exists
-                    if (!empty($p->author)) {
-                        $p->author_display = $p->author . ' — ' . $p->tag;
-                    } else {
-                        // If no author, fallback to source name only
-                        $p->author_display = $p->tag;
-                    }
-                    // The date is shown on the author line of the card.
-                    if ($p->date !== '') {
-                        $p->author_display .= ($p->author_display !== '' ? ', ' : '') . $p->date;
-                    }
+                    // Author line of the card: author, feed name, date.
+                    $p->author_display = self::author_line($p);
 
                     $ret_posts[] = $p;
                 }
@@ -327,6 +323,12 @@ class Swiffle_Handler_Rss_Posts {
                         $p->description .= ($p->description ? "<br>" : "") . $txt;
                     }
 
+                    // media:description (YouTube and other video feeds): plain
+                    // text, only when the entry has no summary or content.
+                    if (!preg_match('/[\p{L}\p{N}]/u', wp_strip_all_tags($p->description)) && isset($entry->media_group->media_description)) {
+                        $p->description = nl2br(esc_html(trim((string)$entry->media_group->media_description)));
+                    }
+
                     // publication date
                     $p->date = self::format_date((string)($entry->published ?? ''));
                     if ($p->date === '') {
@@ -354,23 +356,20 @@ class Swiffle_Handler_Rss_Posts {
 
                     // Add source logo
                     $p->source_logo = esc_url_raw($source_logo);
-                    // Enrich author with source name if author exists
-                    if (!empty($p->author)) {
-                        $p->author_display = $p->author . ' — ' . $p->tag;
-                    } else {
-                        // If no author, fallback to source name only
-                        $p->author_display = $p->tag;
-                    }
-                    // The date is shown on the author line of the card.
-                    if ($p->date !== '') {
-                        $p->author_display .= ($p->author_display !== '' ? ', ' : '') . $p->date;
-                    }
+                    // Author line of the card: author, feed name, date.
+                    $p->author_display = self::author_line($p);
 
                     $ret_posts[] = $p;
                 }
 
                 $i++;
             }
+        }
+
+        // Descriptions: links kept or turned into plain text, then cut to a
+        // short text unless the block asks for the full description.
+        foreach ($ret_posts as $p) {
+            $p->description = self::shape_description((string) $p->description, $full_desc, $show_links);
         }
 
         // Final pagination
@@ -405,6 +404,101 @@ class Swiffle_Handler_Rss_Posts {
             "have_more" => $have_more,
             "pagesize"  => $pagesize
         ]);
+    }
+
+    /**
+     * Author line of a card: "Author, Feed name, date". The author is left
+     * out when it is the feed name itself (a YouTube channel, for example).
+     */
+    protected static function author_line($p) {
+        $parts = [];
+        if ($p->author !== '') {
+            $parts[] = $p->author;
+        }
+        if ($p->tag !== '' && strcasecmp(trim($p->tag), trim($p->author)) !== 0) {
+            $parts[] = $p->tag;
+        }
+        if (($p->date ?? '') !== '') {
+            $parts[] = $p->date;
+        }
+        return implode(', ', $parts);
+    }
+
+    /**
+     * Description of an item, already filtered (wp_kses_post or esc_html).
+     * Links: kept only when the block asks for them, as http(s) links that
+     * open in a new tab and are marked as external (nofollow, ugc);
+     * otherwise their text stays and bare web addresses are removed.
+     * Length: cut after about 300 characters of text, at the end of a word,
+     * unless the block asks for the full description.
+     */
+    protected static function shape_description($html, $full, $links) {
+        if ($html === '') {
+            return '';
+        }
+        if ($links) {
+            // Bare addresses in plain text (YouTube) become links too.
+            $html = make_clickable($html);
+            $html = preg_replace_callback('#<a\b[^>]*>#i', function ($m) {
+                if (!preg_match('#\bhref\s*=\s*(["\'])(.*?)\1#i', $m[0], $h)) {
+                    return '<a>';
+                }
+                $href = esc_url(html_entity_decode($h[2], ENT_QUOTES), ['http', 'https']);
+                if ($href === '') {
+                    return '<a>';
+                }
+                return '<a href="' . $href . '" target="_blank" rel="nofollow noopener noreferrer ugc" class="no-flip">';
+            }, $html);
+        } else {
+            $html = preg_replace('#<a\b[^>]*>(.*?)</a>#is', '$1', $html);
+            // Bare web addresses in the text (not inside an attribute).
+            $html = preg_replace('#(?<![="\'/\w])(?:https?://|www\.)[^\s<]+#i', '', $html);
+            // A separator left alone at the end of a line ("Shop now: ", "Code - ").
+            $html = preg_replace('#[ \t]+[-:|]+[ \t]*(?=<br|\r|\n|$)#u', '', $html);
+            // Lines left empty once their address is gone.
+            $html = preg_replace('#(?:\s*<br\s*/?>\s*){3,}#i', '<br><br>', $html);
+            $html = preg_replace('#^(?:\s*<br\s*/?>)+|(?:<br\s*/?>\s*)+$#i', '', trim($html));
+        }
+        if ($full) {
+            return $html;
+        }
+        return self::cut_html($html, (int) apply_filters('swiffle_rss_description_length', 300));
+    }
+
+    /**
+     * Keeps the first $limit characters of text of an HTML fragment, ending
+     * on a whole word followed by an ellipsis, with its tags kept and closed.
+     */
+    protected static function cut_html($html, $limit) {
+        if ($limit <= 0 || mb_strlen(html_entity_decode(wp_strip_all_tags($html), ENT_QUOTES, 'UTF-8')) <= $limit) {
+            return $html;
+        }
+        $parts = preg_split('#(<[^>]+>)#', $html, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+        $out   = '';
+        $count = 0;
+        foreach ($parts as $part) {
+            if ($part[0] === '<') {
+                $out .= $part;
+                continue;
+            }
+            $text = html_entity_decode($part, ENT_QUOTES, 'UTF-8');
+            $len  = mb_strlen($text);
+            if ($count + $len <= $limit) {
+                $out   .= $part;
+                $count += $len;
+                continue;
+            }
+            $piece = mb_substr($text, 0, $limit - $count);
+            $space = mb_strrpos($piece, ' ');
+            if ($space !== false && $space > 0) {
+                $piece = mb_substr($piece, 0, $space);
+            }
+            $out .= esc_html(rtrim($piece, " \t\n\r,;:.-"));
+            // No ellipsis alone on a new line: line breaks before it go.
+            $out = rtrim(preg_replace('#(?:\s*<br\s*/?>)+\s*$#i', '', $out)) . '…';
+            break;
+        }
+        return force_balance_tags($out);
     }
 
     /**

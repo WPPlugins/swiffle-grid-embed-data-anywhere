@@ -759,3 +759,54 @@ msgid ""
 msgstr ""
 "यह कोड किसी भी HTML पेज में चिपकाएँ। स्क्रिप्ट की पंक्तियाँ प्रति पेज केवल "
 "एक बार चाहिए।"
+
+msgid "Card back background"
+msgstr "कार्ड के पिछले भाग की पृष्ठभूमि"
+
+msgid "Card back text"
+msgstr "कार्ड के पिछले भाग का पाठ"
+
+msgid "Card back style"
+msgstr "कार्ड के पिछले भाग की शैली"
+
+msgid "Clean"
+msgstr "साफ़"
+
+msgid "Bare"
+msgstr "बिना शैली"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr ""
+"उपयोग के लिए तैयार। रंग और अंतर अब भी आपकी अपनी CSS से बदले जा सकते हैं।"
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr "कोई शैली नहीं, केवल संरचना: अपनी CSS से शुरू से बनाएँ।"
+
+msgid "Long description ending"
+msgstr "लंबे विवरण का अंत"
+
+msgid "Fade out"
+msgstr "धुंधला होना"
+
+msgid "Ellipsis"
+msgstr "अधूरेपन के बिंदु"
+
+msgid "None"
+msgstr "कोई नहीं"
+
+msgid "Full description"
+msgstr "पूरा विवरण"
+
+msgid "Show links from the feed"
+msgstr "फ़ीड के लिंक दिखाएँ"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr ""
+"हर RSS फ़ीड पर लागू होता है। मुख्य रूप से YouTube चैनलों के लिए उपयोगी, "
+"जिनके विवरण लंबे और लिंक से भरे होते हैं।"
+
+msgid "Watch on YouTube"
+msgstr "YouTube पर देखें"

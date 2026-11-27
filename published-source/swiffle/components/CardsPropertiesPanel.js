@@ -247,6 +247,30 @@ export default function CardsPropertiesPanel({
       }} checked={attributes.cardAbstractShowP} />
             </PanelRow>
 
+            <PanelRow>
+                <span style={{
+        fontWeight: '500'
+      }}>
+                    {_swiffle_site__('Long description ending')}
+                </span>
+            </PanelRow>
+            <PanelRow>
+                <SelectControl __next40pxDefaultSize={true} __nextHasNoMarginBottom={true} className="both" options={[{
+        label: _swiffle_site__('Fade out'),
+        value: "fade"
+      }, {
+        label: _swiffle_site__('Ellipsis'),
+        value: "ellipsis"
+      }, {
+        label: _swiffle_site__('None'),
+        value: "none"
+      }]} onChange={e => {
+        setAttributes({
+          cardAbstractEnd: e
+        });
+      }} value={attributes.cardAbstractEnd || 'fade'} />
+            </PanelRow>
+
             <Slot name="swiffle_slot_cards_2" fillProps={{
       attributes,
       setAttributes,
@@ -501,13 +525,34 @@ export default function CardsPropertiesPanel({
             </PanelRow>
 
 
-            <PanelRow className={attributes.postsSource.includes("category") ? '' : 'hidden'}>
+            <PanelRow>
                 <span style={{
         fontWeight: '700',
         borderBottom: '2px solid #D5DDE7'
       }}>
                     {_swiffle_site__('Back of the card')}
                 </span>
+            </PanelRow>
+
+            <PanelRow>
+                <span style={{
+        fontWeight: '500'
+      }}>
+                    {_swiffle_site__('Card back style')}
+                </span>
+            </PanelRow>
+            <PanelRow>
+                <SelectControl __next40pxDefaultSize={true} __nextHasNoMarginBottom={true} className="both" options={[{
+        label: _swiffle_site__('Clean'),
+        value: "clean"
+      }, {
+        label: _swiffle_site__('Bare'),
+        value: "bare"
+      }]} help={(attributes.cardBackStyle || 'clean') === 'bare' ? _swiffle_site__('No styling, only the structure: start from scratch with your own CSS.') : _swiffle_site__('Ready to use. Colors and spacing can still be changed with your own CSS.')} onChange={e => {
+        setAttributes({
+          cardBackStyle: e
+        });
+      }} value={attributes.cardBackStyle || 'clean'} />
             </PanelRow>
             
             <PanelRow className={attributes.postsSource === "category" ? '' : 'hidden'}>

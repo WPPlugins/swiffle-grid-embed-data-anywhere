@@ -238,6 +238,12 @@ class MyComponent extends HTMLElement {
                     this.component_attributes.cardBgColorButton = a["cardbgcolorbutton"] || "#9555af";
                     this.component_attributes.cardFtColorButton = a["cardftcolorbutton"] || "#ffffff";
                     this.component_attributes.cardBgColorComments = a["cardbgcolorcomments"] || "#f3f3f3";
+                    this.component_attributes.cardBackStyle = a["cardbackstyle"] === "bare" ? "bare" : "clean";
+                    this.component_attributes.cardBgColorBack = this.swiffle_safe_color(a["cardbgcolorback"]);
+                    this.component_attributes.cardFtColorBack = this.swiffle_safe_color(a["cardftcolorback"]);
+                    this.component_attributes.cardAbstractEnd = [ "fade", "ellipsis", "none" ].includes(a["cardabstractend"]) ? a["cardabstractend"] : "fade";
+                    this.component_attributes.rssFullDescription = a["rssfulldescription"] === true || a["rssfulldescription"] === "true";
+                    this.component_attributes.rssShowLinks = a["rssshowlinks"] === true || a["rssshowlinks"] === "true";
                     this.component_attributes.cardRadiusPxl = a["cardradiuspxl"] || "5";
                     this.component_attributes.cardRadiusPxlP = a["cardradiuspxlp"] || "5";
                     this.component_attributes.cardImgPct = a["cardimgpct"] || "30";
@@ -303,7 +309,7 @@ class MyComponent extends HTMLElement {
             break;
         }
         this.activeLayout = this.component_attributes.blockDefLayout;
-        this.param_css.innerHTML = `\n            /* Apply parameters */\n            :host{\n                --swiffle-cardHeight: ${this.component_attributes.cardHeight}!important;\n                --swiffle-cardWidth: ${this.component_attributes.cardWidth}!important;\n                --swiffle-cardWidthMax: ${this.component_attributes.cardWidthMax}!important;\n                --swiffle-cardGap: ${this.component_attributes.cardGap};\n                --swiffle-cardBgColor: ${this.component_attributes.cardBgColor};\n                --swiffle-cardFtColor: ${this.component_attributes.cardFtColor};\n                --swiffle-cardBgColorTitle: ${this.component_attributes.cardBgColorTitle};\n                --swiffle-cardFtColorTitle: ${this.component_attributes.cardFtColorTitle};\n                --swiffle-cardBgColorButton: ${this.component_attributes.cardBgColorButton};\n                --swiffle-cardFtColorButton: ${this.component_attributes.cardFtColorButton};\n                --swiffle-cardBgColorComments: ${this.component_attributes.cardBgColorComments};\n                --swiffle-cardRadiusPxl: ${this.component_attributes.cardRadiusPxl + "px"};\n                --swiffle-cardImgPct: ${this.component_attributes.cardImgPct + "%"};\n                --swiffle-cardImgRadiusPxl: ${this.component_attributes.cardImgRadiusPxl + "px"};\n                }\n            \n            /* Apply block properties Style */\n            .swiffle-card-container .swiffle-card-inner,\n            .swiffle-card-container .swiffle-card-back,\n            .swiffle-card-container .swiffle-card-front,\n            .swiffle-card-container .swipable,\n            .swiffle-card-container .swiffle-card-swipable {\n                height: var(--swiffle-cardHeight);\n                width: var(--swiffle-cardWidth);\n                max-width: var(--swiffle-cardWidthMax);\n            }\n            .swiffle-card-container .swiffle-card-front,\n            .swiffle-card-container .swiffle-card-back {\n                background-color: var(--swiffle-cardBgColor);\n                color: var(--swiffle-cardFtColor);\n            }\n            .swiffle-card-title{\n                font-size: ${this.component_attributes.cardTitleFontSize};\n            }\n            .swiffle-card-container .swiffle-card-title-back,\n            .swiffle-card-container .swiffle-card-tag {\n                color: var(--swiffle-cardFtColorTitle);\n                background-color: var(--swiffle-cardBgColorTitle);\n            }\n\n            .swiffle-card-container .swiffle-btn{\n                color: var(--swiffle-cardFtColorButton);\n                background-color: var(--swiffle-cardBgColorButton);\n            }\n\n            .swiffle-btn {\n                color: ${this.component_attributes.cardFtColorButton};\n                background-color: ${this.component_attributes.cardBgColorButton};\n            }\n            .prx{\n                /*\n                background: ${this.component_attributes.cardSingleStyle === "swiffle" ? this.component_attributes.cardBgColorButton : "transparent"};\n                color:${this.component_attributes.cardSingleStyle === "swiffle" ? this.component_attributes.cardFtColorButton : this.component_attributes.cardFtColor};\n                */\n                background: transparent;\n                color: ${this.component_attributes.cardFtColor}\n            }\n            .prx.overpic{\n                position:absolute;\n                top:calc( 15px + ${this.component_attributes.cardRadiusPxl / 10}% );\n                left: 35px;\n            }\n            .btc.overpic{\n            position:absolute;\n                top:calc( 55px + ${this.component_attributes.cardRadiusPxl / 10}% );\n                left: 5px;\n            }\n            .bkbloc.half{\n                width: ${bbhalf}%;\n            }\n\n        `;
+        this.param_css.innerHTML = `\n            /* Apply parameters */\n            :host{\n                --swiffle-cardHeight: ${this.component_attributes.cardHeight}!important;\n                --swiffle-cardWidth: ${this.component_attributes.cardWidth}!important;\n                --swiffle-cardWidthMax: ${this.component_attributes.cardWidthMax}!important;\n                --swiffle-cardGap: ${this.component_attributes.cardGap};\n                --swiffle-cardBgColor: ${this.component_attributes.cardBgColor};\n                --swiffle-cardFtColor: ${this.component_attributes.cardFtColor};\n                --swiffle-cardBgColorTitle: ${this.component_attributes.cardBgColorTitle};\n                --swiffle-cardFtColorTitle: ${this.component_attributes.cardFtColorTitle};\n                --swiffle-cardBgColorButton: ${this.component_attributes.cardBgColorButton};\n                --swiffle-cardFtColorButton: ${this.component_attributes.cardFtColorButton};\n                --swiffle-cardBgColorComments: ${this.component_attributes.cardBgColorComments};\n                --swiffle-cardRadiusPxl: ${this.component_attributes.cardRadiusPxl + "px"};\n                --swiffle-cardImgPct: ${this.component_attributes.cardImgPct + "%"};\n                --swiffle-cardImgRadiusPxl: ${this.component_attributes.cardImgRadiusPxl + "px"};\n                }\n            \n            /* Apply block properties Style */\n            .swiffle-card-container .swiffle-card-inner,\n            .swiffle-card-container .swiffle-card-back,\n            .swiffle-card-container .swiffle-card-front,\n            .swiffle-card-container .swipable,\n            .swiffle-card-container .swiffle-card-swipable {\n                height: var(--swiffle-cardHeight);\n                width: var(--swiffle-cardWidth);\n                max-width: var(--swiffle-cardWidthMax);\n            }\n            .swiffle-card-container .swiffle-card-front,\n            .swiffle-card-container .swiffle-card-back {\n                background-color: var(--swiffle-cardBgColor);\n                color: var(--swiffle-cardFtColor);\n            }\n            .swiffle-card-title{\n                font-size: ${this.component_attributes.cardTitleFontSize};\n            }\n            .swiffle-card-container .swiffle-card-title-back,\n            .swiffle-card-container .swiffle-card-tag {\n                color: var(--swiffle-cardFtColorTitle);\n                background-color: var(--swiffle-cardBgColorTitle);\n            }\n\n            .swiffle-card-container .swiffle-btn{\n                color: var(--swiffle-cardFtColorButton);\n                background-color: var(--swiffle-cardBgColorButton);\n            }\n\n            .swiffle-btn {\n                color: ${this.component_attributes.cardFtColorButton};\n                background-color: ${this.component_attributes.cardBgColorButton};\n            }\n            .prx{\n                /*\n                background: ${this.component_attributes.cardSingleStyle === "swiffle" ? this.component_attributes.cardBgColorButton : "transparent"};\n                color:${this.component_attributes.cardSingleStyle === "swiffle" ? this.component_attributes.cardFtColorButton : this.component_attributes.cardFtColor};\n                */\n                background: transparent;\n                color: ${this.component_attributes.cardFtColor}\n            }\n            .prx.overpic{\n                position:absolute;\n                top:calc( 15px + ${this.component_attributes.cardRadiusPxl / 10}% );\n                left: 35px;\n            }\n            .btc.overpic{\n            position:absolute;\n                top:calc( 55px + ${this.component_attributes.cardRadiusPxl / 10}% );\n                left: 5px;\n            }\n            .bkbloc.half{\n                width: ${bbhalf}%;\n            }\n\n            /* Back of the card, or the modal: its own colors when set */\n            ${this.component_attributes.cardBgColorBack ? `.swiffle-card-container .swiffle-card-back, .modal .modal-body, .modal .modal-content { background-color: ${this.component_attributes.cardBgColorBack}; }` : ""}\n            ${this.component_attributes.cardFtColorBack ? `.swiffle-card-container .swiffle-card-back, .modal .modal-content { color: ${this.component_attributes.cardFtColorBack}; }` : ""}\n\n        `;
         if (this.component_attributes.cardImgPct == 100) {
             this.param_css.innerHTML += `\n                .swiffle-u-card-body{\n                    display:none!important;\n                }\n            `;
         }
@@ -480,7 +486,7 @@ class MyComponent extends HTMLElement {
             return;
         }
         var HTML = `<style>${data.css}</style>`;
-        HTML += `<div class="${this.component_attributes.cardDirection == "row" ? "swiffle-horiz" : ""} swiffle-set-${this.ID} swiffle-card-container forswiffle-cards defLayout_${this.component_attributes.blockDefLayout}">`;
+        HTML += `<div class="${this.component_attributes.cardDirection == "row" ? "swiffle-horiz" : ""} swiffle-set-${this.ID} swiffle-card-container swiffle-back-${this.component_attributes.cardBackStyle || "clean"} swiffle-end-${this.component_attributes.cardAbstractEnd || "fade"} forswiffle-cards defLayout_${this.component_attributes.blockDefLayout}">`;
         switch (this.component_attributes.blockShowLayout) {
           case "all":
             HTML += `\n                    <div class="swiffle-mini-nav">\n                        <div class="swiffle-circular-menu">\n                            <h1 class="floating-btn circularMenu">\n                            <div style="opacity:0;margin-left:-15px;margin-top:-15px;height:100%;width:100%;position:absolute;background:black;"></div>\n                                <i>\n                                <a class="hamb">\n                                    <span class="bar"></span>\n                                    <span class="bar"></span>\n                                    <span class="bar"></span>\n                                </a>\n                                </i>\n                            </h1>\n                            <menu class="items-wrapper">\n                                <h1 style="cursor:pointer" class="menu-item toSwipe circularMenu">\n                                    <i><svg pointer-events="all" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">\n                                        <rect x="1" y="1" width="28" height="28" stroke="currentColor" stroke-width="2" fill="transparent"></rect>\n                                        <path transform="rotate(180,15,15)" d="M3 15 A12 6 0 0 1 27 15" fill="transparent" stroke="black" stroke-width="1"></path>\n                                        <rect rx="3" width="12" height="20" stroke-width="1" stroke="black" fill="currentColor" transform="translate(9,4.5)"></rect>\n                                        <rect rx="3" width="12" height="20" stroke-width="1" stroke="black" fill="currentColor" transform="rotate(-15) translate(8.2,6.5)"></rect>\n                                        <path d="M3 15 A12 6 0 0 1 27 15" fill="transparent" stroke="black" stroke-width="1"></path>\n                                        <path d="M7 6 L11 8" fill="transparent" stroke="black" stroke-width="1"></path>\n                                        <path d="M8 11 L10.5 8" fill="transparent" stroke="black" stroke-width="1"></path>\n                                    </svg></i>\n                                </h1>\n                                <h1 style="cursor:pointer" class="menu-item toFluid circularMenu">\n                                    <i><svg pointer-events="all" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">\n                                        <rect x="1" y="1" width="28" height="28" stroke="currentColor" stroke-width="2" fill="transparent"></rect>\n                                        <rect x="4" y="4" width="6" height="6" fill="currentColor" stroke="currentColor" stroke-width="1"></rect>\n                                        <rect x="12" y="4" width="6" height="6" fill="currentColor" stroke="currentColor" stroke-width="1"></rect>\n                                        <rect x="4" y="12" width="6" height="6" fill="currentColor" stroke="currentColor" stroke-width="1"></rect>\n                                        <rect x="12" y="12" width="6" height="6" fill="currentColor" stroke="currentColor" stroke-width="1"></rect>\n                                        <path d="M20 8 L20 16 M20 16 L18 14 M20 16 L22 14" stroke="currentColor" stroke-width="1" fill="transparent"></path>\n                                    </svg></i>\n                                </h1>\n                                <h1 style="cursor:pointer" class="menu-item toLine circularMenu">\n                                    <i><svg pointer-events="all" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">\n                                        <rect x="1" y="1" width="28" height="28" stroke="currentColor" stroke-width="2" fill="transparent"></rect>\n                                        <rect x="4" y="6" width="6" height="6" fill="currentColor" stroke="currentColor" stroke-width="1"></rect>\n                                        <rect x="12" y="6" width="6" height="6" fill="currentColor" stroke="currentColor" stroke-width="1"></rect>\n                                        <rect x="20" y="6" width="6" height="6" fill="currentColor" stroke="currentColor" stroke-width="1"></rect>\n                                        <path d="M6 20 L24 20 M24 20 L22 18 M24 20 L22 22" stroke="currentColor" stroke-width="1" fill="transparent"></path>\n                                    </svg></i>\n                                </h1>\n                                <h1 style="cursor:pointer" class="menu-item toSwipeFull circularMenu">\n                                    <i><svg pointer-events="all" viewBox= "0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path transform="rotate(180,12,12)" d="M1 12 A10 6 0 0 1 23 12" fill="transparent" stroke="black" stroke-width="1" /><rect rx="3" width="12" height="20" stroke-width="1" stroke="black" fill="currentColor"  transform="translate(6,2.5)" /><rect rx="3" width="12" height="20" stroke-width="1" stroke="black" fill="currentColor" transform="rotate(-15) translate(.2,3)" /><path d="M1 12 A10 6 0 0 1 23 12" fill="transparent" stroke="black" stroke-width="1" /><path d="M5 4 L9 6" fill="transparent" stroke="black" stroke-width="1" /><path d="M6 9 L8.5 6" fill="transparent" stroke="black" stroke-width="1" /></svg></i>\n                                </h1>\n                            </menu>\n                        </div>\n                        \n                    </div>\n                `;
@@ -1069,6 +1075,7 @@ class MyComponent extends HTMLElement {
             this._listeners.push(() => doc.removeEventListener("focusout", this._searchfield_doc));
         });
         const newElement = document.createElement("span");
+        newElement.className = "swiffle-back-" + (this.component_attributes.cardBackStyle || "clean");
         newElement.innerHTML = `\n            <div class="zoomfull"></div>\n            <div class="overlay" data-where=""></div>\n            <div class="modal" data-where="">\n                <div class="modal-body">\n                    <div class="modal-body-header">\n                        <div class="modal-body-header-titre"></div>\n                        <span class="modal-body-header-titre-close">✖︎</span>\n                    </div>\n                    <div class="modal-content"></div>\n                </div>\n            </div>\n            <div class="overlay side" data-where="side"></div>\n            <div class="modal side" data-where="side">\n                <div class="modal-body">\n                    <div class="modal-body-header">\n                        <div class="modal-body-header-titre"></div>\n                        <span class="modal-body-header-titre-close">✖︎</span>\n                    </div>\n                    <div class="modal-content"></div>\n                </div>\n            </div>\n            <div id="swiffle-toast" style="display:none">\n                <span id="swiffle-toast-msg"></span>\n            </div>\n        `;
         this.shadow.appendChild(newElement);
     }
@@ -1451,7 +1458,7 @@ class MyComponent extends HTMLElement {
                             if (this.component_attributes.cardClick === "none") {
                                 oAbstract = `<div>${e[abstractidx] || ""}</div>`;
                             } else {
-                                oAbstract = `\n                                    <div class="swiffle-summary"\n                                        style="background: -webkit-linear-gradient(${this.component_attributes.cardFtColor} 10px, #eee);\n                                                -webkit-background-clip: text;background-clip: text;">\n                                        <div class="swiffle-bottom-blur"></div>\n                                        ${e[abstractidx] || ""}\n                                    </div>`;
+                                oAbstract = `<div class="swiffle-summary">${e[abstractidx] || ""}</div>`;
                             }
                         }
                         let lslides = [];
@@ -1527,7 +1534,7 @@ class MyComponent extends HTMLElement {
                                 });
                                 return;
                             }
-                            html += `<div class="swiffle-block-back">${val}</div>`;
+                            html += `<div class="swiffle-block-back ${this.swiffle_col_class(col)}">${val}</div>`;
                             backBlocks.push({
                                 idx: idx,
                                 html: html
@@ -1582,12 +1589,9 @@ class MyComponent extends HTMLElement {
                     video = e.video;
                 }
                 var btn = "";
-                if (this.component_attributes.cardNavShow == true) {
-                    if (e.url) {
-                        btn = `<a href="${e.url}" target="_blank" style="margin-left:15px;" class="swiffle-btn no-flip">${swiffleTop._swiffle__("Visit Site")}</a>`;
-                    } else {
-                        btn = `<a href="${e.url}" target="_blank" style="margin-left:15px;" class="swiffle-btn no-flip">${swiffleTop._swiffle__("Visit Site")}</a>`;
-                    }
+                if (this.component_attributes.cardNavShow == true && e.url) {
+                    const btnLabel = video ? swiffleTop._swiffle__("Watch on YouTube") : swiffleTop._swiffle__("Visit Site");
+                    btn = `<a href="${e.url}" target="_blank" rel="noopener" class="swiffle-btn no-flip">${btnLabel}</a>`;
                 }
                 var flowTitle = this.component_attributes.cardFlowTitle.trim() == "" ? e.tag : this.component_attributes.cardFlowTitle;
                 var oFlowTitle = "";
@@ -1599,7 +1603,7 @@ class MyComponent extends HTMLElement {
                     if (this.component_attributes.cardClick === "none") {
                         oAbstract = `<div>${e.description}</div>`;
                     } else {
-                        oAbstract = `<div class="swiffle-summary" style="background: -webkit-linear-gradient(${this.component_attributes.cardFtColor} 10px, #eee);-webkit-background-clip: text;background-clip: text;"><div class="swiffle-bottom-blur"></div>${e.description}</div>`;
+                        oAbstract = `<div class="swiffle-summary">${e.description}</div>`;
                     }
                 }
                 var author = "";
@@ -1617,7 +1621,7 @@ class MyComponent extends HTMLElement {
                 } else {
                     title2 = `<div class="swiffle-card-title"><b>${frontTitle}</b></div>`;
                 }
-                HTML += `\n                <div class="swiffle-card">\n                    <div class="swiffle-card-inner ${this.component_attributes.cardClick.split("/")[0] == "modal" ? "doModal" : ""}" data-action="${this.component_attributes.cardClick}" data-nav="${e.url}">\n                        <div class="swiffle-card-front ${this.component_attributes.cardIconShow == true ? "icon" : ""}" style="${this.component_attributes.cardContentOnly == true ? "background-color:transparent!important;box-shadow:unset;" : ""}">\n                            <div class="swiffle-card-body">\n                                <div class="swiffle-u-card-header">\n                                    <img src="${e.img}" alt="${cleantitle}">\n                                    ${title1}\n                                </div>\n                                <div class="swiffle-u-card-body">\n                                    ${title2}\n                                    ${oFlowTitle}\n                                    ${oAbstract}\n                                </div>\n                            </div>\n                        </div>\n                        <div class="swiffle-card-back">\n                            <div class="swiffle-card-title-back">${cleantitle}</div>\n                            ${video}\n                            <p class="adjust">${e.description}</p>\n                            <img src="" data-full="${e.img}" data-loadedf="0" alt="${cleantitle}" style="width:100%;">\n                            \x3c!--p class="adjust swiffle-font-tiny">$ {the_content}</p--\x3e\n                            <br>\n                            <div class="swiffle-author">\n                                ${e.source_logo ? `<img class="swiffle-author-logo" src="${e.source_logo}" alt="">` : ""}\n                                <span class="swiffle-author-name">${e.author_display}</span>\n                            </div>\n                            <br>\n                            ${btn}\n                            <br><br><br><br><br>\n                        </div>\n                    </div>\n                </div>\n                `;
+                HTML += `\n                <div class="swiffle-card">\n                    <div class="swiffle-card-inner ${this.component_attributes.cardClick.split("/")[0] == "modal" ? "doModal" : ""}" data-action="${this.component_attributes.cardClick}" data-nav="${e.url}">\n                        <div class="swiffle-card-front ${this.component_attributes.cardIconShow == true ? "icon" : ""}" style="${this.component_attributes.cardContentOnly == true ? "background-color:transparent!important;box-shadow:unset;" : ""}">\n                            <div class="swiffle-card-body">\n                                <div class="swiffle-u-card-header">\n                                    <img src="${e.img}" alt="${cleantitle}">\n                                    ${title1}\n                                </div>\n                                <div class="swiffle-u-card-body">\n                                    ${title2}\n                                    ${oFlowTitle}\n                                    ${oAbstract}\n                                </div>\n                            </div>\n                        </div>\n                        <div class="swiffle-card-back">\n                            <div class="swiffle-card-title-back">${cleantitle}</div>\n                            ${video}\n                            ${e.description ? `<div class="adjust swiffle-rss-text">${e.description}</div>` : ""}\n                            ${video ? "" : `<img src="" data-full="${e.img}" data-loadedf="0" alt="${cleantitle}" style="width:100%;">`}\n                            <div class="swiffle-author">\n                                ${e.source_logo ? `<img class="swiffle-author-logo" src="${e.source_logo}" alt="">` : ""}\n                                <span class="swiffle-author-name">${e.author_display}</span>\n                            </div>\n                            ${btn}\n                        </div>\n                    </div>\n                </div>\n                `;
             });
         }
         if (this.component_attributes.cardSource.startsWith("category:")) {
@@ -1697,7 +1701,7 @@ class MyComponent extends HTMLElement {
                     if (this.component_attributes.cardClick === "none") {
                         oAbstract = `<div>${p.content}</div>`;
                     } else {
-                        oAbstract = `<div class="swiffle-summary" style="background: -webkit-linear-gradient(${this.component_attributes.cardFtColor} 10px, #eee);-webkit-background-clip: text;background-clip: text;"><div class="swiffle-bottom-blur"></div>${rawContent.innerText}</div>`;
+                        oAbstract = `<div class="swiffle-summary">${rawContent.innerText}</div>`;
                     }
                 }
                 var title1 = "", title2 = "";
@@ -2072,6 +2076,7 @@ class MyComponent extends HTMLElement {
         this.cards.splice(this.currentIndex + 1, 0, ncard);
     }
     swiffle_fix_embeds() {
+        requestAnimationFrame(() => this.swiffle_fit_summaries());
         if (this._embedObserver || !this.component_attributes.cardSource.startsWith("category:")) return;
         const _responsiveIframe = (src, allow = "", ratio = 56.25) => {
             const iframe = document.createElement("iframe");
@@ -2525,6 +2530,7 @@ class MyComponent extends HTMLElement {
                     maxonly: maxonly,
                     headers: "y",
                     cardSource: this.component_attributes.cardSource,
+                    rssopts: (this.component_attributes.rssFullDescription ? "d" : "") + (this.component_attributes.rssShowLinks ? "l" : ""),
                     callback: callback + "," + this.ID
                 });
                 return;
@@ -2540,6 +2546,7 @@ class MyComponent extends HTMLElement {
                     blockdata: blockdata,
                     headers: "y",
                     cardSource: this.component_attributes.cardSource,
+                    rssopts: (this.component_attributes.rssFullDescription ? "d" : "") + (this.component_attributes.rssShowLinks ? "l" : ""),
                     callback: callback + "," + this.ID
                 });
             } else {
@@ -2553,10 +2560,60 @@ class MyComponent extends HTMLElement {
                     blockdata: blockdata,
                     headers: "y",
                     cardSource: this.component_attributes.cardSource,
+                    rssopts: (this.component_attributes.rssFullDescription ? "d" : "") + (this.component_attributes.rssShowLinks ? "l" : ""),
                     callback: callback + "," + this.ID
                 });
             }
         }
+    }
+    swiffle_safe_color(c) {
+        c = String(c || "").trim();
+        return /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([0-9.,%\s\/+-]+\))$/i.test(c) ? c : "";
+    }
+    swiffle_col_class(col) {
+        const name = String(col || "").toLowerCase().replace(/^[a-z]{2,9}_(?=.)/, "");
+        const slug = name.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        return slug ? "swiffle-col-" + slug : "";
+    }
+    swiffle_fit_summaries(root) {
+        const scope = root || this.shadow;
+        if (!scope) return;
+        if (!this._swiffleSummaryObserver && typeof ResizeObserver !== "undefined") {
+            this._swiffleSummaryObserver = new ResizeObserver(entries => {
+                entries.forEach(en => {
+                    const s = en.target.querySelector(":scope > .swiffle-summary");
+                    if (s) this.swiffle_fit_summary(s);
+                });
+            });
+            if (this._listeners) this._listeners.push(() => this._swiffleSummaryObserver && this._swiffleSummaryObserver.disconnect());
+        }
+        scope.querySelectorAll(".swiffle-summary").forEach(s => {
+            this.swiffle_fit_summary(s);
+            if (this._swiffleSummaryObserver && s.parentElement && !s.parentElement._swiffleObserved) {
+                s.parentElement._swiffleObserved = true;
+                this._swiffleSummaryObserver.observe(s.parentElement);
+            }
+        });
+        if (document.fonts && document.fonts.ready && !this._swiffleFontsFit) {
+            this._swiffleFontsFit = true;
+            document.fonts.ready.then(() => this.swiffle_fit_summaries());
+        }
+    }
+    swiffle_fit_summary(s) {
+        const box = s.parentElement;
+        if (!box || !s.isConnected) return;
+        s.style.removeProperty("--swiffle-summary-lines");
+        s.style.removeProperty("max-height");
+        const cs = getComputedStyle(s);
+        let lh = parseFloat(cs.lineHeight);
+        if (!lh || isNaN(lh)) lh = (parseFloat(cs.fontSize) || 14) * 1.4;
+        const boxRect = box.getBoundingClientRect();
+        if (!boxRect.height) return;
+        const room = boxRect.bottom - (parseFloat(getComputedStyle(box).paddingBottom) || 0) - s.getBoundingClientRect().top;
+        const lines = Math.max(1, Math.floor(room / lh));
+        s.style.setProperty("--swiffle-summary-lines", lines);
+        s.style.maxHeight = lines * lh + "px";
+        s.classList.toggle("is-cut", s.scrollHeight > lines * lh + 1);
     }
     isInCrossOriginFrame() {
         if (window === window.top) return false;

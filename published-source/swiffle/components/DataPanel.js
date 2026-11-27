@@ -112,6 +112,26 @@ export default function DataPanel({
       }} value={attributes.postsUrl} />
             </PanelRow>
 
+            {attributes.postsSource === 'rss' && <>
+                    <PanelRow>
+                        <ToggleControl __next40pxDefaultSize={true} __nextHasNoMarginBottom={true} label={_swiffle_site__('Full description')} checked={!!attributes.rssFullDescription} onChange={e => setAttributes({
+          rssFullDescription: e
+        })} />
+                    </PanelRow>
+                    <PanelRow>
+                        <ToggleControl __next40pxDefaultSize={true} __nextHasNoMarginBottom={true} label={_swiffle_site__('Show links from the feed')} checked={!!attributes.rssShowLinks} onChange={e => setAttributes({
+          rssShowLinks: e
+        })} />
+                    </PanelRow>
+                    <PanelRow>
+                        <p className="components-base-control__help" style={{
+          marginTop: 0
+        }}>
+                            {_swiffle_site__('Applies to every RSS feed. Mostly useful for YouTube channels, whose descriptions are long and full of links.')}
+                        </p>
+                    </PanelRow>
+                </>}
+
             <Slot name="swiffle_slot_data_3" fillProps={{
       attributes,
       setAttributes,

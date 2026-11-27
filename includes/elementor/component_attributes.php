@@ -67,6 +67,9 @@ return [
     'cardbgcolorbutton'    => [ 'type' => 'string', 'default' => '#9555af' , 'title' => __('Button background','swiffle-grid-embed-data-anywhere') ],
     'cardftcolorbutton'    => [ 'type' => 'string', 'default' => '#ffffff' , 'title' => __('Button text','swiffle-grid-embed-data-anywhere') ],
     'cardbgcolorcomments'  => [ 'type' => 'string', 'default' => '#f3f3f3' , 'title' => __('Comments background','swiffle-grid-embed-data-anywhere') ],
+    // Empty = same as the card itself (cardbgcolor / cardftcolor).
+    'cardbgcolorback'      => [ 'type' => 'string', 'default' => '' , 'title' => __('Card back background','swiffle-grid-embed-data-anywhere') ],
+    'cardftcolorback'      => [ 'type' => 'string', 'default' => '' , 'title' => __('Card back text','swiffle-grid-embed-data-anywhere') ],
 
     // 🧠 Options
     'cardnavshow'          => [ 'type' => 'boolean', 'default' => true ],
@@ -84,6 +87,10 @@ return [
     
     'cardflowtitle'        => [ 'type' => 'string',  'default' => '' ],
     'cardsinglestyle'      => [ 'type' => 'string',  'default' => 'swiffle' ],
+    'cardbackstyle'        => [ 'type' => 'string',  'default' => 'clean' ],
+    'cardabstractend'      => [ 'type' => 'string',  'default' => 'fade' ],
+    'rssfulldescription'   => [ 'type' => 'boolean', 'default' => false ],
+    'rssshowlinks'         => [ 'type' => 'boolean', 'default' => false ],
     // Same as the control's own default and the block's: Elementor drops a
     // setting whose condition isn't met (gallery style is only shown for the
     // WordPress source), so RSS/CSV/XLSX grids fall back to this value.

@@ -154,7 +154,22 @@ $swiffleTerms = '{
             "Copy this embed code",
             "Copied",
             "Other settings",
-            "Paste this code in any HTML page. The script lines are needed only once per page."
+            "Paste this code in any HTML page. The script lines are needed only once per page.",
+            "Card back background",
+            "Card back text",
+            "Card back style",
+            "Clean",
+            "Bare",
+            "Ready to use. Colors and spacing can still be changed with your own CSS.",
+            "No styling, only the structure: start from scratch with your own CSS.",
+            "Long description ending",
+            "Fade out",
+            "Ellipsis",
+            "None",
+            "Full description",
+            "Show links from the feed",
+            "Applies to every RSS feed. Mostly useful for YouTube channels, whose descriptions are long and full of links.",
+            "Watch on YouTube"
         ]
     }
 }';

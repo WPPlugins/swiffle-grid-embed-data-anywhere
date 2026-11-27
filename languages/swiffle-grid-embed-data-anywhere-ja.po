@@ -723,3 +723,51 @@ msgid ""
 "Paste this code in any HTML page. The script lines are needed only once per "
 "page."
 msgstr "このコードを任意のHTMLページに貼り付けてください。スクリプトの行は1ページに1回だけ必要です。"
+
+msgid "Card back background"
+msgstr "カード裏面の背景"
+
+msgid "Card back text"
+msgstr "カード裏面のテキスト"
+
+msgid "Card back style"
+msgstr "カード裏面のスタイル"
+
+msgid "Clean"
+msgstr "クリーン"
+
+msgid "Bare"
+msgstr "スタイルなし"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr "すぐに使えます。色と余白は独自の CSS で変更できます。"
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr "スタイルはなく、構造のみです。独自の CSS で一から作成できます。"
+
+msgid "Long description ending"
+msgstr "長い説明文の末尾"
+
+msgid "Fade out"
+msgstr "フェードアウト"
+
+msgid "Ellipsis"
+msgstr "省略記号"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Full description"
+msgstr "説明文をすべて表示"
+
+msgid "Show links from the feed"
+msgstr "フィードのリンクを表示"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr "すべての RSS フィードに適用されます。説明文が長くリンクの多い YouTube チャンネルで特に役立ちます。"
+
+msgid "Watch on YouTube"
+msgstr "YouTube で見る"

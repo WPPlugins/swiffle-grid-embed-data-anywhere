@@ -107,6 +107,12 @@
     "cardBgColorButton": { "type": "string", "default": "#9555af" },
     "cardFtColorButton": { "type": "string", "default": "#ffffff" },
     "cardBgColorComments": { "type": "string", "default": "#f3f3f3" },
+    "cardBgColorBack": { "type": "string", "default": "" },
+    "cardFtColorBack": { "type": "string", "default": "" },
+    "cardBackStyle": { "type": "string", "default": "clean" },
+    "cardAbstractEnd": { "type": "string", "default": "fade" },
+    "rssFullDescription": { "type": "boolean", "default": false },
+    "rssShowLinks": { "type": "boolean", "default": false },
 
     "componentPath": { "type": "string", "default": "./" }
   }

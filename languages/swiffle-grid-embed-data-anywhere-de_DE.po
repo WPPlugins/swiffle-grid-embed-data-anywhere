@@ -770,3 +770,56 @@ msgid ""
 msgstr ""
 "Fügen Sie diesen Code in eine beliebige HTML-Seite ein. Die Skriptzeilen "
 "werden nur einmal pro Seite benötigt."
+
+msgid "Card back background"
+msgstr "Hintergrund der Kartenrückseite"
+
+msgid "Card back text"
+msgstr "Text der Kartenrückseite"
+
+msgid "Card back style"
+msgstr "Stil der Kartenrückseite"
+
+msgid "Clean"
+msgstr "Schlicht"
+
+msgid "Bare"
+msgstr "Roh"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr ""
+"Sofort einsatzbereit. Farben und Abstände lassen sich weiterhin mit eigenem "
+"CSS ändern."
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr ""
+"Kein Stil, nur die Struktur: Gestalten Sie alles selbst mit eigenem CSS."
+
+msgid "Long description ending"
+msgstr "Ende einer langen Beschreibung"
+
+msgid "Fade out"
+msgstr "Ausblenden"
+
+msgid "Ellipsis"
+msgstr "Auslassungspunkte"
+
+msgid "None"
+msgstr "Keine"
+
+msgid "Full description"
+msgstr "Vollständige Beschreibung"
+
+msgid "Show links from the feed"
+msgstr "Links aus dem Feed anzeigen"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr ""
+"Gilt für alle RSS-Feeds. Vor allem nützlich für YouTube-Kanäle, deren "
+"Beschreibungen lang und voller Links sind."
+
+msgid "Watch on YouTube"
+msgstr "Auf YouTube ansehen"

@@ -818,7 +818,28 @@ function DataPanel({ attributes, setAttributes, options, categories, woocategori
             });
         },
         value: attributes.postsUrl
-    })), /*#__PURE__*/ React.createElement(Slot, {
+    })), attributes.postsSource === 'rss' && /*#__PURE__*/ React.createElement(React.Fragment, null, /*#__PURE__*/ React.createElement(PanelRow, null, /*#__PURE__*/ React.createElement(ToggleControl, {
+        __next40pxDefaultSize: true,
+        __nextHasNoMarginBottom: true,
+        label: _swiffle_site__('Full description'),
+        checked: !!attributes.rssFullDescription,
+        onChange: (e)=>setAttributes({
+                rssFullDescription: e
+            })
+    })), /*#__PURE__*/ React.createElement(PanelRow, null, /*#__PURE__*/ React.createElement(ToggleControl, {
+        __next40pxDefaultSize: true,
+        __nextHasNoMarginBottom: true,
+        label: _swiffle_site__('Show links from the feed'),
+        checked: !!attributes.rssShowLinks,
+        onChange: (e)=>setAttributes({
+                rssShowLinks: e
+            })
+    })), /*#__PURE__*/ React.createElement(PanelRow, null, /*#__PURE__*/ React.createElement("p", {
+        className: "components-base-control__help",
+        style: {
+            marginTop: 0
+        }
+    }, _swiffle_site__('Applies to every RSS feed. Mostly useful for YouTube channels, whose descriptions are long and full of links.')))), /*#__PURE__*/ React.createElement(Slot, {
         name: "swiffle_slot_data_3",
         fillProps: {
             attributes,
@@ -1540,6 +1561,34 @@ function CardsPropertiesPanel({ attributes, setAttributes, isPhone, filteredOpti
             });
         },
         checked: attributes.cardAbstractShowP
+    })), /*#__PURE__*/ React.createElement(PanelRow, null, /*#__PURE__*/ React.createElement("span", {
+        style: {
+            fontWeight: '500'
+        }
+    }, _swiffle_site__('Long description ending'))), /*#__PURE__*/ React.createElement(PanelRow, null, /*#__PURE__*/ React.createElement(SelectControl, {
+        __next40pxDefaultSize: true,
+        __nextHasNoMarginBottom: true,
+        className: "both",
+        options: [
+            {
+                label: _swiffle_site__('Fade out'),
+                value: "fade"
+            },
+            {
+                label: _swiffle_site__('Ellipsis'),
+                value: "ellipsis"
+            },
+            {
+                label: _swiffle_site__('None'),
+                value: "none"
+            }
+        ],
+        onChange: (e)=>{
+            setAttributes({
+                cardAbstractEnd: e
+            });
+        },
+        value: attributes.cardAbstractEnd || 'fade'
     })), /*#__PURE__*/ React.createElement(Slot, {
         name: "swiffle_slot_cards_2",
         fillProps: {
@@ -1855,14 +1904,37 @@ function CardsPropertiesPanel({ attributes, setAttributes, isPhone, filteredOpti
             });
         },
         checked: attributes.cardNavShow
-    })), /*#__PURE__*/ React.createElement(PanelRow, {
-        className: attributes.postsSource.includes("category") ? '' : 'hidden'
-    }, /*#__PURE__*/ React.createElement("span", {
+    })), /*#__PURE__*/ React.createElement(PanelRow, null, /*#__PURE__*/ React.createElement("span", {
         style: {
             fontWeight: '700',
             borderBottom: '2px solid #D5DDE7'
         }
-    }, _swiffle_site__('Back of the card'))), /*#__PURE__*/ React.createElement(PanelRow, {
+    }, _swiffle_site__('Back of the card'))), /*#__PURE__*/ React.createElement(PanelRow, null, /*#__PURE__*/ React.createElement("span", {
+        style: {
+            fontWeight: '500'
+        }
+    }, _swiffle_site__('Card back style'))), /*#__PURE__*/ React.createElement(PanelRow, null, /*#__PURE__*/ React.createElement(SelectControl, {
+        __next40pxDefaultSize: true,
+        __nextHasNoMarginBottom: true,
+        className: "both",
+        options: [
+            {
+                label: _swiffle_site__('Clean'),
+                value: "clean"
+            },
+            {
+                label: _swiffle_site__('Bare'),
+                value: "bare"
+            }
+        ],
+        help: (attributes.cardBackStyle || 'clean') === 'bare' ? _swiffle_site__('No styling, only the structure: start from scratch with your own CSS.') : _swiffle_site__('Ready to use. Colors and spacing can still be changed with your own CSS.'),
+        onChange: (e)=>{
+            setAttributes({
+                cardBackStyle: e
+            });
+        },
+        value: attributes.cardBackStyle || 'clean'
+    })), /*#__PURE__*/ React.createElement(PanelRow, {
         className: attributes.postsSource === "category" ? '' : 'hidden'
     }, /*#__PURE__*/ React.createElement("span", {
         style: {
@@ -1948,6 +2020,20 @@ function ColorsPanel({ attributes, setAttributes }) {
         value: attributes.cardFtColor,
         onChange: (e)=>setAttributes({
                 cardFtColor: e
+            })
+    })), /*#__PURE__*/ React.createElement("div", {
+        className: "swiffle-color-item"
+    }, /*#__PURE__*/ React.createElement("span", null, _swiffle_site__('Card back background')), /*#__PURE__*/ React.createElement(ColorPalette, {
+        value: attributes.cardBgColorBack,
+        onChange: (e)=>setAttributes({
+                cardBgColorBack: e || ''
+            })
+    })), /*#__PURE__*/ React.createElement("div", {
+        className: "swiffle-color-item"
+    }, /*#__PURE__*/ React.createElement("span", null, _swiffle_site__('Card back text')), /*#__PURE__*/ React.createElement(ColorPalette, {
+        value: attributes.cardFtColorBack,
+        onChange: (e)=>setAttributes({
+                cardFtColorBack: e || ''
             })
     })), /*#__PURE__*/ React.createElement("div", {
         className: "swiffle-color-item"
@@ -2143,7 +2229,7 @@ function save() {
 }
 
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9igCL":[function(require,module,exports,__globalThis) {
-module.exports = JSON.parse("{\"$schema\":\"https://schemas.wp.org/trunk/block.json\",\"apiVersion\":3,\"name\":\"swiffle/swiffle-grid\",\"version\":\"1.8\",\"title\":\"Swiffle grid\",\"category\":\"swiffle_category\",\"description\":\"Any source. Any view. Anywhere. Swipe & flip grids powered by WordPress posts, CSV, XLSX, RSS and YouTube feeds, with OpenStreetMap maps.\",\"example\":{},\"deprecated\":[{\"attributes\":{\"datak\":{\"type\":\"string\",\"default\":\"\"}},\"save\":null}],\"supports\":{\"html\":false,\"color\":{\"text\":true,\"background\":true},\"align\":[\"center\",\"left\",\"right\",\"wide\",\"full\"],\"spacing\":{\"padding\":true,\"margin\":[\"top\",\"bottom\"]}},\"textdomain\":\"swiffle-grid-embed-data-anywhere\",\"editorScript\":\"swiffle-editor\",\"editorStyle\":\"file:./build/swiffle/index.css\",\"attributes\":{\"blockid\":{\"type\":\"string\",\"default\":\"\"},\"proxy\":{\"type\":\"string\",\"default\":\"\"},\"cardID\":{\"type\":\"string\",\"default\":\"\"},\"postsCategory\":{\"type\":\"string\",\"default\":\"*\"},\"postsUrl\":{\"type\":\"string\",\"default\":\"\"},\"postsSource\":{\"type\":\"string\",\"default\":\"category\"},\"orderby\":{\"type\":\"string\",\"default\":\"date,DESC\"},\"filtertitle\":{\"type\":\"string\",\"default\":\"\"},\"followpagefilter\":{\"type\":\"boolean\",\"default\":true},\"followurlfilter\":{\"type\":\"boolean\",\"default\":true},\"filterbtnshow\":{\"type\":\"boolean\",\"default\":true},\"shownodataerr\":{\"type\":\"boolean\",\"default\":true},\"cardgallery\":{\"type\":\"string\",\"default\":\"slide\"},\"blockDefLayout\":{\"type\":\"string\",\"default\":\"wrap\"},\"blockShowLayout\":{\"type\":\"string\",\"default\":\"row\"},\"blockDefLayoutP\":{\"type\":\"string\",\"default\":\"wrap\"},\"blockShowLayoutP\":{\"type\":\"string\",\"default\":\"swipefull\"},\"blockCardsPerPg\":{\"type\":\"string\",\"default\":\"20\"},\"blockCardsPerPgP\":{\"type\":\"string\",\"default\":\"12\"},\"blockLang\":{\"type\":\"string\",\"default\":\"wp\"},\"cardWidth\":{\"type\":\"string\",\"default\":\"300px\"},\"cardWidthP\":{\"type\":\"string\",\"default\":\"300px\"},\"cardWidthMax\":{\"type\":\"string\",\"default\":\"90vw\"},\"cardWidthMaxP\":{\"type\":\"string\",\"default\":\"90vw\"},\"cardHeight\":{\"type\":\"string\",\"default\":\"400px\"},\"cardHeightP\":{\"type\":\"string\",\"default\":\"400px\"},\"cardGap\":{\"type\":\"string\",\"default\":\"10px\"},\"cardGapP\":{\"type\":\"string\",\"default\":\"10px\"},\"cardAbstractShow\":{\"type\":\"boolean\",\"default\":true},\"cardAbstractShowP\":{\"type\":\"boolean\",\"default\":true},\"cardTitleOverPicture\":{\"type\":\"boolean\",\"default\":true},\"cardTitleOverPictureP\":{\"type\":\"boolean\",\"default\":true},\"cardClick\":{\"type\":\"string\",\"default\":\"modal/80\"},\"cardClickP\":{\"type\":\"string\",\"default\":\"flip\"},\"cardimgsize\":{\"type\":\"string\",\"default\":\"large\"},\"cardimgsizeP\":{\"type\":\"string\",\"default\":\"large\"},\"cardRadiusPxl\":{\"type\":\"string\",\"default\":\"5\"},\"cardRadiusPxlP\":{\"type\":\"string\",\"default\":\"5\"},\"cardImgPct\":{\"type\":\"string\",\"default\":\"30\"},\"cardImgPctP\":{\"type\":\"string\",\"default\":\"30\"},\"cardImgRadiusPxl\":{\"type\":\"string\",\"default\":\"0\"},\"cardImgRadiusPxlP\":{\"type\":\"string\",\"default\":\"0\"},\"cardDirection\":{\"type\":\"string\",\"default\":\"column\"},\"cardDirectionP\":{\"type\":\"string\",\"default\":\"column\"},\"cardIconShow\":{\"type\":\"boolean\",\"default\":true},\"cardIconShowP\":{\"type\":\"boolean\",\"default\":true},\"cardimgadjustin\":{\"type\":\"string\",\"default\":\"cover\"},\"cardimgadjustinP\":{\"type\":\"string\",\"default\":\"cover\"},\"cardSingleStyle\":{\"type\":\"string\",\"default\":\"swiffle\"},\"cardTitleFontSize\":{\"type\":\"string\",\"default\":\"16px\"},\"cardTitleFontSizeP\":{\"type\":\"string\",\"default\":\"16px\"},\"cardFlowTitleShow\":{\"type\":\"boolean\",\"default\":true},\"cardFlowTitle\":{\"type\":\"string\",\"default\":\"\"},\"cardNavUrl\":{\"type\":\"string\",\"default\":\"#\"},\"cardNavShow\":{\"type\":\"boolean\",\"default\":true},\"cardContentOnly\":{\"type\":\"boolean\",\"default\":false},\"blockShowComments\":{\"type\":\"boolean\",\"default\":true},\"cardBgColor\":{\"type\":\"string\",\"default\":\"#ffffff\"},\"cardFtColor\":{\"type\":\"string\",\"default\":\"#111111\"},\"cardBgColorTitle\":{\"type\":\"string\",\"default\":\"#47bcd4\"},\"cardFtColorTitle\":{\"type\":\"string\",\"default\":\"#ffffff\"},\"cardBgColorButton\":{\"type\":\"string\",\"default\":\"#9555af\"},\"cardFtColorButton\":{\"type\":\"string\",\"default\":\"#ffffff\"},\"cardBgColorComments\":{\"type\":\"string\",\"default\":\"#f3f3f3\"},\"componentPath\":{\"type\":\"string\",\"default\":\"./\"}}}");
+module.exports = JSON.parse("{\"$schema\":\"https://schemas.wp.org/trunk/block.json\",\"apiVersion\":3,\"name\":\"swiffle/swiffle-grid\",\"version\":\"1.8\",\"title\":\"Swiffle grid\",\"category\":\"swiffle_category\",\"description\":\"Any source. Any view. Anywhere. Swipe & flip grids powered by WordPress posts, CSV, XLSX, RSS and YouTube feeds, with OpenStreetMap maps.\",\"example\":{},\"deprecated\":[{\"attributes\":{\"datak\":{\"type\":\"string\",\"default\":\"\"}},\"save\":null}],\"supports\":{\"html\":false,\"color\":{\"text\":true,\"background\":true},\"align\":[\"center\",\"left\",\"right\",\"wide\",\"full\"],\"spacing\":{\"padding\":true,\"margin\":[\"top\",\"bottom\"]}},\"textdomain\":\"swiffle-grid-embed-data-anywhere\",\"editorScript\":\"swiffle-editor\",\"editorStyle\":\"file:./build/swiffle/index.css\",\"attributes\":{\"blockid\":{\"type\":\"string\",\"default\":\"\"},\"proxy\":{\"type\":\"string\",\"default\":\"\"},\"cardID\":{\"type\":\"string\",\"default\":\"\"},\"postsCategory\":{\"type\":\"string\",\"default\":\"*\"},\"postsUrl\":{\"type\":\"string\",\"default\":\"\"},\"postsSource\":{\"type\":\"string\",\"default\":\"category\"},\"orderby\":{\"type\":\"string\",\"default\":\"date,DESC\"},\"filtertitle\":{\"type\":\"string\",\"default\":\"\"},\"followpagefilter\":{\"type\":\"boolean\",\"default\":true},\"followurlfilter\":{\"type\":\"boolean\",\"default\":true},\"filterbtnshow\":{\"type\":\"boolean\",\"default\":true},\"shownodataerr\":{\"type\":\"boolean\",\"default\":true},\"cardgallery\":{\"type\":\"string\",\"default\":\"slide\"},\"blockDefLayout\":{\"type\":\"string\",\"default\":\"wrap\"},\"blockShowLayout\":{\"type\":\"string\",\"default\":\"row\"},\"blockDefLayoutP\":{\"type\":\"string\",\"default\":\"wrap\"},\"blockShowLayoutP\":{\"type\":\"string\",\"default\":\"swipefull\"},\"blockCardsPerPg\":{\"type\":\"string\",\"default\":\"20\"},\"blockCardsPerPgP\":{\"type\":\"string\",\"default\":\"12\"},\"blockLang\":{\"type\":\"string\",\"default\":\"wp\"},\"cardWidth\":{\"type\":\"string\",\"default\":\"300px\"},\"cardWidthP\":{\"type\":\"string\",\"default\":\"300px\"},\"cardWidthMax\":{\"type\":\"string\",\"default\":\"90vw\"},\"cardWidthMaxP\":{\"type\":\"string\",\"default\":\"90vw\"},\"cardHeight\":{\"type\":\"string\",\"default\":\"400px\"},\"cardHeightP\":{\"type\":\"string\",\"default\":\"400px\"},\"cardGap\":{\"type\":\"string\",\"default\":\"10px\"},\"cardGapP\":{\"type\":\"string\",\"default\":\"10px\"},\"cardAbstractShow\":{\"type\":\"boolean\",\"default\":true},\"cardAbstractShowP\":{\"type\":\"boolean\",\"default\":true},\"cardTitleOverPicture\":{\"type\":\"boolean\",\"default\":true},\"cardTitleOverPictureP\":{\"type\":\"boolean\",\"default\":true},\"cardClick\":{\"type\":\"string\",\"default\":\"modal/80\"},\"cardClickP\":{\"type\":\"string\",\"default\":\"flip\"},\"cardimgsize\":{\"type\":\"string\",\"default\":\"large\"},\"cardimgsizeP\":{\"type\":\"string\",\"default\":\"large\"},\"cardRadiusPxl\":{\"type\":\"string\",\"default\":\"5\"},\"cardRadiusPxlP\":{\"type\":\"string\",\"default\":\"5\"},\"cardImgPct\":{\"type\":\"string\",\"default\":\"30\"},\"cardImgPctP\":{\"type\":\"string\",\"default\":\"30\"},\"cardImgRadiusPxl\":{\"type\":\"string\",\"default\":\"0\"},\"cardImgRadiusPxlP\":{\"type\":\"string\",\"default\":\"0\"},\"cardDirection\":{\"type\":\"string\",\"default\":\"column\"},\"cardDirectionP\":{\"type\":\"string\",\"default\":\"column\"},\"cardIconShow\":{\"type\":\"boolean\",\"default\":true},\"cardIconShowP\":{\"type\":\"boolean\",\"default\":true},\"cardimgadjustin\":{\"type\":\"string\",\"default\":\"cover\"},\"cardimgadjustinP\":{\"type\":\"string\",\"default\":\"cover\"},\"cardSingleStyle\":{\"type\":\"string\",\"default\":\"swiffle\"},\"cardTitleFontSize\":{\"type\":\"string\",\"default\":\"16px\"},\"cardTitleFontSizeP\":{\"type\":\"string\",\"default\":\"16px\"},\"cardFlowTitleShow\":{\"type\":\"boolean\",\"default\":true},\"cardFlowTitle\":{\"type\":\"string\",\"default\":\"\"},\"cardNavUrl\":{\"type\":\"string\",\"default\":\"#\"},\"cardNavShow\":{\"type\":\"boolean\",\"default\":true},\"cardContentOnly\":{\"type\":\"boolean\",\"default\":false},\"blockShowComments\":{\"type\":\"boolean\",\"default\":true},\"cardBgColor\":{\"type\":\"string\",\"default\":\"#ffffff\"},\"cardFtColor\":{\"type\":\"string\",\"default\":\"#111111\"},\"cardBgColorTitle\":{\"type\":\"string\",\"default\":\"#47bcd4\"},\"cardFtColorTitle\":{\"type\":\"string\",\"default\":\"#ffffff\"},\"cardBgColorButton\":{\"type\":\"string\",\"default\":\"#9555af\"},\"cardFtColorButton\":{\"type\":\"string\",\"default\":\"#ffffff\"},\"cardBgColorComments\":{\"type\":\"string\",\"default\":\"#f3f3f3\"},\"cardBgColorBack\":{\"type\":\"string\",\"default\":\"\"},\"cardFtColorBack\":{\"type\":\"string\",\"default\":\"\"},\"cardBackStyle\":{\"type\":\"string\",\"default\":\"clean\"},\"cardAbstractEnd\":{\"type\":\"string\",\"default\":\"fade\"},\"rssFullDescription\":{\"type\":\"boolean\",\"default\":false},\"rssShowLinks\":{\"type\":\"boolean\",\"default\":false},\"componentPath\":{\"type\":\"string\",\"default\":\"./\"}}}");
 
 },{}]},["bIL4E"], "bIL4E", "parcelRequire5987", {})
 

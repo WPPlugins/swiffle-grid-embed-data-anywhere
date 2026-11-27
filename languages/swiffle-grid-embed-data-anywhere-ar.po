@@ -749,3 +749,55 @@ msgid ""
 msgstr ""
 "الصق هذا الرمز في أي صفحة HTML. أسطر البرنامج النصي مطلوبة مرة واحدة فقط في "
 "كل صفحة."
+
+msgid "Card back background"
+msgstr "خلفية ظهر البطاقة"
+
+msgid "Card back text"
+msgstr "نص ظهر البطاقة"
+
+msgid "Card back style"
+msgstr "نمط ظهر البطاقة"
+
+msgid "Clean"
+msgstr "نظيف"
+
+msgid "Bare"
+msgstr "بدون تنسيق"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr ""
+"جاهز للاستخدام. لا يزال بإمكانك تغيير الألوان والمسافات باستخدام CSS الخاص "
+"بك."
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr "بدون تنسيق، البنية فقط: ابدأ من الصفر باستخدام CSS الخاص بك."
+
+msgid "Long description ending"
+msgstr "نهاية الوصف الطويل"
+
+msgid "Fade out"
+msgstr "تلاشٍ تدريجي"
+
+msgid "Ellipsis"
+msgstr "علامة الحذف"
+
+msgid "None"
+msgstr "لا شيء"
+
+msgid "Full description"
+msgstr "الوصف الكامل"
+
+msgid "Show links from the feed"
+msgstr "إظهار روابط الخلاصة"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr ""
+"ينطبق على جميع خلاصات RSS. مفيد خاصةً لقنوات YouTube التي تكون أوصافها طويلة"
+" ومليئة بالروابط."
+
+msgid "Watch on YouTube"
+msgstr "شاهد على YouTube"

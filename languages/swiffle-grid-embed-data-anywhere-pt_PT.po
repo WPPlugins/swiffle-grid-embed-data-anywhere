@@ -765,3 +765,55 @@ msgid ""
 msgstr ""
 "Cole este código em qualquer página HTML. As linhas de script só são "
 "necessárias uma vez por página."
+
+msgid "Card back background"
+msgstr "Fundo do verso do cartão"
+
+msgid "Card back text"
+msgstr "Texto do verso do cartão"
+
+msgid "Card back style"
+msgstr "Estilo do verso do cartão"
+
+msgid "Clean"
+msgstr "Limpo"
+
+msgid "Bare"
+msgstr "Sem estilo"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr ""
+"Pronto a usar. As cores e os espaçamentos podem continuar a ser alterados "
+"com o seu próprio CSS."
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr "Sem estilo, apenas a estrutura: comece do zero com o seu próprio CSS."
+
+msgid "Long description ending"
+msgstr "Fim de uma descrição longa"
+
+msgid "Fade out"
+msgstr "Desvanecer"
+
+msgid "Ellipsis"
+msgstr "Reticências"
+
+msgid "None"
+msgstr "Nenhum"
+
+msgid "Full description"
+msgstr "Descrição completa"
+
+msgid "Show links from the feed"
+msgstr "Mostrar as ligações do feed"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr ""
+"Aplica-se a todos os feeds RSS. Útil sobretudo para canais do YouTube, cujas"
+" descrições são longas e cheias de ligações."
+
+msgid "Watch on YouTube"
+msgstr "Ver no YouTube"

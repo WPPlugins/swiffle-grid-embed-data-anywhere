@@ -55,7 +55,8 @@
         postsOnly: function (cfg) { return src(cfg) === 'category'; },
         pageFilter: function (cfg) { return src(cfg).indexOf('category') !== -1; },
         hidesFlowTitle: function () { return false; },
-        hasComments: function (cfg) { return src(cfg) === 'category'; }
+        hasComments: function (cfg) { return src(cfg) === 'category'; },
+        rss: function (cfg) { return src(cfg) === 'rss'; }
     };
     var showsFlowTitle = function (cfg) { return !COND.hidesFlowTitle(cfg); };
     // Option values a source does not support, per field key: { key: [function (cfg) -> [values]] }.
@@ -97,6 +98,7 @@
                 { k: 'cardtitleoverpicture', p: 'cardtitleoverpicturep', label: 'Title over the picture?', type: 'toggle' },
                 { k: 'cardtitlefontsize', p: 'cardtitlefontsizep', label: 'Title font size', suffix: ' (px/vw/vh)', type: 'text' },
                 { k: 'cardabstractshow', p: 'cardabstractshowp', label: 'Show card abstract?', type: 'toggle' },
+                { k: 'cardabstractend', label: 'Long description ending', type: 'select', opts: [['fade', 'Fade out'], ['ellipsis', 'Ellipsis'], ['none', 'None']] },
                 { k: 'cardiconshow', p: 'cardiconshowp', label: 'Show swipe icon?', type: 'toggle' },
                 { k: 'cardcontentonly', label: 'Card content only', type: 'toggle' }
             ]
@@ -126,6 +128,9 @@
         },
         {
             id: 'back', title: 'Back of the card', fields: [
+                { k: 'cardbackstyle', label: 'Card back style', type: 'select', opts: [['clean', 'Clean'], ['bare', 'Bare']] },
+                { k: 'rssfulldescription', label: 'Full description', type: 'toggle', when: cond('rss') },
+                { k: 'rssshowlinks', label: 'Show links from the feed', type: 'toggle', when: cond('rss') },
                 { k: 'cardgallery', label: 'Gallery style', type: 'select', when: isPostsOnly, opts: [['wp', 'WordPress'], ['slidefull', 'Woo'], ['slide', 'Swiffle']] },
                 { k: 'blockshowcomments', label: 'Show Comments?', type: 'toggle', when: isPosts }
             ]
@@ -136,6 +141,8 @@
                 { k: 'cardftcolortitle', label: 'Card title text', type: 'color' },
                 { k: 'cardbgcolor', label: 'Card background', type: 'color' },
                 { k: 'cardftcolor', label: 'Card text', type: 'color' },
+                { k: 'cardbgcolorback', label: 'Card back background', type: 'color' },
+                { k: 'cardftcolorback', label: 'Card back text', type: 'color' },
                 { k: 'cardbgcolorbutton', label: 'Button background', type: 'color' },
                 { k: 'cardftcolorbutton', label: 'Button text', type: 'color' },
                 { k: 'cardbgcolorcomments', label: 'Comments background', type: 'color', when: cond('hasComments') }

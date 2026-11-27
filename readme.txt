@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, google sites
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.25
+Stable tag: 1.26
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -212,6 +212,15 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.26 =
+* New: two styles for the back of the cards and the modal. Clean (the default) gives a ready-to-use layout. Bare keeps only the structure, for sites that style everything with their own CSS.
+* New: "Card back background" and "Card back text" colors, for every data source, on the back of the card or in the modal.
+* New: "Long description ending" setting for the front of the cards: fade out (the default), ellipsis or none. The text always stops on a whole line, and fades out only when it is really cut.
+* New: YouTube channel feeds show the video description on the back, without the repeated thumbnail, and a "Watch on YouTube" button.
+* New: two RSS options, "Full description" and "Show links from the feed", both off by default. Descriptions are now cut after about 300 characters, and their links are shown as plain text unless the option is on.
+* New: each text column of a CSV or Excel card gets its own class (for example swiffle-col-reference), to style it with your own CSS.
+* Fix: the author line of RSS cards no longer repeats the channel name.
+
 = 1.25 =
 * Fix: in CSV and Excel grids, a card with a value in its NAV_ column opens that address when clicked, as documented. The block's own "Navigate URL" address is now used only for cards without one.
 
@@ -308,6 +317,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.26 =
+A clean style for the back of the cards, back colors, and a choice of ending for long descriptions.
 
 = 1.25 =
 Cards with a NAV_ column link to their address again.

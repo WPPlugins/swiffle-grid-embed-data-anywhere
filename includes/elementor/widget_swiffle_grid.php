@@ -137,6 +137,27 @@ class Swiffle_Grid_Elementor_Widget extends Widget_Base {
             'condition'   => [ 'postssource' => 'rss' ],
         ]);
 
+        $this->add_control('rssfulldescription', [
+            'label'     => esc_html__( 'Full description', 'swiffle-grid-embed-data-anywhere' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => '',
+            'condition' => [ 'postssource' => 'rss' ],
+        ]);
+
+        $this->add_control('rssshowlinks', [
+            'label'     => esc_html__( 'Show links from the feed', 'swiffle-grid-embed-data-anywhere' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => '',
+            'condition' => [ 'postssource' => 'rss' ],
+        ]);
+
+        $this->add_control('rssoptions_note', [
+            'type'            => Controls_Manager::RAW_HTML,
+            'raw'             => esc_html__( 'Applies to every RSS feed. Mostly useful for YouTube channels, whose descriptions are long and full of links.', 'swiffle-grid-embed-data-anywhere' ),
+            'content_classes' => 'elementor-descriptor',
+            'condition'       => [ 'postssource' => 'rss' ],
+        ]);
+
         // CSV / CSV; / XLSX: a Media Library file. Stored as {id,url}; only
         // the file NAME is used at render time (see render()), matched
         // against the Media Library (exact basename, newest upload wins) —
@@ -466,6 +487,42 @@ class Swiffle_Grid_Elementor_Widget extends Widget_Base {
                 'default'   => 'yes',
             ]
         );
+
+        $this->add_control('cardabstractend', [
+            'label'     => esc_html__( 'Long description ending', 'swiffle-grid-embed-data-anywhere' ),
+            'type'      => Controls_Manager::SELECT,
+            'default'   => 'fade',
+            'options'   => [
+                'fade'     => __( 'Fade out', 'swiffle-grid-embed-data-anywhere' ),
+                'ellipsis' => __( 'Ellipsis', 'swiffle-grid-embed-data-anywhere' ),
+                'none'     => __( 'None', 'swiffle-grid-embed-data-anywhere' ),
+            ],
+            'condition' => [ 'postssource' => $this->cond_sources( ['category', 'rss', 'csv', 'csvs', 'xlsx'], 'group_a' ) ],
+        ]);
+
+        $this->add_control('cardbackstyle', [
+            'label'       => esc_html__( 'Card back style', 'swiffle-grid-embed-data-anywhere' ),
+            'type'        => Controls_Manager::SELECT,
+            'default'     => 'clean',
+            'options'     => [
+                'clean' => __( 'Clean', 'swiffle-grid-embed-data-anywhere' ),
+                'bare'  => __( 'Bare', 'swiffle-grid-embed-data-anywhere' ),
+            ],
+        ]);
+
+        $this->add_control('cardbackstyle_note_clean', [
+            'type'            => Controls_Manager::RAW_HTML,
+            'raw'             => esc_html__( 'Ready to use. Colors and spacing can still be changed with your own CSS.', 'swiffle-grid-embed-data-anywhere' ),
+            'content_classes' => 'elementor-descriptor',
+            'condition'       => [ 'cardbackstyle' => 'clean' ],
+        ]);
+
+        $this->add_control('cardbackstyle_note_bare', [
+            'type'            => Controls_Manager::RAW_HTML,
+            'raw'             => esc_html__( 'No styling, only the structure: start from scratch with your own CSS.', 'swiffle-grid-embed-data-anywhere' ),
+            'content_classes' => 'elementor-descriptor',
+            'condition'       => [ 'cardbackstyle' => 'bare' ],
+        ]);
 
         $this->add_control('cardiconshow', [
                 'label'     => '<div class="half-laptop">' . esc_html__( 'Show swipe icon?', 'swiffle-grid-embed-data-anywhere' ) . '</div>',

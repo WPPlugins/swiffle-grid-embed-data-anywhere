@@ -39,6 +39,21 @@ export default function ColorsPanel({
       })} />
             </div>
 
+            {}
+            <div className="swiffle-color-item">
+                <span>{_swiffle_site__('Card back background')}</span>
+                <ColorPalette value={attributes.cardBgColorBack} onChange={e => setAttributes({
+        cardBgColorBack: e || ''
+      })} />
+            </div>
+
+            <div className="swiffle-color-item">
+                <span>{_swiffle_site__('Card back text')}</span>
+                <ColorPalette value={attributes.cardFtColorBack} onChange={e => setAttributes({
+        cardFtColorBack: e || ''
+      })} />
+            </div>
+
             <div className="swiffle-color-item">
                 <span>{_swiffle_site__('Button background')}</span>
                 <ColorPalette value={attributes.cardBgColorButton} onChange={e => setAttributes({

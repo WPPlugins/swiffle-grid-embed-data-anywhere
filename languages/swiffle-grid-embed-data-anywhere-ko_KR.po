@@ -723,3 +723,51 @@ msgid ""
 "Paste this code in any HTML page. The script lines are needed only once per "
 "page."
 msgstr "이 코드를 아무 HTML 페이지에 붙여 넣으세요. 스크립트 줄은 페이지당 한 번만 필요합니다."
+
+msgid "Card back background"
+msgstr "카드 뒷면 배경"
+
+msgid "Card back text"
+msgstr "카드 뒷면 텍스트"
+
+msgid "Card back style"
+msgstr "카드 뒷면 스타일"
+
+msgid "Clean"
+msgstr "깔끔하게"
+
+msgid "Bare"
+msgstr "스타일 없음"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr "바로 사용할 수 있습니다. 색상과 여백은 직접 작성한 CSS로 변경할 수 있습니다."
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr "스타일 없이 구조만 제공합니다. 직접 작성한 CSS로 처음부터 시작하세요."
+
+msgid "Long description ending"
+msgstr "긴 설명의 끝 처리"
+
+msgid "Fade out"
+msgstr "페이드 아웃"
+
+msgid "Ellipsis"
+msgstr "말줄임표"
+
+msgid "None"
+msgstr "없음"
+
+msgid "Full description"
+msgstr "전체 설명"
+
+msgid "Show links from the feed"
+msgstr "피드의 링크 표시"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr "모든 RSS 피드에 적용됩니다. 설명이 길고 링크가 많은 YouTube 채널에 특히 유용합니다."
+
+msgid "Watch on YouTube"
+msgstr "YouTube에서 보기"

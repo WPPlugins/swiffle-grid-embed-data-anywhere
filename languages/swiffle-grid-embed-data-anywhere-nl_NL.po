@@ -764,3 +764,55 @@ msgid ""
 msgstr ""
 "Plak deze code in een willekeurige HTML-pagina. De scriptregels zijn maar "
 "één keer per pagina nodig."
+
+msgid "Card back background"
+msgstr "Achtergrond van de achterkant van de kaart"
+
+msgid "Card back text"
+msgstr "Tekst van de achterkant van de kaart"
+
+msgid "Card back style"
+msgstr "Stijl van de achterkant van de kaart"
+
+msgid "Clean"
+msgstr "Strak"
+
+msgid "Bare"
+msgstr "Kaal"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr ""
+"Klaar voor gebruik. Kleuren en witruimte kunt u nog steeds aanpassen met uw "
+"eigen CSS."
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr "Geen opmaak, alleen de structuur: begin vanaf nul met uw eigen CSS."
+
+msgid "Long description ending"
+msgstr "Einde van een lange beschrijving"
+
+msgid "Fade out"
+msgstr "Vervagen"
+
+msgid "Ellipsis"
+msgstr "Beletselteken"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Full description"
+msgstr "Volledige beschrijving"
+
+msgid "Show links from the feed"
+msgstr "Links uit de feed tonen"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr ""
+"Geldt voor elke RSS-feed. Vooral handig voor YouTube-kanalen, waarvan de "
+"beschrijvingen lang zijn en vol links staan."
+
+msgid "Watch on YouTube"
+msgstr "Bekijken op YouTube"

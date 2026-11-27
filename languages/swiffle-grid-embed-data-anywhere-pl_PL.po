@@ -762,3 +762,53 @@ msgid ""
 msgstr ""
 "Wklej ten kod na dowolnej stronie HTML. Linie skryptu są potrzebne tylko raz"
 " na stronę."
+
+msgid "Card back background"
+msgstr "Tło tyłu karty"
+
+msgid "Card back text"
+msgstr "Tekst tyłu karty"
+
+msgid "Card back style"
+msgstr "Styl tyłu karty"
+
+msgid "Clean"
+msgstr "Czysty"
+
+msgid "Bare"
+msgstr "Surowy"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr "Gotowy do użycia. Kolory i odstępy nadal można zmienić własnym CSS."
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr "Bez stylów, tylko struktura: zacznij od zera z własnym CSS."
+
+msgid "Long description ending"
+msgstr "Zakończenie długiego opisu"
+
+msgid "Fade out"
+msgstr "Zanikanie"
+
+msgid "Ellipsis"
+msgstr "Wielokropek"
+
+msgid "None"
+msgstr "Brak"
+
+msgid "Full description"
+msgstr "Pełny opis"
+
+msgid "Show links from the feed"
+msgstr "Pokaż linki z kanału"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr ""
+"Dotyczy każdego kanału RSS. Przydatne głównie dla kanałów YouTube, których "
+"opisy są długie i pełne linków."
+
+msgid "Watch on YouTube"
+msgstr "Obejrzyj w YouTube"

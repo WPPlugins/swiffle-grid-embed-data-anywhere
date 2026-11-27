@@ -764,3 +764,55 @@ msgid ""
 msgstr ""
 "Вставьте этот код на любую HTML-страницу. Строки скрипта нужны только один "
 "раз на странице."
+
+msgid "Card back background"
+msgstr "Фон обратной стороны карточки"
+
+msgid "Card back text"
+msgstr "Текст обратной стороны карточки"
+
+msgid "Card back style"
+msgstr "Стиль обратной стороны карточки"
+
+msgid "Clean"
+msgstr "Чистый"
+
+msgid "Bare"
+msgstr "Без оформления"
+
+msgid ""
+"Ready to use. Colors and spacing can still be changed with your own CSS."
+msgstr ""
+"Готово к использованию. Цвета и отступы по-прежнему можно изменить своим "
+"CSS."
+
+msgid "No styling, only the structure: start from scratch with your own CSS."
+msgstr "Без оформления, только структура: начните с нуля со своим CSS."
+
+msgid "Long description ending"
+msgstr "Окончание длинного описания"
+
+msgid "Fade out"
+msgstr "Затухание"
+
+msgid "Ellipsis"
+msgstr "Многоточие"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Full description"
+msgstr "Полное описание"
+
+msgid "Show links from the feed"
+msgstr "Показывать ссылки из ленты"
+
+msgid ""
+"Applies to every RSS feed. Mostly useful for YouTube channels, whose "
+"descriptions are long and full of links."
+msgstr ""
+"Действует для всех RSS-лент. Особенно полезно для каналов YouTube, у которых"
+" длинные описания с множеством ссылок."
+
+msgid "Watch on YouTube"
+msgstr "Смотреть на YouTube"
