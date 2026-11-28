@@ -1587,6 +1587,12 @@ iframe[src*="youtube.com/embed"] {
     contain-intrinsic-width: calc(var(--swiffle-cardWidth, 300px) + 10px);
     contain-intrinsic-height: calc(var(--swiffle-cardHeight, 400px) + 10px);
 }
+/* Row (line) layout: cards must keep their width. Without this, flex lets the
+   off-screen cards shrink to 0 (their reserved size is only a minimum hint),
+   so the scroll width grows while scrolling and the scrollbar jumps. */
+.swiffle-card-container.auto-overflow-scroll .swiffle-card {
+    flex-shrink: 0;
+}
 /* Swipe: cards waiting in the pile are parked 200vh below the stack (inline
    transform). Nothing clips them, so on a page that goes on under the grid
    they showed up further down, on top of the content (the "more" card first,
