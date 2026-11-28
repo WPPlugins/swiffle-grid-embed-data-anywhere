@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, google sites
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.26
+Stable tag: 1.27
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -212,6 +212,10 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.27 =
+* Fix: the settings bar under a grid shows the newer settings (card back style and colors, long description ending, RSS options) even in an embed code copied before they existed.
+* Fix: the card back colors use a color picker in the settings bar. Left empty, they keep the colors of the card.
+
 = 1.26 =
 * New: two styles for the back of the cards and the modal. Clean (the default) gives a ready-to-use layout. Bare keeps only the structure, for sites that style everything with their own CSS.
 * New: "Card back background" and "Card back text" colors, for every data source, on the back of the card or in the modal.
@@ -317,6 +321,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.27 =
+The settings bar shows the newer settings in embed codes copied before them.
 
 = 1.26 =
 A clean style for the back of the cards, back colors, and a choice of ending for long descriptions.

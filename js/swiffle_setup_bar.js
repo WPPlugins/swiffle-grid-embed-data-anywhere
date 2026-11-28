@@ -98,7 +98,7 @@
                 { k: 'cardtitleoverpicture', p: 'cardtitleoverpicturep', label: 'Title over the picture?', type: 'toggle' },
                 { k: 'cardtitlefontsize', p: 'cardtitlefontsizep', label: 'Title font size', suffix: ' (px/vw/vh)', type: 'text' },
                 { k: 'cardabstractshow', p: 'cardabstractshowp', label: 'Show card abstract?', type: 'toggle' },
-                { k: 'cardabstractend', label: 'Long description ending', type: 'select', opts: [['fade', 'Fade out'], ['ellipsis', 'Ellipsis'], ['none', 'None']] },
+                { k: 'cardabstractend', label: 'Long description ending', type: 'select', def: 'fade', opts: [['fade', 'Fade out'], ['ellipsis', 'Ellipsis'], ['none', 'None']] },
                 { k: 'cardiconshow', p: 'cardiconshowp', label: 'Show swipe icon?', type: 'toggle' },
                 { k: 'cardcontentonly', label: 'Card content only', type: 'toggle' }
             ]
@@ -128,9 +128,9 @@
         },
         {
             id: 'back', title: 'Back of the card', fields: [
-                { k: 'cardbackstyle', label: 'Card back style', type: 'select', opts: [['clean', 'Clean'], ['bare', 'Bare']] },
-                { k: 'rssfulldescription', label: 'Full description', type: 'toggle', when: cond('rss') },
-                { k: 'rssshowlinks', label: 'Show links from the feed', type: 'toggle', when: cond('rss') },
+                { k: 'cardbackstyle', label: 'Card back style', type: 'select', def: 'clean', opts: [['clean', 'Clean'], ['bare', 'Bare']] },
+                { k: 'rssfulldescription', label: 'Full description', type: 'toggle', def: 'false', when: cond('rss') },
+                { k: 'rssshowlinks', label: 'Show links from the feed', type: 'toggle', def: 'false', when: cond('rss') },
                 { k: 'cardgallery', label: 'Gallery style', type: 'select', when: isPostsOnly, opts: [['wp', 'WordPress'], ['slidefull', 'Woo'], ['slide', 'Swiffle']] },
                 { k: 'blockshowcomments', label: 'Show Comments?', type: 'toggle', when: isPosts }
             ]
@@ -141,8 +141,8 @@
                 { k: 'cardftcolortitle', label: 'Card title text', type: 'color' },
                 { k: 'cardbgcolor', label: 'Card background', type: 'color' },
                 { k: 'cardftcolor', label: 'Card text', type: 'color' },
-                { k: 'cardbgcolorback', label: 'Card back background', type: 'color' },
-                { k: 'cardftcolorback', label: 'Card back text', type: 'color' },
+                { k: 'cardbgcolorback', label: 'Card back background', type: 'color', def: '', fallback: 'cardbgcolor' },
+                { k: 'cardftcolorback', label: 'Card back text', type: 'color', def: '', fallback: 'cardftcolor' },
                 { k: 'cardbgcolorbutton', label: 'Button background', type: 'color' },
                 { k: 'cardftcolorbutton', label: 'Button text', type: 'color' },
                 { k: 'cardbgcolorcomments', label: 'Comments background', type: 'color', when: cond('hasComments') }
@@ -381,7 +381,7 @@
         var known = knownKeys();
         GROUPS.forEach(function (g, gi) {
             var fields = g.fields.filter(function (f) {
-                return LOCKED.indexOf(f.k) === -1 && (!f.when || f.when(self.cfg)) && (f.k in self.cfg || (f.p && f.p in self.cfg) || f.always);
+                return LOCKED.indexOf(f.k) === -1 && (!f.when || f.when(self.cfg)) && (f.k in self.cfg || (f.p && f.p in self.cfg) || f.always || 'def' in f);
             });
             if (!fields.length) return;
             var det = document.createElement('details');
@@ -443,7 +443,8 @@
     SetupBar.prototype.field = function (f) {
         var self = this;
         var key = this.keyFor(f);
-        var val = key in this.cfg ? String(this.cfg[key]) : '';
+        // A field with a default (def) is also shown for an embed code made before that setting existed.
+        var val = key in this.cfg ? String(this.cfg[key]) : ('def' in f ? String(f.def) : '');
         var label = f.raw ? f.label : this.t(f.label) + (f.suffix || '');
         var wrap = el('label', 'f' + (f.type === 'toggle' ? ' toggle' : ''));
         var span = document.createElement('span');
@@ -491,14 +492,17 @@
             row.appendChild(input);
             row.appendChild(out);
             wrap.appendChild(row);
-        } else if (f.type === 'color' && /^#[0-9a-f]{6}$/i.test(val)) {
+        } else if (f.type === 'color' && (/^#[0-9a-f]{6}$/i.test(val) || val === '')) {
+            // Empty = no color of its own (e.g. same as the card): the picker starts from the fallback color.
+            var fb = f.fallback && /^#[0-9a-f]{6}$/i.test(String(this.cfg[f.fallback] || '')) ? String(this.cfg[f.fallback]) : '#ffffff';
             var row2 = el('span', 'row');
             input = document.createElement('input');
             input.type = 'color';
-            input.value = val;
+            input.value = val || fb;
             var txt = document.createElement('input');
             txt.type = 'text';
             txt.value = val;
+            if (!val) txt.placeholder = fb;
             input.addEventListener('input', function () { txt.value = input.value; self.setValue(f, input.value); });
             txt.addEventListener('input', function () {
                 if (/^#[0-9a-f]{6}$/i.test(txt.value)) input.value = txt.value;
