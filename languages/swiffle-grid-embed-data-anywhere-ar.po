@@ -801,3 +801,59 @@ msgstr ""
 
 msgid "Watch on YouTube"
 msgstr "شاهد على YouTube"
+
+#, php-format
+msgid "URLs allowed to embed (%d)"
+msgstr "عناوين URL المسموح لها بالتضمين (%d)"
+
+#, php-format
+msgid "%1$d of %2$d shown"
+msgstr "عرض %1$d من %2$d"
+
+msgid "No address matches this filter."
+msgstr "لا يوجد عنوان يطابق هذا المرشّح."
+
+msgid "No address yet. Add the first site allowed to show your grids."
+msgstr "لا توجد عناوين بعد. أضف أول موقع مسموح له بعرض شبكاتك."
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Nothing allowed"
+msgstr "لا شيء مسموح"
+
+msgid "Remove this address from the list?"
+msgstr "هل تريد إزالة هذا العنوان من القائمة؟"
+
+msgid "This address is already in the list."
+msgstr "هذا العنوان موجود بالفعل في القائمة."
+
+msgid "Enter a full address starting with https:// or http://."
+msgstr "أدخل عنوانًا كاملًا يبدأ بـ https:// أو http://."
+
+msgid "Saved."
+msgstr "تم الحفظ."
+
+msgid "Removed."
+msgstr "تمت الإزالة."
+
+msgid "The change could not be saved. Reload the page and try again."
+msgstr "تعذّر حفظ التغيير. أعد تحميل الصفحة وحاول مرة أخرى."
+
+msgid "Filter the list"
+msgstr "تصفية القائمة"
+
+msgid "JavaScript is needed to change this list."
+msgstr "يلزم JavaScript لتغيير هذه القائمة."
+
+msgid "Save this site"
+msgstr "حفظ هذا الموقع"
+
+msgid "Site saved."
+msgstr "تم حفظ الموقع."
+
+msgid "Each site is saved as soon as you click Save this site."
+msgstr "يُحفظ كل موقع بمجرد النقر على «حفظ هذا الموقع»."

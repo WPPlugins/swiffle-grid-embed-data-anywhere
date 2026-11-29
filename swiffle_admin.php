@@ -20,6 +20,8 @@ class Swiffle_Admin {
         add_action('admin_menu',             [$this, 'swiffle_adm_add_admin_menu']);
         add_action('admin_init',             [$this, 'swiffle_adm_register_settings']);
         add_action('admin_enqueue_scripts',  [$this, 'swiffle_adm_enqueue_admin_script']);
+        add_action('wp_ajax_swiffle_sites_save',   [$this, 'swiffle_adm_ajax_sites_save']);
+        add_action('wp_ajax_swiffle_sites_remove', [$this, 'swiffle_adm_ajax_sites_remove']);
     }
 
     public static function get_instance() {
@@ -48,89 +50,11 @@ class Swiffle_Admin {
     // ─── Settings registration ─────────────────────────────────────
 
     public function swiffle_adm_register_settings() {
-        // Base settings
-        register_setting(
-            'swiffle_adm_options_group',
-            'swiffle_remote_url',
-            [
-                'type'              => 'string',
-                'sanitize_callback' => function ($input) {
-                    // The settings page renders one row per URL, each row
-                    // submitting `swiffle_remote_url[<row_key>][url]` and
-                    // `swiffle_remote_url[<row_key>][scope][]` together —
-                    // row_key is an arbitrary, JS-assigned string, so rows
-                    // can be added/removed freely without needing to stay
-                    // sequential.
-                    //
-                    // Each entry is stored as a comma-separated list, with
-                    // an optional explicit source scope appended per entry
-                    // as "~LETTERS" (e.g. "https://example.com/~AX"
-                    // authorizes only Articles + XLSX for that URL remotely
-                    // — see swiffle_scope_letter_for_source() in
-                    // class_swiffle_api_core.php for what each letter maps
-                    // to). No "~" at all means nothing is authorized
-                    // remotely for that entry.
-                    $allowed_letters = array_keys( apply_filters( 'swiffle_scope_options', [
-                        'A' => '', 'X' => '', 'C' => '', 'R' => '',
-                    ] ) );
-
-                    // WordPress core runs a registered sanitize_callback
-                    // TWICE per save: once explicitly in options.php, then
-                    // again inside update_option()'s own internal
-                    // sanitize_option() call — the second time around,
-                    // $input is this very function's OWN previously
-                    // sanitized string output rather than the raw posted
-                    // array. Normalize both possible shapes into the same
-                    // [url, scope[]] row format up front, then validate
-                    // every row identically regardless of where it came
-                    // from — a direct update_option() call with an
-                    // attacker-controlled string must be re-validated
-                    // exactly like the array case, never assumed
-                    // already-safe just because it's a string.
-                    $rows = [];
-                    if (is_array($input)) {
-                        foreach ($input as $row) {
-                            if (!is_array($row)) {
-                                continue;
-                            }
-                            $rows[] = [
-                                'url'   => (string) ($row['url'] ?? ''),
-                                'scope' => (isset($row['scope']) && is_array($row['scope'])) ? $row['scope'] : [],
-                            ];
-                        }
-                    } elseif (is_string($input)) {
-                        foreach (explode(',', $input) as $entry) {
-                            $entry = trim($entry);
-                            if ($entry === '') {
-                                continue;
-                            }
-                            $parts = explode('~', $entry, 2);
-                            $rows[] = [
-                                'url'   => $parts[0],
-                                'scope' => isset($parts[1]) ? str_split($parts[1]) : [],
-                            ];
-                        }
-                    }
-
-                    $clean_urls = [];
-                    foreach ($rows as $row) {
-                        $url = esc_url_raw(trim($row['url']), ['http', 'https']);
-                        if ($url === '') {
-                            continue;
-                        }
-                        $scope = '';
-                        foreach ($row['scope'] as $letter) {
-                            $letter = sanitize_text_field($letter);
-                            if (in_array($letter, $allowed_letters, true) && strpos($scope, $letter) === false) {
-                                $scope .= $letter;
-                            }
-                        }
-                        $clean_urls[] = $url . ($scope !== '' ? '~' . $scope : '');
-                    }
-                    return implode(',', $clean_urls);
-                }
-            ]
-        );
+        // The allow list (swiffle_allowed_sites) is NOT a registered
+        // setting of this group on purpose: options.php empties every
+        // registered option missing from the posted form, so saving the
+        // other settings of the page would wipe it. Each site is saved on
+        // its own instead (swiffle_adm_ajax_sites_save()).
 
         register_setting('swiffle_adm_options_group', 'swiffle_adm_block_api_v3', [
             'type'              => 'string',
@@ -169,26 +93,111 @@ class Swiffle_Admin {
             SWIFFLE_PLUGIN_VERSION,
             true
         );
+        wp_add_inline_script(
+            'swiffle_adm_remote_urls',
+            'var SwiffleAdmSites = ' . wp_json_encode([
+                'ajaxUrl' => admin_url('admin-ajax.php'),
+                'nonce'   => wp_create_nonce('swiffle_sites'),
+                'sites'   => Swiffle_Utilities::allowed_sites(),
+                'letters' => $this->swiffle_adm_scope_labels(),
+                'i18n'    => [
+                    /* translators: %d: number of addresses in the list */
+                    'title'      => __('URLs allowed to embed (%d)', 'swiffle-grid-embed-data-anywhere'),
+                    /* translators: 1: number of addresses shown, 2: number of addresses in the list */
+                    'shown'      => __('%1$d of %2$d shown', 'swiffle-grid-embed-data-anywhere'),
+                    'noMatch'    => __('No address matches this filter.', 'swiffle-grid-embed-data-anywhere'),
+                    'empty'      => __('No address yet. Add the first site allowed to show your grids.', 'swiffle-grid-embed-data-anywhere'),
+                    'edit'       => __('Edit', 'swiffle-grid-embed-data-anywhere'),
+                    'remove'     => __('Remove', 'swiffle-grid-embed-data-anywhere'),
+                    'save'       => __('Save this site', 'swiffle-grid-embed-data-anywhere'),
+                    'cancel'     => __('Cancel', 'swiffle-grid-embed-data-anywhere'),
+                    'sources'    => __('Allowed sources', 'swiffle-grid-embed-data-anywhere'),
+                    'sourcesTip' => __('Only checked sources are exposed to this URL remotely. Leaving all unchecked authorizes nothing.', 'swiffle-grid-embed-data-anywhere'),
+                    'noSource'   => __('Nothing allowed', 'swiffle-grid-embed-data-anywhere'),
+                    'star'       => __('This address contains "*": every page of every site whose address matches it can show your grids, not only yours. Use "*" only for a host that changes its own address on each load (Google Sites), never for a domain shared by several owners.', 'swiffle-grid-embed-data-anywhere'),
+                    'confirmDel' => __('Remove this address from the list?', 'swiffle-grid-embed-data-anywhere'),
+                    'exists'     => __('This address is already in the list.', 'swiffle-grid-embed-data-anywhere'),
+                    'invalid'    => __('Enter a full address starting with https:// or http://.', 'swiffle-grid-embed-data-anywhere'),
+                    'saved'      => __('Site saved.', 'swiffle-grid-embed-data-anywhere'),
+                    'removed'    => __('Removed.', 'swiffle-grid-embed-data-anywhere'),
+                    'failed'     => __('The change could not be saved. Reload the page and try again.', 'swiffle-grid-embed-data-anywhere'),
+                ],
+            ]) . ';',
+            'before'
+        );
         wp_enqueue_style('swiffle_adm_css', SWIFFLE_CLI_CS_DIR . 'swiffle_adm.css', [], SWIFFLE_PLUGIN_VERSION);
     }
 
-    // ─── Settings page rendering ───────────────────────────────────
+    // ─── Allow list: labels and AJAX saving ────────────────────────
 
-    public function swiffle_adm_settings_page() {
-        $stored_urls = get_option('swiffle_remote_url', '');
-        $urls_array  = array_filter(array_map('trim', explode(',', $stored_urls)));
-
-        // Scope letter → label mapping for the per-URL "allowed sources"
-        // checkboxes. Lists the data sources this plugin serves; the
-        // 'swiffle_scope_options' filter lets additional code add more.
-        // Keep the letters in sync with swiffle_scope_letter_for_source()
-        // in class_swiffle_api_core.php.
-        $swiffle_scope_options = apply_filters('swiffle_scope_options', [
+    /**
+     * Scope letter → label for the per-URL "allowed sources" checkboxes.
+     * The 'swiffle_scope_options' filter lets additional code add more.
+     * Keep the letters in sync with swiffle_scope_letter_for_source() in
+     * class_swiffle_api_core.php.
+     */
+    private function swiffle_adm_scope_labels() {
+        return apply_filters('swiffle_scope_options', [
             'A' => __('Articles', 'swiffle-grid-embed-data-anywhere'),
             'X' => __('XLSX files', 'swiffle-grid-embed-data-anywhere'),
             'C' => __('CSV files', 'swiffle-grid-embed-data-anywhere'),
             'R' => __('RSS feeds', 'swiffle-grid-embed-data-anywhere'),
         ]);
+    }
+
+    private function swiffle_adm_sites_deny() {
+        wp_send_json_error(['code' => 'denied'], 403);
+    }
+
+    /**
+     * Add one site, or change one ('original' = its address before the
+     * change). Answers with the whole updated list.
+     */
+    public function swiffle_adm_ajax_sites_save() {
+        if (!check_ajax_referer('swiffle_sites', 'nonce', false) || !current_user_can('manage_options')) {
+            $this->swiffle_adm_sites_deny();
+        }
+        $url      = isset($_POST['url']) ? sanitize_text_field(wp_unslash($_POST['url'])) : '';
+        $original = isset($_POST['original']) ? sanitize_text_field(wp_unslash($_POST['original'])) : '';
+        $scope    = isset($_POST['scope']) && is_array($_POST['scope'])
+            ? array_map('sanitize_text_field', wp_unslash($_POST['scope']))
+            : [];
+        $site = Swiffle_Utilities::clean_site($url, $scope);
+        if ($site === null || !preg_match('#^https?://[^/\s]+#i', $site['url'])) {
+            wp_send_json_error(['code' => 'invalid']);
+        }
+        $sites = Swiffle_Utilities::allowed_sites();
+        $index = null;
+        foreach ($sites as $i => $s) {
+            if ($original !== '' && Swiffle_Utilities::same_site_url($s['url'], $original)) {
+                $index = $i;
+            } elseif (Swiffle_Utilities::same_site_url($s['url'], $site['url'])) {
+                wp_send_json_error(['code' => 'exists', 'url' => $s['url']]);
+            }
+        }
+        if ($index === null) {
+            array_unshift($sites, $site);
+        } else {
+            $sites[$index] = $site;
+        }
+        wp_send_json_success(['sites' => Swiffle_Utilities::save_allowed_sites($sites), 'url' => $site['url']]);
+    }
+
+    public function swiffle_adm_ajax_sites_remove() {
+        if (!check_ajax_referer('swiffle_sites', 'nonce', false) || !current_user_can('manage_options')) {
+            $this->swiffle_adm_sites_deny();
+        }
+        $url   = isset($_POST['url']) ? sanitize_text_field(wp_unslash($_POST['url'])) : '';
+        $sites = array_values(array_filter(Swiffle_Utilities::allowed_sites(), function ($s) use ($url) {
+            return !Swiffle_Utilities::same_site_url($s['url'], $url);
+        }));
+        wp_send_json_success(['sites' => Swiffle_Utilities::save_allowed_sites($sites)]);
+    }
+
+    // ─── Settings page rendering ───────────────────────────────────
+
+    public function swiffle_adm_settings_page() {
+        $swiffle_sites = Swiffle_Utilities::allowed_sites();
 
         ?>
         <div class="wrap">
@@ -256,61 +265,24 @@ class Swiffle_Admin {
                     <tr>
                         <th scope="row"><?php echo esc_html__('URLs allowed to embed', 'swiffle-grid-embed-data-anywhere'); ?> :</th>
                         <td>
-                            <p class="description"><?php echo esc_html__('The URLs allowed to integrate Swiffle blocks remotely from this server.', 'swiffle-grid-embed-data-anywhere'); ?></p>
-                            <div id="swiffle-remote-url-rows">
-                                <?php
-                                $row_index = 0;
-                                $row_entries = !empty($urls_array) ? array_values($urls_array) : [''];
-                                foreach ($row_entries as $row_entry):
-                                    $row_tilde = strrpos($row_entry, '~');
-                                    $row_url   = $row_tilde !== false ? substr($row_entry, 0, $row_tilde) : $row_entry;
-                                    $row_scope = $row_tilde !== false ? substr($row_entry, $row_tilde + 1) : '';
-                                    $row_key   = 'r' . $row_index;
-                                    $row_index++;
-                                ?>
-                                <div class="swiffle-remote-url-row" style="margin-bottom:14px;padding:10px 12px;background:#f6f7f7;border-radius:4px;">
-                                    <div style="display:flex;gap:8px;align-items:center;">
-                                        <input type="url" name="swiffle_remote_url[<?php echo esc_attr($row_key); ?>][url]"
-                                            value="<?php echo esc_attr($row_url); ?>"
-                                            style="width:90%;max-width:480px;" placeholder="https://..." />
-                                        <button type="button" class="button swiffle-remove-url-row"><?php echo esc_html__('Remove', 'swiffle-grid-embed-data-anywhere'); ?></button>
-                                    </div>
-                                    <?php if (strpos($row_url, '*') !== false): ?>
-                                        <p class="description" style="color:#b32d2e;margin-top:6px;"><?php echo esc_html__('This address contains "*": every page of every site whose address matches it can show your grids, not only yours. Use "*" only for a host that changes its own address on each load (Google Sites), never for a domain shared by several owners.', 'swiffle-grid-embed-data-anywhere'); ?></p>
-                                    <?php endif; ?>
-                                    <fieldset style="margin-top:8px;">
-                                        <legend style="font-weight:600;margin-bottom:4px;"><?php echo esc_html__('Allowed sources', 'swiffle-grid-embed-data-anywhere'); ?></legend>
-                                        <?php foreach ($swiffle_scope_options as $letter => $label): ?>
-                                            <label style="display:inline-block;margin-right:14px;">
-                                                <input type="checkbox" name="swiffle_remote_url[<?php echo esc_attr($row_key); ?>][scope][]" value="<?php echo esc_attr($letter); ?>"
-                                                    <?php checked(strpos($row_scope, $letter) !== false); ?> />
-                                                <?php echo esc_html($label); ?>
-                                            </label>
-                                        <?php endforeach; ?>
-                                        <p class="description"><?php echo esc_html__('Only checked sources are exposed to this URL remotely. Leaving all unchecked authorizes nothing.', 'swiffle-grid-embed-data-anywhere'); ?></p>
-                                    </fieldset>
+                            <details id="swiffle-allowed-sites" class="swiffle-sites"<?php echo empty($swiffle_sites) ? ' open' : ''; ?>>
+                                <summary class="swiffle-sites-summary"><?php
+                                    /* translators: %d: number of addresses in the list */
+                                    echo esc_html(sprintf(__('URLs allowed to embed (%d)', 'swiffle-grid-embed-data-anywhere'), count($swiffle_sites)));
+                                ?></summary>
+                                <p class="description"><?php echo esc_html__('The URLs allowed to integrate Swiffle blocks remotely from this server.', 'swiffle-grid-embed-data-anywhere'); ?></p>
+                                <p class="description"><?php echo esc_html__('Each site is saved as soon as you click Save this site.', 'swiffle-grid-embed-data-anywhere'); ?></p>
+                                <div class="swiffle-sites-bar">
+                                    <input type="search" id="swiffle-sites-filter" class="regular-text" autocomplete="off"
+                                        placeholder="<?php echo esc_attr__('Filter the list', 'swiffle-grid-embed-data-anywhere'); ?>"
+                                        aria-label="<?php echo esc_attr__('Filter the list', 'swiffle-grid-embed-data-anywhere'); ?>" />
+                                    <button type="button" class="button" id="swiffle-sites-add"><?php echo esc_html__('+ Add another URL', 'swiffle-grid-embed-data-anywhere'); ?></button>
                                 </div>
-                                <?php endforeach; ?>
-                            </div>
-                            <template id="swiffle-remote-url-row-template">
-                                <div class="swiffle-remote-url-row" style="margin-bottom:14px;padding:10px 12px;background:#f6f7f7;border-radius:4px;">
-                                    <div style="display:flex;gap:8px;align-items:center;">
-                                        <input type="url" data-name-template="swiffle_remote_url[%KEY%][url]"
-                                            style="width:90%;max-width:480px;" placeholder="https://..." />
-                                        <button type="button" class="button swiffle-remove-url-row"><?php echo esc_html__('Remove', 'swiffle-grid-embed-data-anywhere'); ?></button>
-                                    </div>
-                                    <fieldset style="margin-top:8px;">
-                                        <legend style="font-weight:600;margin-bottom:4px;"><?php echo esc_html__('Allowed sources', 'swiffle-grid-embed-data-anywhere'); ?></legend>
-                                        <?php foreach ($swiffle_scope_options as $letter => $label): ?>
-                                            <label style="display:inline-block;margin-right:14px;">
-                                                <input type="checkbox" data-name-template="swiffle_remote_url[%KEY%][scope][]" value="<?php echo esc_attr($letter); ?>" />
-                                                <?php echo esc_html($label); ?>
-                                            </label>
-                                        <?php endforeach; ?>
-                                    </fieldset>
-                                </div>
-                            </template>
-                            <button type="button" class="button" id="swiffle-add-url-row" style="margin-top:8px;"><?php echo esc_html__('+ Add another URL', 'swiffle-grid-embed-data-anywhere'); ?></button>
+                                <p class="swiffle-sites-count" id="swiffle-sites-count" aria-live="polite"></p>
+                                <div class="swiffle-sites-list" id="swiffle-sites-list"></div>
+                                <p class="swiffle-sites-msg" id="swiffle-sites-msg" role="status" aria-live="polite"></p>
+                                <noscript><p><?php echo esc_html__('JavaScript is needed to change this list.', 'swiffle-grid-embed-data-anywhere'); ?></p></noscript>
+                            </details>
                         </td>
                     </tr>
 

@@ -90,13 +90,21 @@ class Swiffle_Handler_Get_Intl {
         // 4) Add data to system
         // The client compares this against its own "origin + pathname" (no
         // scope suffix) to decide whether the current page is an authorized
-        // remote embed site. Same helper used by class_swiffle_api_core.php's
-        // origin-authorization gate, so this list always matches what the
-        // server will actually authorize.
-        $intl['sx_internal'] = array_values(array_map(
-            function ($entry) { return Swiffle_Utilities::parse_whitelist_entry($entry)['url']; },
-            Swiffle_Utilities::allowed_remote_entries()
-        ));
+        // remote embed site. Only the entries that concern the asking page
+        // are sent (same matching rule as class_swiffle_api_core.php's
+        // gate), never the whole list: a visitor must not be able to read
+        // the other sites this one works with. A page of this same site
+        // needs none (the client does not look it up there).
+        $sx_page   = ( $jreq && isset($jreq->replyto) && is_string($jreq->replyto) ) ? $jreq->replyto : '';
+        $sx_host   = wp_parse_url($sx_page)['host'] ?? '';
+        $sx_self   = isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) : '';
+        $sx_editor = $jreq && isset($jreq->iseditor) && $jreq->iseditor === 'y';
+        $intl['sx_internal'] = ( $sx_page === '' || $sx_host === $sx_self )
+            ? []
+            : array_values(array_map(
+                function ($site) { return $site['url']; },
+                Swiffle_Utilities::allowed_sites_for_page($sx_page, $sx_editor)
+            ));
         $intl['gl_version'] = SWIFFLE_PLUGIN_VERSION;
 
         // WooCommerce ON/OFF

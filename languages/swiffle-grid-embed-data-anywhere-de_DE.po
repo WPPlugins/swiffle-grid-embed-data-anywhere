@@ -823,3 +823,66 @@ msgstr ""
 
 msgid "Watch on YouTube"
 msgstr "Auf YouTube ansehen"
+
+#, php-format
+msgid "URLs allowed to embed (%d)"
+msgstr "URLs, die eingebettet werden dürfen (%d)"
+
+#, php-format
+msgid "%1$d of %2$d shown"
+msgstr "%1$d von %2$d angezeigt"
+
+msgid "No address matches this filter."
+msgstr "Keine Adresse passt zu diesem Filter."
+
+msgid "No address yet. Add the first site allowed to show your grids."
+msgstr ""
+"Noch keine Adresse. Füge die erste Website hinzu, die deine Grids anzeigen "
+"darf."
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Nothing allowed"
+msgstr "Nichts erlaubt"
+
+msgid "Remove this address from the list?"
+msgstr "Diese Adresse aus der Liste entfernen?"
+
+msgid "This address is already in the list."
+msgstr "Diese Adresse ist bereits in der Liste."
+
+msgid "Enter a full address starting with https:// or http://."
+msgstr ""
+"Gib eine vollständige Adresse ein, die mit https:// oder http:// beginnt."
+
+msgid "Saved."
+msgstr "Gespeichert."
+
+msgid "Removed."
+msgstr "Entfernt."
+
+msgid "The change could not be saved. Reload the page and try again."
+msgstr ""
+"Die Änderung konnte nicht gespeichert werden. Lade die Seite neu und "
+"versuche es erneut."
+
+msgid "Filter the list"
+msgstr "Liste filtern"
+
+msgid "JavaScript is needed to change this list."
+msgstr "Zum Ändern dieser Liste wird JavaScript benötigt."
+
+msgid "Save this site"
+msgstr "Diese Website speichern"
+
+msgid "Site saved."
+msgstr "Website gespeichert."
+
+msgid "Each site is saved as soon as you click Save this site."
+msgstr ""
+"Jede Website wird gespeichert, sobald du auf „Diese Website speichern“ "
+"klickst."

@@ -771,3 +771,59 @@ msgstr "すべての RSS フィードに適用されます。説明文が長く�
 
 msgid "Watch on YouTube"
 msgstr "YouTube で見る"
+
+#, php-format
+msgid "URLs allowed to embed (%d)"
+msgstr "埋め込みを許可するURL (%d)"
+
+#, php-format
+msgid "%1$d of %2$d shown"
+msgstr "%2$d件中%1$d件を表示"
+
+msgid "No address matches this filter."
+msgstr "このフィルターに一致するアドレスはありません。"
+
+msgid "No address yet. Add the first site allowed to show your grids."
+msgstr "まだアドレスがありません。グリッドの表示を許可する最初のサイトを追加してください。"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Nothing allowed"
+msgstr "許可なし"
+
+msgid "Remove this address from the list?"
+msgstr "このアドレスをリストから削除しますか？"
+
+msgid "This address is already in the list."
+msgstr "このアドレスはすでにリストにあります。"
+
+msgid "Enter a full address starting with https:// or http://."
+msgstr "https:// または http:// で始まる完全なアドレスを入力してください。"
+
+msgid "Saved."
+msgstr "保存しました。"
+
+msgid "Removed."
+msgstr "削除しました。"
+
+msgid "The change could not be saved. Reload the page and try again."
+msgstr "変更を保存できませんでした。ページを再読み込みして、もう一度お試しください。"
+
+msgid "Filter the list"
+msgstr "リストを絞り込む"
+
+msgid "JavaScript is needed to change this list."
+msgstr "このリストを変更するには JavaScript が必要です。"
+
+msgid "Save this site"
+msgstr "このサイトを保存"
+
+msgid "Site saved."
+msgstr "サイトを保存しました。"
+
+msgid "Each site is saved as soon as you click Save this site."
+msgstr "「このサイトを保存」をクリックすると、各サイトはすぐに保存されます。"

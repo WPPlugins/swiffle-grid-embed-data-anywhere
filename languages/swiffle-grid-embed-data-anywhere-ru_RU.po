@@ -816,3 +816,62 @@ msgstr ""
 
 msgid "Watch on YouTube"
 msgstr "Смотреть на YouTube"
+
+#, php-format
+msgid "URLs allowed to embed (%d)"
+msgstr "Разрешённые URL для вставки (%d)"
+
+#, php-format
+msgid "%1$d of %2$d shown"
+msgstr "Показано %1$d из %2$d"
+
+msgid "No address matches this filter."
+msgstr "Ни один адрес не соответствует этому фильтру."
+
+msgid "No address yet. Add the first site allowed to show your grids."
+msgstr ""
+"Адресов пока нет. Добавьте первый сайт, которому разрешено показывать ваши "
+"сетки."
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Nothing allowed"
+msgstr "Ничего не разрешено"
+
+msgid "Remove this address from the list?"
+msgstr "Удалить этот адрес из списка?"
+
+msgid "This address is already in the list."
+msgstr "Этот адрес уже есть в списке."
+
+msgid "Enter a full address starting with https:// or http://."
+msgstr "Введите полный адрес, начинающийся с https:// или http://."
+
+msgid "Saved."
+msgstr "Сохранено."
+
+msgid "Removed."
+msgstr "Удалено."
+
+msgid "The change could not be saved. Reload the page and try again."
+msgstr ""
+"Не удалось сохранить изменение. Перезагрузите страницу и попробуйте ещё раз."
+
+msgid "Filter the list"
+msgstr "Фильтр списка"
+
+msgid "JavaScript is needed to change this list."
+msgstr "Чтобы изменить этот список, нужен JavaScript."
+
+msgid "Save this site"
+msgstr "Сохранить этот сайт"
+
+msgid "Site saved."
+msgstr "Сайт сохранён."
+
+msgid "Each site is saved as soon as you click Save this site."
+msgstr "Каждый сайт сохраняется сразу после нажатия «Сохранить этот сайт»."

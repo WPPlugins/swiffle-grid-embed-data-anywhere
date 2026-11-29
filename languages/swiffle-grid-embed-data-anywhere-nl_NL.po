@@ -816,3 +816,61 @@ msgstr ""
 
 msgid "Watch on YouTube"
 msgstr "Bekijken op YouTube"
+
+#, php-format
+msgid "URLs allowed to embed (%d)"
+msgstr "Toegestane URLs om in te sluiten (%d)"
+
+#, php-format
+msgid "%1$d of %2$d shown"
+msgstr "%1$d van %2$d getoond"
+
+msgid "No address matches this filter."
+msgstr "Geen adres komt overeen met dit filter."
+
+msgid "No address yet. Add the first site allowed to show your grids."
+msgstr "Nog geen adres. Voeg de eerste site toe die je grids mag tonen."
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Nothing allowed"
+msgstr "Niets toegestaan"
+
+msgid "Remove this address from the list?"
+msgstr "Dit adres uit de lijst verwijderen?"
+
+msgid "This address is already in the list."
+msgstr "Dit adres staat al in de lijst."
+
+msgid "Enter a full address starting with https:// or http://."
+msgstr "Vul een volledig adres in dat begint met https:// of http://."
+
+msgid "Saved."
+msgstr "Opgeslagen."
+
+msgid "Removed."
+msgstr "Verwijderd."
+
+msgid "The change could not be saved. Reload the page and try again."
+msgstr ""
+"De wijziging kon niet worden opgeslagen. Laad de pagina opnieuw en probeer "
+"het nog eens."
+
+msgid "Filter the list"
+msgstr "Lijst filteren"
+
+msgid "JavaScript is needed to change this list."
+msgstr "JavaScript is nodig om deze lijst te wijzigen."
+
+msgid "Save this site"
+msgstr "Deze site opslaan"
+
+msgid "Site saved."
+msgstr "Site opgeslagen."
+
+msgid "Each site is saved as soon as you click Save this site."
+msgstr "Elke site wordt opgeslagen zodra je op „Deze site opslaan” klikt."

@@ -757,3 +757,59 @@ msgstr "适用于所有 RSS 订阅源。主要适用于描述很长且链接很�
 
 msgid "Watch on YouTube"
 msgstr "在 YouTube 上观看"
+
+#, php-format
+msgid "URLs allowed to embed (%d)"
+msgstr "允许嵌入的 URL（%d）"
+
+#, php-format
+msgid "%1$d of %2$d shown"
+msgstr "显示 %1$d / %2$d"
+
+msgid "No address matches this filter."
+msgstr "没有与此筛选条件匹配的地址。"
+
+msgid "No address yet. Add the first site allowed to show your grids."
+msgstr "还没有地址。添加第一个允许显示你的网格的网站。"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Nothing allowed"
+msgstr "未允许任何内容"
+
+msgid "Remove this address from the list?"
+msgstr "要从列表中移除此地址吗？"
+
+msgid "This address is already in the list."
+msgstr "此地址已在列表中。"
+
+msgid "Enter a full address starting with https:// or http://."
+msgstr "请输入以 https:// 或 http:// 开头的完整地址。"
+
+msgid "Saved."
+msgstr "已保存。"
+
+msgid "Removed."
+msgstr "已移除。"
+
+msgid "The change could not be saved. Reload the page and try again."
+msgstr "无法保存更改。请重新加载页面后重试。"
+
+msgid "Filter the list"
+msgstr "筛选列表"
+
+msgid "JavaScript is needed to change this list."
+msgstr "需要 JavaScript 才能更改此列表。"
+
+msgid "Save this site"
+msgstr "保存此网站"
+
+msgid "Site saved."
+msgstr "网站已保存。"
+
+msgid "Each site is saved as soon as you click Save this site."
+msgstr "点击“保存此网站”后，每个网站都会立即保存。"

@@ -822,3 +822,63 @@ msgstr ""
 
 msgid "Watch on YouTube"
 msgstr "Voir sur YouTube"
+
+#, php-format
+msgid "URLs allowed to embed (%d)"
+msgstr "URLs autorisées à intégrer (%d)"
+
+#, php-format
+msgid "%1$d of %2$d shown"
+msgstr "%1$d sur %2$d affichées"
+
+msgid "No address matches this filter."
+msgstr "Aucune adresse ne correspond à ce filtre."
+
+msgid "No address yet. Add the first site allowed to show your grids."
+msgstr ""
+"Aucune adresse pour l'instant. Ajoutez le premier site autorisé à afficher "
+"vos grilles."
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Nothing allowed"
+msgstr "Rien d'autorisé"
+
+msgid "Remove this address from the list?"
+msgstr "Retirer cette adresse de la liste ?"
+
+msgid "This address is already in the list."
+msgstr "Cette adresse est déjà dans la liste."
+
+msgid "Enter a full address starting with https:// or http://."
+msgstr "Saisissez une adresse complète commençant par https:// ou http://."
+
+msgid "Saved."
+msgstr "Enregistré."
+
+msgid "Removed."
+msgstr "Retiré."
+
+msgid "The change could not be saved. Reload the page and try again."
+msgstr ""
+"La modification n'a pas pu être enregistrée. Rechargez la page et réessayez."
+
+msgid "Filter the list"
+msgstr "Filtrer la liste"
+
+msgid "JavaScript is needed to change this list."
+msgstr "JavaScript est nécessaire pour modifier cette liste."
+
+msgid "Save this site"
+msgstr "Enregistrer ce site"
+
+msgid "Site saved."
+msgstr "Site enregistré."
+
+msgid "Each site is saved as soon as you click Save this site."
+msgstr ""
+"Chaque site est enregistré dès que vous cliquez sur « Enregistrer ce site »."

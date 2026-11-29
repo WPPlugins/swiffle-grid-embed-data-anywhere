@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, google sites
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.28
+Stable tag: 1.29
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -212,6 +212,10 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.29 =
+* Improvement: the list of URLs allowed to embed folds away under its title, with the number of sites, and a filter finds a site among many.
+* Improvement: each allowed site is added, changed or removed on its own, with a compact line per site. Existing lists are converted automatically.
+
 = 1.28 =
 * Fix: in the row layout, the horizontal scrollbar no longer jumps while you scroll through the cards.
 
@@ -324,6 +328,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.29 =
+A clearer list of URLs allowed to embed, with a filter.
 
 = 1.28 =
 Smoother horizontal scrolling in the row layout.

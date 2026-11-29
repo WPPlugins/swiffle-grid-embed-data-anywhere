@@ -812,3 +812,61 @@ msgstr ""
 
 msgid "Watch on YouTube"
 msgstr "Obejrzyj w YouTube"
+
+#, php-format
+msgid "URLs allowed to embed (%d)"
+msgstr "Dozwolone adresy URL do osadzania (%d)"
+
+#, php-format
+msgid "%1$d of %2$d shown"
+msgstr "Pokazano %1$d z %2$d"
+
+msgid "No address matches this filter."
+msgstr "Żaden adres nie pasuje do tego filtra."
+
+msgid "No address yet. Add the first site allowed to show your grids."
+msgstr ""
+"Brak adresów. Dodaj pierwszą witrynę, która może wyświetlać Twoje siatki."
+
+msgid "Edit"
+msgstr "Edytuj"
+
+msgid "Save"
+msgstr "Zapisz"
+
+msgid "Nothing allowed"
+msgstr "Nic nie jest dozwolone"
+
+msgid "Remove this address from the list?"
+msgstr "Usunąć ten adres z listy?"
+
+msgid "This address is already in the list."
+msgstr "Ten adres jest już na liście."
+
+msgid "Enter a full address starting with https:// or http://."
+msgstr "Wpisz pełny adres zaczynający się od https:// lub http://."
+
+msgid "Saved."
+msgstr "Zapisano."
+
+msgid "Removed."
+msgstr "Usunięto."
+
+msgid "The change could not be saved. Reload the page and try again."
+msgstr "Nie udało się zapisać zmiany. Odśwież stronę i spróbuj ponownie."
+
+msgid "Filter the list"
+msgstr "Filtruj listę"
+
+msgid "JavaScript is needed to change this list."
+msgstr "Do zmiany tej listy potrzebny jest JavaScript."
+
+msgid "Save this site"
+msgstr "Zapisz tę witrynę"
+
+msgid "Site saved."
+msgstr "Witryna zapisana."
+
+msgid "Each site is saved as soon as you click Save this site."
+msgstr ""
+"Każda witryna jest zapisywana od razu po kliknięciu „Zapisz tę witrynę”."

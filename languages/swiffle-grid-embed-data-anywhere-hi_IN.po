@@ -810,3 +810,59 @@ msgstr ""
 
 msgid "Watch on YouTube"
 msgstr "YouTube पर देखें"
+
+#, php-format
+msgid "URLs allowed to embed (%d)"
+msgstr "एम्बेड करने के लिए अनुमत URLs (%d)"
+
+#, php-format
+msgid "%1$d of %2$d shown"
+msgstr "%2$d में से %1$d दिखाए गए"
+
+msgid "No address matches this filter."
+msgstr "कोई भी पता इस फ़िल्टर से मेल नहीं खाता।"
+
+msgid "No address yet. Add the first site allowed to show your grids."
+msgstr "अभी कोई पता नहीं है। अपने ग्रिड दिखाने के लिए अनुमत पहली साइट जोड़ें।"
+
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Nothing allowed"
+msgstr "कुछ भी अनुमत नहीं"
+
+msgid "Remove this address from the list?"
+msgstr "इस पते को सूची से हटाएँ?"
+
+msgid "This address is already in the list."
+msgstr "यह पता पहले से सूची में है।"
+
+msgid "Enter a full address starting with https:// or http://."
+msgstr "https:// या http:// से शुरू होने वाला पूरा पता दर्ज करें।"
+
+msgid "Saved."
+msgstr "सहेजा गया।"
+
+msgid "Removed."
+msgstr "हटाया गया।"
+
+msgid "The change could not be saved. Reload the page and try again."
+msgstr "बदलाव सहेजा नहीं जा सका। पेज दोबारा लोड करें और फिर से कोशिश करें।"
+
+msgid "Filter the list"
+msgstr "सूची फ़िल्टर करें"
+
+msgid "JavaScript is needed to change this list."
+msgstr "इस सूची को बदलने के लिए JavaScript ज़रूरी है।"
+
+msgid "Save this site"
+msgstr "यह साइट सहेजें"
+
+msgid "Site saved."
+msgstr "साइट सहेजी गई।"
+
+msgid "Each site is saved as soon as you click Save this site."
+msgstr "\"यह साइट सहेजें\" पर क्लिक करते ही हर साइट सहेज ली जाती है।"

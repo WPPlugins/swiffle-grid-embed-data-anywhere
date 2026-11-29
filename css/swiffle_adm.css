@@ -34,3 +34,31 @@
   position: relative;
 }
 
+/* URLs allowed to embed: folding box, filter, compact list */
+.swiffle-sites { max-width: 760px; }
+.swiffle-sites-summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.swiffle-sites[open] > .swiffle-sites-summary { margin-bottom: 6px; }
+.swiffle-sites-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 4px; }
+.swiffle-sites-bar input[type="search"] { flex: 1 1 220px; max-width: 420px; }
+.swiffle-sites-count { margin: 4px 0; color: #646970; font-size: 12px; min-height: 1em; }
+.swiffle-sites-list { max-height: 480px; overflow-y: auto; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; }
+.swiffle-site-row { padding: 6px 10px; border-bottom: 1px solid #f0f0f1; }
+.swiffle-site-row:last-child { border-bottom: none; }
+.swiffle-site-line { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.swiffle-site-url { flex: 1 1 240px; min-width: 0; font-family: Consolas, Monaco, monospace; font-size: 12.5px; word-break: break-all; }
+.swiffle-site-badges { display: inline-flex; gap: 3px; flex-wrap: wrap; }
+.swiffle-site-badge { display: inline-block; min-width: 18px; text-align: center; padding: 0 5px; border-radius: 9px; background: #e7f0fb; color: #0a4b8f; font-size: 11px; font-weight: 600; line-height: 18px; cursor: help; }
+.swiffle-site-none { color: #b32d2e; font-size: 12px; }
+.swiffle-site-actions { display: inline-flex; gap: 4px; }
+.swiffle-site-remove { color: #b32d2e !important; }
+.swiffle-site-row.is-editing { background: #f6f7f7; padding: 10px 12px; }
+.swiffle-site-input { width: 100%; max-width: 560px; }
+.swiffle-site-sources { margin-top: 8px; }
+.swiffle-site-sources legend { font-weight: 600; margin-bottom: 4px; }
+.swiffle-site-source { display: inline-block; margin-right: 14px; }
+.swiffle-site-star { color: #b32d2e; margin: 6px 0 0; }
+.swiffle-site-edit-actions { display: flex; gap: 6px; margin-top: 8px; }
+.swiffle-sites-empty { margin: 0; padding: 10px; color: #646970; }
+.swiffle-sites-msg { min-height: 1em; margin: 6px 0 0; color: #1a7f37; }
+.swiffle-sites-msg.is-error { color: #b32d2e; }
+

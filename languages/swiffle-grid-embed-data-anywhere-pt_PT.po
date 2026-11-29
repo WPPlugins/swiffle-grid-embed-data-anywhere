@@ -817,3 +817,62 @@ msgstr ""
 
 msgid "Watch on YouTube"
 msgstr "Ver no YouTube"
+
+#, php-format
+msgid "URLs allowed to embed (%d)"
+msgstr "URLs autorizadas a incorporar (%d)"
+
+#, php-format
+msgid "%1$d of %2$d shown"
+msgstr "%1$d de %2$d apresentadas"
+
+msgid "No address matches this filter."
+msgstr "Nenhum endereço corresponde a este filtro."
+
+msgid "No address yet. Add the first site allowed to show your grids."
+msgstr ""
+"Ainda não existe nenhum endereço. Adicione o primeiro site autorizado a "
+"mostrar as suas grelhas."
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Nothing allowed"
+msgstr "Nada autorizado"
+
+msgid "Remove this address from the list?"
+msgstr "Remover este endereço da lista?"
+
+msgid "This address is already in the list."
+msgstr "Este endereço já está na lista."
+
+msgid "Enter a full address starting with https:// or http://."
+msgstr "Introduza um endereço completo que comece por https:// ou http://."
+
+msgid "Saved."
+msgstr "Guardado."
+
+msgid "Removed."
+msgstr "Removido."
+
+msgid "The change could not be saved. Reload the page and try again."
+msgstr ""
+"Não foi possível guardar a alteração. Recarregue a página e tente novamente."
+
+msgid "Filter the list"
+msgstr "Filtrar a lista"
+
+msgid "JavaScript is needed to change this list."
+msgstr "É necessário JavaScript para alterar esta lista."
+
+msgid "Save this site"
+msgstr "Guardar este site"
+
+msgid "Site saved."
+msgstr "Site guardado."
+
+msgid "Each site is saved as soon as you click Save this site."
+msgstr "Cada site é guardado assim que clicar em «Guardar este site»."
