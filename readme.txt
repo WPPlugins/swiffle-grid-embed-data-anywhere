@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, embed posts, csv, google sites
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.29
+Stable tag: 1.30
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -212,6 +212,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 
 == Changelog ==
 
+= 1.30 =
+* Improvement: in the settings bar of an embedded grid, Copy this embed code now gives the final code, ready to paste in your page, without the settings bar.
+
 = 1.29 =
 * Improvement: the list of URLs allowed to embed folds away under its title, with the number of sites, and a filter finds a site among many.
 * Improvement: each allowed site is added, changed or removed on its own, with a compact line per site. Existing lists are converted automatically.
@@ -328,6 +331,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.30 =
+The settings bar copies the final embed code, ready to use.
 
 = 1.29 =
 A clearer list of URLs allowed to embed, with a filter.

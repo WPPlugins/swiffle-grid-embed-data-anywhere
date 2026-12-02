@@ -328,7 +328,6 @@
         root.querySelectorAll('details[open]').forEach(function (d) { openGroups[d.dataset.id] = 1; });
         var firstBuild = !root.querySelector('.bar');
         var copyOpen = !!root.querySelector('.copybox.open');
-        var keepBar = root.querySelector('#keepbar') ? root.querySelector('#keepbar').checked : true;
         root.innerHTML = '';
 
         var style = document.createElement('style');
@@ -367,8 +366,7 @@
         copy.type = 'button';
         copy.textContent = this.t('Copy this embed code');
         copy.addEventListener('click', function () {
-            var box = root.querySelector('.copybox');
-            box.classList.add('open');
+            // The copied code is the final one: the grid with its settings, without this bar.
             self.updateCode();
             var ta = root.querySelector('textarea');
             self.copyText(ta.value, copy);
@@ -418,15 +416,6 @@
         bar.appendChild(body);
 
         var box = el('div', 'copybox' + (copyOpen ? ' open' : ''));
-        var lab = document.createElement('label');
-        var cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.id = 'keepbar';
-        cb.checked = keepBar;
-        cb.addEventListener('change', function () { self.updateCode(); });
-        lab.appendChild(cb);
-        lab.appendChild(document.createTextNode(this.t('With setup bar')));
-        box.appendChild(lab);
         var ta = document.createElement('textarea');
         ta.readOnly = true;
         ta.setAttribute('aria-label', this.t('Embed code'));
@@ -528,14 +517,10 @@
         var root = this.shadowRoot;
         var ta = root && root.querySelector('textarea');
         if (!ta) return;
-        var keep = root.querySelector('#keepbar') && root.querySelector('#keepbar').checked;
         var lines = [];
         var loader = document.querySelector('script[src*="swiffle_embed_loader.js"]');
         if (loader) lines.push(cleanTag(loader));
-        lines.push('<swiffle-grid ' + (keep ? 'data-setup-bar ' : '') + (this.backAttr ? this.backAttr.slice(1) + ' ' : '') + 'datak="' + encodeDatak(this.cfg) + '"></swiffle-grid>');
-        if (keep) {
-            document.querySelectorAll('script[data-swiffle-setup-bar]').forEach(function (s) { lines.push(cleanTag(s)); });
-        }
+        lines.push('<swiffle-grid ' + (this.backAttr ? this.backAttr.slice(1) + ' ' : '') + 'datak="' + encodeDatak(this.cfg) + '"></swiffle-grid>');
         ta.value = lines.join('\n');
     };
 
@@ -553,7 +538,11 @@
         }
     };
     SetupBar.prototype.selectCode = function () {
+        // Copy refused by the browser (some embeds forbid it): show the code, bring it into view, selected.
+        var box = this.shadowRoot.querySelector('.copybox');
+        box.classList.add('open');
         var ta = this.shadowRoot.querySelector('textarea');
+        ta.scrollIntoView({ block: 'nearest' });
         ta.focus();
         ta.select();
     };
