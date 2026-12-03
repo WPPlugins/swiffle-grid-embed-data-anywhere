@@ -3,7 +3,7 @@
 Plugin Name:       Swiffle Grid – Flip & Swipe Cards from Posts, CSV, Excel & RSS
 Description:       Any source. Any view. Anywhere. Swipe & flip grids from WordPress posts, CSV, XLSX and RSS/YouTube feeds — in Gutenberg or Elementor.
 Plugin URI:        https://swiffle-grid.com
-Version:           1.30
+Version:           1.31
 Requires at least: 6.3
 Requires PHP:      8.0
 Author:            CharmettesBros
@@ -121,6 +121,16 @@ require_once SWIFFLE_SRV_PL_DIR . 'includes/api/class_swiffle_api_core.php';
 // template_redirect -> swiffle_broker) — a single instance is enough,
 // creating more would just fire those hooks redundantly per request.
 new Swiffle_Api_Core();
+
+/**
+ * COLOR SWATCHES (WooCommerce product page), only when WooCommerce is active.
+ */
+add_action( 'plugins_loaded', function () {
+    if ( class_exists( 'WooCommerce' ) ) {
+        require_once SWIFFLE_SRV_PL_DIR . 'includes/woo/class_swiffle_swatches.php';
+        Swiffle_Swatches::init();
+    }
+} );
 
 // Data sources beyond the built-in ones, and any action this router has
 // no case for, are reached through the 'swiffle_api_route' and

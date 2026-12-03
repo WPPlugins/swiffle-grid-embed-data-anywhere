@@ -866,3 +866,25 @@ msgstr "साइट सहेजी गई।"
 
 msgid "Each site is saved as soon as you click Save this site."
 msgstr "\"यह साइट सहेजें\" पर क्लिक करते ही हर साइट सहेज ली जाती है।"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Show as color swatches"
+msgstr "रंग स्वैच के रूप में दिखाएँ"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid ""
+"On the product page, the values of this attribute are shown as clickable "
+"color dots instead of a dropdown. Then set the color of each value of this "
+"attribute."
+msgstr ""
+"प्रोडक्ट पेज पर, इस एट्रिब्यूट की वैल्यू ड्रॉपडाउन की जगह क्लिक करने योग्य "
+"रंगीन बिंदुओं के रूप में दिखती हैं। इसके बाद इस एट्रिब्यूट की हर वैल्यू का "
+"रंग चुनें।"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color swatches"
+msgstr "रंग स्वैच"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color"
+msgstr "रंग"

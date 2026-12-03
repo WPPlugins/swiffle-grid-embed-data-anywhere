@@ -1,10 +1,10 @@
 === Swiffle Grid – Flip & Swipe Cards from Posts, CSV, Excel & RSS ===
 Contributors: charmettesbros
-Tags: flip card, tinder swipe, embed posts, csv, google sites
+Tags: flip card, tinder swipe, variation swatches, csv, google sites
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.30
+Stable tag: 1.31
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -58,6 +58,9 @@ CSV and XLSX sources, and any images referenced inside them, are matched by file
 #### 🔹 Filters built from your spreadsheet
 Start a column name with `FLT_` (filter only, hidden on the card) or `FLTD_` (filter and shown on the card): visitors get checkboxes in the filter panel, built automatically from the values of the column. Several values in one cell are separated by commas. The search field of the panel looks into every column. Works the same for CSV and Excel files.
 
+#### 🔹 Color swatches for WooCommerce variations
+Show the colors of a variable product as round, clickable swatches on the standard WooCommerce product page, instead of a dropdown. Tick "Show as color swatches" on an attribute, pick a color for each of its values, and you are done. Combinations that do not exist are greyed out, the chosen color name is shown, and WooCommerce keeps handling the price, the picture and the stock. Values without a color appear as small text buttons. Works with block and classic themes, on computers and phones.
+
 #### 🔹 Embed anywhere
 Publish your grid with a lightweight HTML snippet. Works on Google Sites, Shopify, Webflow, Wix, Squarespace, Ghost, static HTML, mobile apps, and any site that supports HTML.
 
@@ -76,7 +79,7 @@ A separate, paid companion plugin adds:
 - **Live Google Sheets sync**: connect a grid to a Google Sheet; edit a cell, the grid updates everywhere, including on non‑WordPress sites.
 - **A full remote WooCommerce store, anywhere**: browse, add to cart, save to a wishlist, and sign in from an external, non‑WordPress site. Checkout completes back on your WordPress store.
 - **Custom connectors**: fetch data from any external API using a developer‑defined PHP connector.
-- WooCommerce enhancements: color swatches, custom product options.
+- WooCommerce enhancements: color swatches inside the cards, custom product options.
 
 Learn more: [https://swiffle-grid.com/](https://swiffle-grid.com/)
 
@@ -123,7 +126,13 @@ Both. Grids can be designed and embedded using either Gutenberg or Elementor; ne
 Yes. Each grid carries its own styles, isolated from the theme. It has been tested with Blocksy, Astra, Kadence, GeneratePress and the default WordPress themes.
 
 = Does it support WooCommerce? =
-Not in this free plugin. Displaying WooCommerce products, and remote cart/wishlist/sign‑in features, are provided by Swiffle Grid PRO, a separate companion plugin.
+This free plugin adds color swatches to your WooCommerce product pages. Displaying WooCommerce products in a grid, and remote cart/wishlist/sign‑in features, are provided by Swiffle Grid PRO, a separate companion plugin.
+
+= How do I show color swatches on my product pages? =
+Go to Products, Attributes, edit your color attribute and tick "Show as color swatches". Then open "Configure terms" and pick a color for each value. Your variable products now show round swatches instead of a dropdown. Attributes you have not ticked keep their usual dropdown.
+
+= Why are some swatches oval with a word inside? =
+A value without a color is shown as a small text button with its name, so it can never be mistaken for another color. Pick a color for that value and it becomes a round swatch like the others.
 
 = Can I display YouTube videos in a grid? =
 Yes. Connect your YouTube channel's RSS feed as a source, then set the card action to flip: the back of each card plays the video. There's no dedicated YouTube connector; it works through the existing RSS source, combined with the swipe and flip layout options.
@@ -211,6 +220,10 @@ This plugin also bundles two third-party libraries, each minified, under their o
 5. One card, three superpowers: map, video, and photo gallery
 
 == Changelog ==
+
+= 1.31 =
+* New: color swatches for WooCommerce variable products. Tick "Show as color swatches" on an attribute, pick a color for each value, and the product page shows round, clickable swatches instead of a dropdown, with unavailable combinations greyed out.
+* New: a color column in the list of attribute values.
 
 = 1.30 =
 * Improvement: in the settings bar of an embedded grid, Copy this embed code now gives the final code, ready to paste in your page, without the settings bar.
@@ -331,6 +344,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.31 =
+Color swatches for your WooCommerce product pages.
 
 = 1.30 =
 The settings bar copies the final embed code, ready to use.

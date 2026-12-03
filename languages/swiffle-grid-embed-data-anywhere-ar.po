@@ -857,3 +857,24 @@ msgstr "تم حفظ الموقع."
 
 msgid "Each site is saved as soon as you click Save this site."
 msgstr "يُحفظ كل موقع بمجرد النقر على «حفظ هذا الموقع»."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Show as color swatches"
+msgstr "العرض كعينات ألوان"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid ""
+"On the product page, the values of this attribute are shown as clickable "
+"color dots instead of a dropdown. Then set the color of each value of this "
+"attribute."
+msgstr ""
+"في صفحة المنتج، تظهر قيم هذه السمة كنقاط ملونة قابلة للنقر بدلاً من قائمة "
+"منسدلة. بعد ذلك، حدّد لون كل قيمة من قيم هذه السمة."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color swatches"
+msgstr "عينات الألوان"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color"
+msgstr "اللون"

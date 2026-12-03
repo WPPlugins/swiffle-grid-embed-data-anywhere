@@ -870,3 +870,25 @@ msgstr "Witryna zapisana."
 msgid "Each site is saved as soon as you click Save this site."
 msgstr ""
 "Każda witryna jest zapisywana od razu po kliknięciu „Zapisz tę witrynę”."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Show as color swatches"
+msgstr "Pokaż jako próbki kolorów"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid ""
+"On the product page, the values of this attribute are shown as clickable "
+"color dots instead of a dropdown. Then set the color of each value of this "
+"attribute."
+msgstr ""
+"Na stronie produktu wartości tego atrybutu są wyświetlane jako klikalne "
+"kolorowe kropki zamiast listy rozwijanej. Następnie ustaw kolor każdej "
+"wartości tego atrybutu."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color swatches"
+msgstr "Próbki kolorów"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color"
+msgstr "Kolor"

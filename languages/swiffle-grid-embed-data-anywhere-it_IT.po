@@ -881,3 +881,25 @@ msgstr "Sito salvato."
 
 msgid "Each site is saved as soon as you click Save this site."
 msgstr "Ogni sito viene salvato non appena fai clic su «Salva questo sito»."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Show as color swatches"
+msgstr "Mostra come campioni di colore"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid ""
+"On the product page, the values of this attribute are shown as clickable "
+"color dots instead of a dropdown. Then set the color of each value of this "
+"attribute."
+msgstr ""
+"Nella pagina del prodotto, i valori di questo attributo vengono mostrati "
+"come pallini colorati cliccabili invece di un menu a discesa. Poi scegli il "
+"colore di ogni valore di questo attributo."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color swatches"
+msgstr "Campioni di colore"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color"
+msgstr "Colore"

@@ -813,3 +813,22 @@ msgstr "网站已保存。"
 
 msgid "Each site is saved as soon as you click Save this site."
 msgstr "点击“保存此网站”后，每个网站都会立即保存。"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Show as color swatches"
+msgstr "显示为颜色色板"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid ""
+"On the product page, the values of this attribute are shown as clickable "
+"color dots instead of a dropdown. Then set the color of each value of this "
+"attribute."
+msgstr "在商品页面上，此属性的值会显示为可点击的彩色圆点，而不是下拉列表。然后为此属性的每个值设置颜色。"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color swatches"
+msgstr "颜色色板"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color"
+msgstr "颜色"

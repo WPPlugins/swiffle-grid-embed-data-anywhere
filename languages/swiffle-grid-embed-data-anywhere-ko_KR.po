@@ -827,3 +827,23 @@ msgstr "사이트가 저장되었습니다."
 
 msgid "Each site is saved as soon as you click Save this site."
 msgstr "'이 사이트 저장'을 클릭하면 각 사이트가 바로 저장됩니다."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Show as color swatches"
+msgstr "색상 견본으로 표시"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid ""
+"On the product page, the values of this attribute are shown as clickable "
+"color dots instead of a dropdown. Then set the color of each value of this "
+"attribute."
+msgstr ""
+"상품 페이지에서 이 속성의 값이 드롭다운 대신 클릭할 수 있는 색상 점으로 표시됩니다. 그런 다음 이 속성의 각 값에 색상을 지정하세요."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color swatches"
+msgstr "색상 견본"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color"
+msgstr "색상"

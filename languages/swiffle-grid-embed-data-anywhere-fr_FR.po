@@ -882,3 +882,25 @@ msgstr "Site enregistré."
 msgid "Each site is saved as soon as you click Save this site."
 msgstr ""
 "Chaque site est enregistré dès que vous cliquez sur « Enregistrer ce site »."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Show as color swatches"
+msgstr "Afficher en pastilles de couleur"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid ""
+"On the product page, the values of this attribute are shown as clickable "
+"color dots instead of a dropdown. Then set the color of each value of this "
+"attribute."
+msgstr ""
+"Sur la page produit, les valeurs de cet attribut s'affichent en pastilles de"
+" couleur cliquables au lieu d'une liste déroulante. Choisissez ensuite la "
+"couleur de chaque valeur de cet attribut."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color swatches"
+msgstr "Pastilles de couleur"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color"
+msgstr "Couleur"

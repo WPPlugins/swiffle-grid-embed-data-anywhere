@@ -874,3 +874,25 @@ msgstr "Site opgeslagen."
 
 msgid "Each site is saved as soon as you click Save this site."
 msgstr "Elke site wordt opgeslagen zodra je op „Deze site opslaan” klikt."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Show as color swatches"
+msgstr "Tonen als kleurstalen"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid ""
+"On the product page, the values of this attribute are shown as clickable "
+"color dots instead of a dropdown. Then set the color of each value of this "
+"attribute."
+msgstr ""
+"Op de productpagina worden de waarden van dit attribuut getoond als klikbare"
+" kleurbolletjes in plaats van een keuzelijst. Stel daarna de kleur van elke "
+"waarde van dit attribuut in."
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color swatches"
+msgstr "Kleurstalen"
+
+#: includes/woo/class_swiffle_swatches.php
+msgid "Color"
+msgstr "Kleur"

@@ -1,0 +1,83 @@
+/* Swiffle Grid: color swatches on the WooCommerce product page. */
+
+.swiffle-swatches-wrap {
+    position: relative;
+}
+
+/* The original dropdown stays in the page for WooCommerce's script. */
+.swiffle-swatches-wrap select.swiffle-swatches-select {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.swiffle-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 2px 0 4px;
+}
+
+.swiffle-swatch {
+    --swiffle-swatch-size: 32px;
+    box-sizing: border-box;
+    width: var(--swiffle-swatch-size);
+    height: var(--swiffle-swatch-size);
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, .2);
+    border-radius: 50%;
+    background: var(--swiffle-swatch, #fff);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px transparent;
+    cursor: pointer;
+    transition: box-shadow .15s ease, opacity .15s ease;
+}
+
+.swiffle-swatch--text {
+    width: auto;
+    min-width: var(--swiffle-swatch-size);
+    padding: 0 12px;
+    border-radius: calc(var(--swiffle-swatch-size) / 2);
+    background: #fff;
+    color: #222;
+    font-size: 14px;
+    line-height: calc(var(--swiffle-swatch-size) - 2px);
+}
+
+.swiffle-swatch:hover {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, .35);
+}
+
+.swiffle-swatch[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #222;
+}
+
+.swiffle-swatch:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 4px;
+}
+
+.swiffle-swatch:disabled {
+    cursor: not-allowed;
+    opacity: .35;
+    background-image: linear-gradient(to top left, transparent calc(50% - 1px), #555 50%, transparent calc(50% + 1px));
+}
+
+.swiffle-swatch[hidden] {
+    display: none;
+}
+
+.swiffle-swatches-name {
+    display: block;
+    min-height: 1.2em;
+    font-size: .9em;
+    opacity: .8;
+}
