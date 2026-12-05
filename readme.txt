@@ -4,7 +4,7 @@ Tags: flip card, tinder swipe, variation swatches, csv, google sites
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.31
+Stable tag: 1.32
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -220,6 +220,9 @@ This plugin also bundles two third-party libraries, each minified, under their o
 5. One card, three superpowers: map, video, and photo gallery
 
 == Changelog ==
+
+= 1.32 =
+* Fix: grids embedded in a Google Site (or another site's frame) now load on iPhone when the WordPress site is behind a hosting firewall such as o2switch Tiger Protect.
 
 = 1.31 =
 * New: color swatches for WooCommerce variable products. Tick "Show as color swatches" on an attribute, pick a color for each value, and the product page shows round, clickable swatches instead of a dropdown, with unavailable combinations greyed out.

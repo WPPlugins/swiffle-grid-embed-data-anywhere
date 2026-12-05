@@ -2486,11 +2486,16 @@ class MyComponent extends HTMLElement {
                 let entry = window.swiffle_origin_verify[proxyUrl];
                 if (!entry || Date.now() - entry.at > 2e4) {
                     const originToken = Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b => b.toString(16).padStart(2, "0")).join("");
-                    const ping = fetch(proxyUrl + "?boqVpod_verify=" + originToken, {
+                    const pingUrl = proxyUrl + "?boqVpod_verify=" + originToken;
+                    const ping = Promise.allSettled([ fetch(pingUrl, {
+                        mode: "no-cors",
+                        credentials: "omit",
+                        referrerPolicy: "origin"
+                    }), fetch(pingUrl, {
                         method: "POST",
                         mode: "no-cors",
                         credentials: "omit"
-                    }).catch(() => {});
+                    }) ]);
                     entry = {
                         token: originToken,
                         at: Date.now(),
